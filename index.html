@@ -206,7 +206,9 @@ const popCap=s=>12+32*lvl(s,'home');
 const broodCap=s=>5+9*lvl(s,'nursery');
 const foodCap=s=>40+60*lvl(s,'store');
 const built=s=>Object.values(s.rooms).reduce((a,r)=>a+r.lv,0);
-const roomCost=(s,type)=>{const c=Math.round(CFG.room.base*Math.pow(CFG.room.grow,built(s))*(s.gov==='fed'?.8:1));return type==='store'?Math.min(c,Math.floor(foodCap(s)*.7)):c};
+// 10단계까지는 20%씩, 그 뒤로는 13씩만 오른다. 많이 지은 나라가 막히지 않게
+const basePrice=b=>b<=10?CFG.room.base*Math.pow(CFG.room.grow,b):CFG.room.base*Math.pow(CFG.room.grow,10)+(b-10)*13;
+const roomCost=(s,type)=>{const c=Math.round(basePrice(built(s))*(s.gov==='fed'?.8:1));return type==='store'?Math.min(c,Math.floor(foodCap(s)*.7)):c};
 const isS=n=>n==='e'||typeof n==='number';
 const SX=n=>n==='e'?NODE.e[0]:n;
 const XY=n=>typeof n==='number'?[n,0]:NODE[n];
@@ -284,10 +286,13 @@ function site(s,type){const old=Object.keys(s.rooms).find(i=>s.rooms[i].type===t
 function open(s,i){return!s.rooms[i]&&(PAR[i]==='q'||(s.rooms[PAR[i]]?.lv>0))}
 function build(s,id,type,ev){if(s.phase!==4||s.dig||!id)return false;const r=s.rooms[id],c=roomCost(s,type);if(s.food<c||(r?r.lv>=3||r.type!==type:!open(s,id)))return false;
   s.food-=c;s.dig={id,p:0,need:CFG.room.work*(1+built(s)*.35)};if(!r)s.rooms[id]={type,lv:0};ev.push({t:'build',type});return true}
-function need(s){const c=roomCost(s);
-  if(c>foodCap(s)*.85)return'store';if(pop(s)+s.brood.length>=popCap(s)*.8&&popCap(s)<CFG.goal)return'home';
-  if(s.brood.length>=broodCap(s)*.8&&s.food>c*.6)return'nursery';if(!lvl(s,'farm')&&pop(s)>22)return'farm';if(!lvl(s,'guard')&&pop(s)>18)return'guard';
+// 지금 꼭 있어야 하는 방. 없으면 null
+function must(s){if(pop(s)+s.brood.length>=popCap(s)*.8&&popCap(s)<CFG.goal)return'home';
+  if(s.brood.length>=broodCap(s)*.8&&s.food>roomCost(s)*.6)return'nursery';if(!lvl(s,'farm')&&pop(s)>22)return'farm';if(!lvl(s,'guard')&&pop(s)>18)return'guard';return null}
+function need(s){if(roomCost(s)>foodCap(s)*.85)return'store';const k=must(s);if(k)return k;
   if(popCap(s)<CFG.goal)return'home';return['nursery','store','farm'].reduce((a,b)=>lvl(s,b)<lvl(s,a)?b:a)}
+// 여왕이 없는 동안에는 꼭 필요한 방만 짓는다
+const content=s=>!!s.calm&&!(pop(s)<s.hold&&must(s));
 const reformCost=s=>Math.ceil(foodCap(s)*REFORM.food);
 const turmoil=s=>Math.min(REFORM.max,REFORM.turm+REFORM.more*s.reforms);
 const govOpen=(s,g)=>g==='mon'||!!s.seen[g];
@@ -365,8 +370,8 @@ function step(s,dt,ev){
   // 굴 파기
   if(s.dig){s.dig.p+=dt*s.ants.reduce((k,a)=>k+(a.job==='dig'&&a.st==='stay'),0)*(1+(s.rep?s.self*.5:s.gov==='eld'?.3:0));if(s.dig.p>=s.dig.need){const r=s.rooms[s.dig.id];r.lv++;const k=s.finds[s.dig.id];if(k){delete s.finds[s.dig.id];s.got[k]=s.dig.id;if(k==='acorn')s.food=foodCap(s);if(k==='ruin')r.lv++;ev.push({t:'find',k,id:s.dig.id})}ev.push({t:'room',type:r.type,lv:r.lv});s.dig=null}}
   // 공화정: 정찰개미가 모여 정족수로 결정한다
-  if(s.gov==='eld'&&!s.turm&&!s.dig){const k=need(s),i=site(s,k);if(i&&s.food>=roomCost(s,k))build(s,i,k,ev)}
-  if(s.rep&&!s.turm&&s.self>.2&&!s.dig){const v=s.vote,fits=k=>site(s,k)&&roomCost(s,k)<=foodCap(s);
+  if(s.gov==='eld'&&!s.turm&&!s.dig&&!content(s)){const k=need(s),i=site(s,k);if(i&&s.food>=roomCost(s,k))build(s,i,k,ev)}
+  if(s.rep&&!s.turm&&s.self>.2&&!s.dig&&!content(s)){const v=s.vote,fits=k=>site(s,k)&&roomCost(s,k)<=foodCap(s);
     if(!v){s.voteT+=dt;if(s.voteT>2){s.voteT=0;const a=need(s);if(fits(a)&&s.food>=roomCost(s,a)){const l=Object.keys(ROOM).filter(k=>k!==a&&fits(k)),b=l[rnd()*l.length|0];if(b){s.vote={o:[a,b],n:[0,0],win:-1,used:0};ev.push({t:'vote'})}else build(s,site(s,a),a,ev)}}}
     else if(v.win<0){const q=quorum(s),add=(i,x)=>v.n[i]+=Math.min(undecided(s),x);add(0,dt*(1+n*.045)*(.5+rnd()));add(1,dt*(1+n*.045)*(.15+rnd()*.7));
       v.win=v.n[0]>=q?0:v.n[1]>=q?1:-1;if(v.win<0&&undecided(s)<=0)v.win=v.n[0]>=v.n[1]?0:1}
@@ -430,7 +435,7 @@ function away(s,sec,sample){
   const run=awayTime(sec);let t=0,w=0,q=0;
   while(t<run){const dt=Math.min(AWAY.dt,run-t)||run,ev=[];step(s,dt,ev);t+=dt;w+=dt;q+=dt;
     if(s.phase===3){if(w>1.5){w=0;act(s,ev)}}
-    else if(!s.rep&&s.gov!=='eld'&&w>AWAY.steward){w=0;if(pop(s)<20){const f=s.foods.filter(f=>f.left>=3).sort((a,b)=>a.x-b.x)[0];if(f)mark(s,f.id,[])}const k=need(s);if(!s.dig&&site(s,k)&&s.food>=roomCost(s,k))build(s,site(s,k),k,ev)} // 왕이 없으면 일개미들이 천천히 알아서 판다
+    else if(!s.rep&&s.gov!=='eld'&&w>AWAY.steward){w=0;if(pop(s)<20){const f=s.foods.filter(f=>f.left>=3).sort((a,b)=>a.x-b.x)[0];if(f)mark(s,f.id,[])}const k=need(s);if(!s.dig&&!content(s)&&site(s,k)&&s.food>=roomCost(s,k))build(s,site(s,k),k,ev)} // 왕이 없으면 일개미들이 천천히 알아서 판다
     for(const e of ev){if(e.t==='gain')r.food+=e.v;if(e.t==='room')r.rooms.push(e.type)}
     if(q>=run/40){q=0;sample?.(s)}}
   delete s.calm;delete s.hold;delete s.floor;s.next=Math.max(s.next,40);
@@ -440,7 +445,7 @@ function away(s,sec,sample){
 <script id="art">
 
 // ===== 도트 그림 도구. 모든 그림은 코드로 찍은 자체 디자인 =====
-const ART=(()=>{
+const newArt=()=>{
 const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],OUT='#1d0f14';
 const bay=(x,y)=>(BY[(y&3)*4+(x&3)]+.5)/16,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 const rgb=new Map(),hex=c=>{let v=rgb.get(c);if(!v){const n=parseInt(c.slice(1),16);v=[n>>16,n>>8&255,n&255];rgb.set(c,v)}return v};
@@ -616,11 +621,12 @@ function nest(g,box,gy,all,mx,md,shut){const[bx,by,bw,bh]=box,hit=(x0,y0,x1,y1)=
       if(r.type==='guard'){dot(g,x,y-7,1,7,'#cf9c66');dot(g,x,y-8,1,2,'#e8e4f0');dot(g,x-1,y-5,3,2,i%2?'#d3352f':'#ffcf47')}
       if(r.type==='nursery'){dot(g,x-3,y-1,6,1,'#cf9c66');dot(g,x-3,y,6,1,'#8a5a3a')}}}
   g.restore()}
-return{icons,big,worm,plus,scene,nest,unit,foe,brood,wing,fallen,food,crumb,queen,pots,puffs:puffs2,flags,emote,graves,hash,dot}})();
+return{icons,big,worm,plus,scene,nest,unit,foe,brood,wing,fallen,food,crumb,queen,pots,puffs:puffs2,flags,emote,graves,hash,dot}};
+let ART=newArt();
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='ant-republic-v4',still=matchMedia('(prefers-reduced-motion:reduce)'),A=ART,T=Math.PI*2;
+const $=i=>document.getElementById(i),KEY='ant-republic-v4',still=matchMedia('(prefers-reduced-motion:reduce)'),T=Math.PI*2;let A=ART;
 let S=fresh(),sound=true,logs=[],hist=[],facts={},lastAt=0;
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.v===4){S=mend(d.S);sound=d.sound;logs=d.logs;hist=d.hist;facts=d.facts;lastAt=d.at||0}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,sound,logs,hist,facts,at:wall}))}catch{}};
@@ -724,7 +730,10 @@ function draw(t,dt){
 
 // ---- 글과 버튼
 $('cens').innerHTML=['알','애벌레','번데기','일개미','병정'].map((n,i)=>`<div><canvas id="c${i}" width="24" height="13" aria-hidden="true"></canvas><b id="n${i}">0</b>${n}</div>`).join('');
-[A.brood(0,0),A.brood(1,0),A.brood(2,0),A.unit(1,-1,0,false,0),A.unit(2,-1,0,false,0)].forEach((im,i)=>$('c'+i).getContext('2d').drawImage(im,(24-im.width)/2|0,12-im.height));
+const icons=()=>[A.brood(0,0),A.brood(1,0),A.brood(2,0),A.unit(1,-1,0,false,0),A.unit(2,-1,0,false,0)].forEach((im,i)=>{const c=$('c'+i);c.width=24;c.getContext('2d').drawImage(im,(24-im.width)/2|0,12-im.height)});icons();
+// 폰이 잠든 사이 브라우저가 그림을 지울 수 있다. 돌아오면 전부 다시 그린다
+function repaint(){const x=cam.x,y=cam.y;A=ART=newArt();cv.width=w;cv.height=h;X.imageSmoothingEnabled=false;land();cam.x=x;cam.y=y;cam.to=null;hold();icons();graph();draw(performance.now()/1e3,0)}
+const wiped=()=>{try{return!scene.getContext('2d').getImageData(WW>>1,gy+20,1,1).data[3]}catch{return false}};
 $('jobs').innerHTML=Object.keys(JOBN).map(k=>`<i id="j-${k}" style="background:${JOBC[k]}"></i>`).join('');
 $('key').innerHTML=Object.keys(JOBN).map(k=>`<span style="--c:${JOBC[k]}">${JOBN[k]}</span>`).join('');
 let voteK='';
@@ -888,8 +897,8 @@ const wake=()=>{const n=Date.now(),g=(n-wall)/1e3;wall=n;if(g>5){last=performanc
 let last=performance.now(),uiT=0,secT=0;
 function frame(now){requestAnimationFrame(frame);wake();now=Math.max(now,last);const dt=Math.min(1,(now-last)/1e3);last=now;const ev=[];let r=document.querySelector('dialog[open]')?0:dt;while(r>0){const q=Math.min(.05,r);step(S,q,ev);r-=q}
   drop=Math.max(0,drop-dt/1.3);if(S.phase===5)flyT+=dt;handle(ev);gained(dt);if(comboT>0&&(comboT-=dt)<=0)$('combo').hidden=true;glide(Math.min(dt,.05));draw(now/1e3,Math.min(dt,.05));mini(now/1e3);uiT+=dt;secT+=dt;
-  if(uiT>.2){uiT=0;ui()}if(secT>=2){secT=0;if(S.phase===4){hist.push([pop(S),GOVS.indexOf(S.gov)]);if(hist.length>400)hist=hist.filter((_,i)=>i%2)}graph();save()}}
-addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else wake()});addEventListener('pageshow',wake);
+  if(uiT>.2){uiT=0;ui()}if(secT>=2){secT=0;if(wiped())repaint();if(S.phase===4){hist.push([pop(S),GOVS.indexOf(S.gov)]);if(hist.length>400)hist=hist.filter((_,i)=>i%2)}graph();save()}}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{repaint();wake()}});addEventListener('pageshow',e=>{if(e.persisted)repaint();wake()});
 if(!logs.length)start(0,[]);else{show();title();ui();graph();const g=(Date.now()-lastAt)/1e3;if(lastAt&&g>5)comeback(g)}
 requestAnimationFrame(frame);
 }
