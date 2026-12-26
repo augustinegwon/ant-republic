@@ -20,7 +20,7 @@ body[data-gov=mil],.g-mil{--reg:#4b5c35;--regLo:#2c381f;--regHi:#889c60}
 body[data-gov=fed],.g-fed{--reg:#17756a;--regLo:#0b473f;--regHi:#53bda8}
 .g-mon{--reg:#b32a3c;--regLo:#6d142c;--regHi:#e8695c}
 *{box-sizing:border-box;min-width:0;border-radius:0}
-html,body{height:100%;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{height:100%;overflow-x:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
 button,dialog,aside{touch-action:manipulation}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Galmuri14,Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",monospace;word-break:keep-all;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,62fr) minmax(0,38fr);overflow:hidden}
 @supports(height:100dvh){body{height:100dvh}}
@@ -49,7 +49,7 @@ button:disabled{cursor:default;background:#c9ab7d;color:#6a463c;box-shadow:none}
 #menu small{display:block;font-size:15px;opacity:.95}
 #bank .big.hit{animation:hit .25s steps(3)}@keyframes hit{50%{transform:translateY(-4px);color:#fff}}
 #mini{position:absolute;right:9px;bottom:80px;border:2px solid var(--dark);box-shadow:0 0 0 2px var(--line);image-rendering:pixelated;touch-action:none;cursor:pointer;opacity:.92}
-#combo{position:absolute;left:0;top:0;background:var(--dark);color:#ffe07a;padding:1px 8px;pointer-events:none;white-space:nowrap}#ink{letter-spacing:1px;color:#ffb3cb}
+#combo{position:absolute;left:0;top:0;background:var(--dark);color:#ffe07a;padding:1px 8px;pointer-events:none;width:max-content;max-width:calc(100% - 8px)}#ink{letter-spacing:1px;color:#ffb3cb}
 #title{position:absolute;left:0;right:0;top:24%;text-align:center;pointer-events:none;font:24px/1.3 Galmuri11,monospace;color:#fff;text-shadow:2px 0 var(--dark),-2px 0 var(--dark),0 2px var(--dark),0 -2px var(--dark),2px 2px var(--dark),-2px 2px var(--dark),0 6px var(--dark);opacity:0}
 #title b{display:block;font-weight:400;font:15px/1.4 Galmuri14,monospace;color:#ffe07a}
 #title.on{animation:ttl 2.8s steps(28) both}
@@ -69,7 +69,7 @@ button:disabled{cursor:default;background:#c9ab7d;color:#6a463c;box-shadow:none}
 .box{background:var(--page);border:2px solid var(--ink);padding:12px;margin-bottom:15px}
 #gov{background:var(--reg);color:#fff;border-color:var(--dark);box-shadow:inset 0 2px 0 var(--regHi),inset 0 -4px 0 var(--regLo);padding-bottom:15px}
 #gov header{display:flex;justify-content:space-between;align-items:center;gap:9px}
-#gov button{background:#ffd866;color:var(--ink);box-shadow:inset 0 2px 0 #fff3b0,inset 0 -4px 0 #d08a2c;flex:none}
+#gov button:disabled{background:#c9ab7c;color:#5f4334;box-shadow:inset 0 -4px 0 #9a7a50}#gov button:not(:disabled){background:#ffd866;color:var(--ink);box-shadow:inset 0 2px 0 #fff3b0,inset 0 -4px 0 #d08a2c}#gov button{flex:none}
 .bar{height:15px;border:2px solid var(--dark);background:#54303a;margin-top:6px}
 .bar i{display:block;height:100%;width:0;background:#ffd866}
 #cens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;gap:3px}
@@ -93,14 +93,27 @@ dialog .opt b{display:block;font:24px/1.3 Galmuri11,monospace}
 @media(min-width:900px){body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 330px}}
 @media(max-width:480px){#say{padding:6px 9px;min-height:60px}}
 @media(prefers-reduced-motion:reduce){#title.on{animation:none}}
+#menu em{font-style:normal;background:#ffd866;color:var(--ink);padding:0 5px}#beatC{display:block;margin:4px auto 8px;width:120px;height:72px;image-rendering:pixelated}#heir{margin-top:6px}
+#techO .got,#techO .got:disabled{background:none;color:var(--ink);box-shadow:none;border-color:var(--line)}
+#fold{position:absolute;right:9px;bottom:80px;font-size:15px;padding:4px 9px;min-height:30px;z-index:1}
+#sites{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:5px}
+#sites .site{pointer-events:auto;position:relative;overflow:hidden;min-height:30px;padding:3px 9px;font-size:15px;line-height:1.3;background:#3a231c;color:#fff;border:2px solid var(--dark);box-shadow:none;text-shadow:none}
+#sites .site i{position:absolute;left:0;top:0;bottom:0;background:#9a5a1e}#sites .site.hot i{background:#a83a68}#sites .site span{position:relative}#sites .wait{opacity:.85;border-style:dashed}
+#menu .opt[data-w]{background:#c9ab7d;color:var(--ink);box-shadow:none}
+.gemHint{background:#ffd866;padding:4px 8px}
+#gem{text-align:center}#gemC{display:block;margin:0 auto 8px;image-rendering:pixelated;animation:gem .5s steps(5)}@keyframes gem{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.25)}}
+#gemE,#gemS{background:#ffd866;padding:5px 9px;margin:8px 0}#mind p{margin-top:9px}
+.shelf{display:flex;align-items:center;gap:6px;margin-top:7px}.shelf p{flex:1}.shelf .done{color:#a81f34}.gemB{padding:4px;min-height:44px;min-width:44px}.gemB canvas{display:block;image-rendering:pixelated}.gemB:disabled{opacity:.6}#caseP{margin-top:8px}
+@media (prefers-reduced-motion:reduce){#gemC{animation:none}}
 </style>
 </head>
 <body>
 <main id="world">
   <canvas id="cv" role="img" aria-label="옆에서 본 도트 개미 나라. 위는 땅 위, 아래는 개미굴 단면입니다. 아래 안내의 버튼이나 스페이스 키로도 진행할 수 있습니다."></canvas>
   <div id="title" aria-hidden="true"></div>
-  <div class="tag" id="where"><p id="gen"></p><div class="big" id="pop"></div><p id="aim"></p></div>
+  <div class="tag" id="where"><p id="gen"></p><div class="big" id="pop"></div><p id="aim"></p><div id="sites"></div></div>
   <div class="tag" id="bank"><p id="fName"></p><div class="big" id="food"></div><p id="ink"></p><p id="mats" hidden></p></div>
+  <button class="plain" id="fold" hidden>지도 접기</button>
   <canvas id="mini" role="img" aria-label="나라 전체 지도. 누르면 그곳으로 갑니다." hidden></canvas>
   <div id="who" hidden></div>
   <div id="combo" hidden></div>
@@ -113,19 +126,24 @@ dialog .opt b{display:block;font:24px/1.3 Galmuri11,monospace}
   <div id="vote" class="box" hidden></div>
   <div id="gov" class="box" hidden><header><h2 class="big" id="gName"></h2><button id="switch"></button></header><p id="gText"></p><div id="auto"><p id="aPct"></p><div class="bar"><i id="aBar"></i></div></div></div>
   <div class="box" id="lab" hidden><p id="labT"></p><div class="bar"><i id="labB"></i></div><button class="plain" id="labO" style="margin-top:9px;width:100%">기술 보기</button></div>
-  <div class="box" id="land" hidden><p class="big" id="landN"></p><p id="landT"></p><div id="landF"></div><button class="plain" id="landS" style="margin-top:9px;width:100%">이야기 다시 보기</button></div>
+  <div class="box" id="land" hidden><p class="big" id="landN"></p><p id="landT"></p><p id="heir" hidden></p><p id="lett" hidden></p><div id="landF"></div><button class="plain" id="landS" style="margin-top:9px;width:100%">이야기 다시 보기</button></div>
+  <div class="box" id="case" hidden><p class="big" id="caseT"></p><div id="caseG"></div><p id="caseP"></p></div>
+  <div class="box" id="you" hidden><p class="big">당신은 이 나라의 마음</p><p id="youT"></p></div>
   <div class="box" id="one" hidden><canvas id="oc" width="26" height="20" aria-hidden="true"></canvas><div><p id="oN"></p><p id="oT"></p></div><button class="plain" id="oB">다른 개미 만나기</button></div>
   <div class="box"><div id="cens"></div><div id="work"><div id="jobs"></div><div id="key"></div></div></div>
   <div class="box" id="gBox"><p>식구 변화</p><canvas id="graph" role="img" aria-label="식구 수 변화. 색은 그때의 체제입니다."></canvas></div>
   <div id="foot"><button class="plain" id="sound"></button><button class="plain" id="reset">처음부터</button></div>
 </aside>
-<dialog id="fly"><h2 id="flyT"></h2><p id="flyS" style="margin-bottom:9px"></p><p id="flyP"></p><div id="flyO"></div></dialog>
-<dialog id="law"><h2 id="lawN"></h2><p id="lawQ"></p><div id="lawP"><div class="poll"><span id="lp0"></span><span id="lp1"></span></div></div><div id="lawO"></div><div class="btns"><button class="plain" id="lawX">나중에 정하기</button></div></dialog>
-<dialog id="gov2"><h2>체제 바꾸기</h2><p id="govC"></p><div id="govO"></div><div class="btns"><button class="plain" id="govX">그대로 두기</button></div></dialog>
-<dialog id="back"><h2>그동안의 실록</h2><p id="bkP"></p><ul id="bkL"></ul><p id="bkE"></p><div class="btns"><button id="bkO">나라로 돌아가기</button></div></dialog>
-<dialog id="tale"><canvas id="taleC" width="200" height="96" aria-hidden="true"></canvas><div><p id="taleN"></p><h2 id="taleT"></h2><section id="taleP"></section><div class="btns"><button id="taleO"></button></div></div></dialog>
-<dialog id="tech"><h2>연구</h2><p id="techP"></p><div id="techO"></div><div class="btns"><button class="plain" id="techX">닫기</button></div></dialog>
-<dialog id="ask"><h2>처음부터 할까요?</h2><p>모든 세대의 기록이 사라집니다.</p><div class="btns"><button id="yes">처음부터</button><button class="plain" id="no">계속하기</button></div></dialog>
+<dialog id="fly" aria-labelledby="flyT"><h2 id="flyT"></h2><p id="flyS" style="margin-bottom:9px"></p><p id="flyP"></p><div id="flyO"></div></dialog>
+<dialog id="law" aria-labelledby="lawN"><h2 id="lawN"></h2><p id="lawQ"></p><div id="lawP"><div class="poll"><span id="lp0"></span><span id="lp1"></span></div></div><div id="lawO"></div><div class="btns"><button class="plain" id="lawX">나중에 정하기</button></div></dialog>
+<dialog id="gov2" aria-labelledby="gov2H"><h2 id="gov2H">체제 바꾸기</h2><p id="govC"></p><div id="govO"></div><div class="btns"><button class="plain" id="govX">그대로 두기</button></div></dialog>
+<dialog id="back" aria-labelledby="backH"><h2 id="backH">그동안의 실록</h2><p id="bkP"></p><ul id="bkL"></ul><p id="bkE"></p><div class="btns"><button id="bkO">나라로 돌아가기</button></div></dialog>
+<dialog id="tale" aria-labelledby="taleT"><canvas id="taleC" width="200" height="96" aria-hidden="true"></canvas><div><p id="taleN"></p><h2 id="taleT"></h2><section id="taleP"></section><div class="btns"><button id="taleO"></button></div></div></dialog>
+<dialog id="gem" aria-labelledby="gemH"><canvas id="gemC" width="110" height="110" aria-hidden="true"></canvas><h2 id="gemH"></h2><p id="gemP"></p><p id="gemE"></p><p id="gemS" hidden></p><p id="gemN"></p><div class="btns"><button id="gemO">계속하기</button></div></dialog>
+<dialog id="mind" aria-labelledby="mindH"><h2 id="mindH">마음이 깨어나다</h2><p>첫 일개미들이 문을 열자, 흩어져 있던 냄새가 하나로 모입니다. 그것이 당신입니다. 여왕도 개미도 아닌, 이 나라의 마음입니다.</p><p>개미들은 스스로 움직입니다. 당신은 한 마리도 직접 부리지 못합니다. 대신 냄새로 말합니다. 길을 내고, 위험을 알리고, 굴 팔 곳을 정합니다.</p><p>여왕은 언젠가 바뀌지만 당신은 다음 땅에서도 이어집니다.</p><div class="btns"><button id="mindO">냄새로 말하기</button></div></dialog>
+<dialog id="beat" aria-labelledby="beatH"><h2 id="beatH">씨앗 이야기</h2><canvas id="beatC" width="40" height="24" aria-hidden="true"></canvas><p id="beatP"></p><div class="btns"><button id="beatO">계속하기</button></div></dialog>
+<dialog id="tech" aria-labelledby="techH"><h2 id="techH">연구</h2><p id="techP"></p><div id="techO"></div><div class="btns"><button class="plain" id="techX">닫기</button></div></dialog>
+<dialog id="ask" aria-labelledby="askH"><h2 id="askH">처음부터 할까요?</h2><p>모든 세대의 기록이 사라집니다.</p><div class="btns"><button id="yes" class="plain">처음부터</button><button id="no" autofocus>계속하기</button></div></dialog>
 
 <script id="core">
 // ===== 게임 규칙 (화면과 분리). 개미의 실제 습성을 규칙으로 옮겼다 =====
@@ -148,15 +166,15 @@ const CFG={
 };
 const PLACES=['화분 속','현관 돌바닥','물그릇 풀숲','꽃밭','해 질 녘 마당','달, 고요의 바다','화성, 붉은 사막'];
 // 땅마다 다른 점. foes: 차례로 찾아오는 천적, mat: 나뭇진·껍질·수정이 나는 비율, hard: 적의 세기, gap: 사건 사이(초)
-const GOAL=[150,160,170,180,190,190,200]; // 떠나는 데 필요한 식구
+const GOAL=[100,120,140,160,180,190,200]; // 떠나는 데 필요한 식구. 다섯째 땅부터는 특별한 방도 있어야 한다
 const WORLD=[
   {foes:['ant'],mat:[4,3,3],hard:1,gap:70,food:['seed','crumb','seed','honey','bug','crumb','leaf','leaf'],trait:'아늑하고 좁은 땅입니다. 붉은개미만 조심하면 됩니다'},
   {foes:['lion','ant'],mat:[1,3,6],hard:1.15,gap:54,dig:.8,food:['crumb','crumb','seed','bug','crumb','honey','leaf','bug'],trait:'돌바닥이라 굴 파기가 20% 느립니다. 대신 수정이 많습니다'},
-  {foes:['spider','lion','ant'],mat:[6,3,1],hard:1.35,gap:46,food:['seed','bug','seed','honey','bug','leaf','leaf','leaf'],trait:'비와 습격이 잦습니다. 대신 나뭇진이 많습니다'},
+  {foes:['lion','spider','ant'],mat:[6,3,1],hard:1.35,gap:46,food:['seed','bug','seed','honey','bug','leaf','leaf','leaf'],trait:'비와 습격이 잦습니다. 대신 나뭇진이 많습니다'},
   {foes:['fly','spider','ant'],mat:[4,4,2],hard:1.6,gap:46,food:['honey','seed','honey','honey','bug','honey','leaf','leaf'],trait:'꿀이 넘칩니다. 대신 하늘에서 오는 천적이 있습니다'},
-  {foes:['toad','fly','spider','ant'],mat:[3,4,3],hard:1.8,gap:44,food:['crumb','bug','seed','bug','honey','crumb','leaf','leaf'],trait:'가장 넓고 가장 위험한 땅입니다. 로켓을 쏘아야 떠날 수 있습니다'},
+  {foes:['fly','spider','toad','ant'],mat:[4,3,3],hard:1.8,gap:44,food:['crumb','bug','seed','bug','honey','crumb','leaf','leaf'],trait:'지구에서 가장 넓고 위험한 땅입니다. 로켓을 쏘아야 떠날 수 있습니다'},
   {foes:['bear','ant'],mat:[1,2,7],hard:2,gap:44,wx:1,walk:1.15,food:['cake','cheese','cake','cheese','cake','cheese','cake','cheese'],trait:'몸이 가벼워 15% 빨리 걷습니다. 비 대신 운석이 쏟아집니다'},
-  {foes:['rover','bear','ant'],mat:[2,4,4],hard:2.3,gap:42,wx:2,food:['spud','moss','spud','moss','spud','spud','moss','spud'],trait:'모래폭풍이 붑니다. 이곳에 씨앗을 심으면 긴 여행이 끝납니다'}
+  {foes:['bear','rover','ant'],mat:[4,3,4],hard:2.3,gap:42,wx:2,food:['spud','moss','spud','moss','spud','spud','moss','spud'],trait:'모래폭풍이 붑니다. 이곳에 씨앗을 심으면 긴 여행이 끝납니다'}
 ];
 const WX=[{name:'큰비',come:'쏟아집니다',in:'물이 들어옵니다',also:'물도'},{name:'운석우',come:'쏟아집니다',in:'돌가루가 들어옵니다',also:'돌가루도'},{name:'모래폭풍',come:'몰아칩니다',in:'모래가 들어옵니다',also:'모래도'}];
 const wx=s=>WX[WORLD[s.gen].wx||0];
@@ -169,9 +187,9 @@ const FOE={
   lion:{name:'개미지옥',hp:[10,.22],eat:2.6,reach:13,stay:45,spd:0,loot:5,cry:'개미지옥이 길목에 함정을 팠습니다!',log:'길목의 모래가 저절로 흘러내리다. 개미지옥이다.',fact:'개미지옥은 명주잠자리의 애벌레입니다. 모래 함정에 빠진 개미를 턱으로 잡습니다.',tip:'그대로 두면 지나는 개미가 빠집니다. 여럿이 덮쳐야 합니다'},
   spider:{name:'깡충거미',hp:[14,.32],eat:2.2,reach:26,stay:32,spd:34,loot:6,cry:'깡충거미가 뛰어듭니다!',log:'여덟 개의 눈이 풀 사이에서 빛나다. 깡충거미다.',fact:'깡충거미는 그물을 치지 않고 눈으로 보고 뛰어 사냥합니다.',tip:'멀리서도 뛰어 덮칩니다. 병정과 무기고가 있으면 수월합니다'},
   fly:{name:'벼룩파리',hp:[4,.05],n:[2,50],eat:3.4,reach:18,stay:24,spd:46,loot:1,air:1,cry:'벼룩파리가 머리 위를 맴돕니다!',log:'작은 날갯소리에 온 나라가 얼어붙다. 벼룩파리다.',fact:'벼룩파리는 개미 몸에 알을 낳습니다. 애벌레는 개미의 머리 속에서 자랍니다.',tip:'높이 날아 잘 맞지 않습니다. 개미산을 연구하면 떨어뜨릴 수 있습니다'},
-  toad:{name:'두꺼비',hp:[28,.6],eat:1.6,reach:34,stay:36,spd:17,loot:14,boss:1,cry:'두꺼비가 혀를 날립니다!',log:'땅이 울리다. 산만 한 두꺼비가 입구 앞에 앉다.',fact:'두꺼비 무리는 개미를 즐겨 먹습니다. 혀는 눈 깜짝할 사이에 다녀옵니다.',tip:'가장 큰 천적입니다. 무기고와 갑옷을 갖추고 온 나라가 덤벼야 합니다'},
+  toad:{name:'두꺼비',hp:[36,.78],eat:1.6,reach:34,stay:36,spd:17,loot:14,boss:1,cry:'두꺼비가 혀를 날립니다!',log:'땅이 울리다. 산만 한 두꺼비가 입구 앞에 앉다.',fact:'두꺼비 무리는 개미를 즐겨 먹습니다. 혀는 눈 깜짝할 사이에 다녀옵니다.',tip:'가장 큰 천적입니다. 무기고와 갑옷을 갖추고 온 나라가 덤벼야 합니다'},
   bear:{name:'물곰',hp:[12,.16],n:[2,60],stay:34,spd:12,loot:3,steal:6,cry:'물곰들이 먹이를 먹어 치웁니다!',log:'얼음 밑에서 깨어난 물곰들이 배를 채우러 오다.',fact:'2019년 달에 부딪힌 탐사선에는 마른 물곰 수천 마리가 타고 있었습니다. 살아 있는지는 아무도 모릅니다.',tip:'개미는 해치지 않지만 먹이를 먹어 치웁니다'},
-  rover:{name:'탐사 로봇',hp:[50,1],eat:1.1,reach:11,stay:99,spd:9,loot:10,crys:12,boss:1,cry:'거인의 탐사 로봇이 굴러옵니다!',log:'붉은 언덕 너머에서 바퀴 여섯 개가 굴러오다. 거인이 두고 간 것이다.',fact:'화성에는 임무를 마치고 멈춘 탐사 로봇들이 지금도 서 있습니다.',tip:'바퀴에 깔리지 않게 조심하며 멈춰 세우면 부품을 얻습니다'}
+  rover:{name:'탐사 로봇',hp:[70,1.4],eat:1.1,reach:11,stay:99,spd:9,loot:10,crys:12,boss:1,cry:'거인의 탐사 로봇이 굴러옵니다!',log:'붉은 언덕 너머에서 바퀴 여섯 개가 굴러오다. 거인이 두고 간 것이다.',fact:'화성에는 임무를 마치고 멈춘 탐사 로봇들이 지금도 서 있습니다.',tip:'바퀴에 깔리지 않게 조심하며 멈춰 세우면 부품을 얻습니다'}
 };
 // 나라가 기억하는 기술. 세대가 바뀌어도 이어진다. at: 몇 번째 땅부터, need: 먼저 알아야 할 기술 수
 const TECH={
@@ -205,6 +223,40 @@ const STORY=[
   {t:'화성에 심을 것',p:['붉은 흙에 내려앉았습니다. 씨앗이 처음으로 떨립니다.','이제 흙을 살리고, 정원을 짓고, 약속을 지킬 차례입니다.'],
     b:{40:'멈춰 선 거인의 로봇을 만나다. 먼지를 털어 주고 곁에 굴을 파다.',90:'씨앗 껍질에 실금이 가다. 온 나라가 숨을 죽이다.'},e:'붉은 땅에 초록 점 하나가 돋았다. 가장 작은 이들이 가장 먼 약속을 지켰다. 이름표의 뒷면에는 한 줄이 더 있었다. "누가 대신 심어 준다면, 고마워."'}
 ];
+// 이름표에서 떨어진 글자. [세대, 찾는 식구 수, 글자]. 네 땅에 걸쳐 모으면 뜻이 이어진다
+const LETTERS=[[0,90,'화'],[1,40,'성'],[2,90,'에'],[3,90,'심을 것']];
+const letters=s=>LETTERS.map(([g,k,c])=>s.gen>g||s.gen===g&&s.seen['b'+k]?c:'?');
+// 보물. 땅마다 셋뿐이고 한 번 찾으면 세대가 바뀌어도 남는다. fx는 규칙에서 fx(s,'이름')으로 더해 쓴다
+// 새로 더할 때: 여기 한 줄, 그림은 art/relics.js
+const RFX={store:['먹이 창고 +','','칸'],home:['쉴 곳 +','','마리'],speed:['걸음 ','%',' 빨라짐'],dig:['굴 파기 ','%',' 빨라짐'],egg:['알 낳기 ','%',' 빨라짐'],ink:['냄새샘 ','%',' 빨리 참'],atk:['싸움 ','%',' 강해짐'],root:['먹이가 저절로 조금씩 생김','',''],study:['연구 ','%',' 빨라짐']};
+const RELIC={
+  marble:{gen:0,fx:'ink',v:.2,name:'유리구슬',text:'들여다보면 온 나라가 거꾸로 서 있다. 아이가 가장 아끼던 구슬.'},
+  button:{gen:0,fx:'home',v:4,name:'파란 단추',text:'구멍 네 개짜리 커다란 방패. 어린 개미들이 차례로 드나들며 논다.'},
+  crayon:{gen:0,fx:'study',v:.1,name:'빨간 색연필 심',text:'벽에 대고 끌자 붉은 줄이 남는다. 이름표의 글씨와 같은 색이다.'},
+  key:{gen:1,fx:'dig',v:.1,name:'녹슨 열쇠',text:'무엇을 여는지는 모른다. 하지만 흙을 긁어내기에는 더없이 좋다.'},
+  coin2:{gen:1,fx:'store',v:15,name:'은빛 동전',text:'거인들은 이것을 모으려고 평생을 일했다고 한다. 먹을 수는 없다.'},
+  block:{gen:1,fx:'home',v:4,name:'장난감 블록',text:'위에 여덟 개의 둥근 탑이 있다. 거인도 밟으면 비명을 지른다.'},
+  cap:{gen:2,fx:'store',v:15,name:'병뚜껑',text:'빗물 연못에 띄우면 배가 된다. 스물한 마리가 타고도 가라앉지 않았다.'},
+  scale:{gen:2,fx:'atk',v:.1,name:'물고기 비늘',text:'빛에 따라 일곱 빛깔이 난다. 병정들이 갑옷으로 탐낸다.'},
+  snail:{gen:2,fx:'home',v:4,name:'달팽이 껍데기',text:'빙글빙글 끝없는 복도. 안쪽에서 바람 소리가 난다.'},
+  amber2:{gen:3,fx:'egg',v:.08,name:'호박 속 조상',text:'나무의 눈물에 갇힌 옛 개미. 개미는 공룡과 같은 시대를 살았다.'},
+  beewing:{gen:3,fx:'speed',v:.04,name:'꿀벌의 날개',text:'한 철에 온 들판을 돌아온 날개. 끝이 다 해어져 있다.'},
+  packet:{gen:3,fx:'root',v:.2,name:'꽃씨 봉투 조각',text:'"물은 하루 한 번, 말도 걸어 주세요." 아이의 글씨다.'},
+  bolt:{gen:4,fx:'dig',v:.1,name:'로켓 나사',text:'장난감 로켓에서 빠진 나사. 날지 못한 까닭이 이것이었을까.'},
+  bell:{gen:4,fx:'atk',v:.1,name:'고양이 방울',text:'이것이 울리면 땅이 흔들린다. 이제는 우리가 울린다.'},
+  glow:{gen:4,fx:'study',v:.1,name:'야광별 조각',text:'아이의 천장에서 떨어진 별. 밤마다 희미하게 북쪽 하늘을 흉내 낸다.'},
+  bead:{gen:5,fx:'ink',v:.2,name:'달 유리알',text:'운석이 부딪힐 때 녹아 튄 흙이 둥글게 굳었다. 화분의 구슬과 꼭 닮았다.'},
+  foil:{gen:5,fx:'store',v:15,name:'금빛 포장 조각',text:'거인의 착륙선에서 떨어졌다. 바람이 없는 곳이라 그 자리에 그대로 있었다.'},
+  meteor:{gen:5,fx:'speed',v:.04,name:'떠돌이 돌',text:'태양계만큼 오래된 돌. 우리보다 먼 길을 왔다.'},
+  tread:{gen:6,fx:'atk',v:.1,name:'로봇의 바퀴 조각',text:'구멍이 숭숭하다. 혼자서 아주 오래 걸은 바퀴다.'},
+  berry:{gen:6,fx:'egg',v:.08,name:'화성 블루베리',text:'먹을 수 없는 쇠구슬. 물이 있던 땅에서 자란다. 이 별에도 한때 물이 있었다.'},
+  pebble:{gen:6,fx:'root',v:.2,name:'마른 강의 조약돌',text:'모서리가 둥글다. 오래전 강물이 굴린 돌이다. 씨앗이 이 돌 곁에서 떨었다.'}
+};
+// 한 땅의 셋을 다 모으면 얻는 칭호. 하나마다 쉴 곳이 6마리 늘어난다
+const RSET=['화분의 고고학자','현관의 열쇠지기','연못의 선장','들판의 기록가','별을 줍는 이','달의 수집가','붉은 별의 역사가'],SETHOME=6;
+const relicsOf=g=>Object.keys(RELIC).filter(k=>RELIC[k].gen===g),setDone=(s,g)=>relicsOf(g).every(k=>s.relics.includes(k)),sets=s=>RSET.reduce((a,_,g)=>a+setDone(s,g),0);
+const fx=(s,k)=>s.relics.reduce((a,r)=>a+(RELIC[r]?.fx===k?RELIC[r].v:0),0)+(k==='home'?SETHOME*sets(s):0);
+const fxText=k=>{const r=RELIC[k],[a,b,c]=RFX[r.fx];return r.fx==='root'?a:a+(b?Math.round(r.v*100):r.v)+b+c};
 // 굴의 갈래. 처음 11곳은 얕은 층이고, 나머지는 왼쪽과 깊은 층으로 뻗는다 [가로, 깊이, 이어진 곳]
 const NODE={e:[54,0],q:[54,34]},PAR={q:'e'},SLOTS=[],DEPTH=300,LEFT=-112;
 for(const[i,x,y,p]of[['D',102,50,'q'],['A',98,20,'q'],['M1',8,46,'q'],['G',62,76,'q'],['E',148,46,'D'],['P1',44,120,'G'],['B',142,15,'A'],['H',110,82,'G'],['M2',-38,38,'M1'],['U1',92,130,'P1'],['F',192,54,'E'],['R1',-4,108,'P1'],['Y1',60,170,'P1'],['I',158,79,'H'],['C',186,20,'B'],['M3',-82,50,'M2'],['U2',138,120,'U1'],['Z1',12,164,'Y1'],['R2',-50,100,'R1'],['Y2',106,180,'Y1'],['J',206,86,'I'],['T1',48,218,'Y1'],['K',226,34,'C'],['U3',184,132,'U2'],['R3',-90,118,'R2'],['Z2',-36,170,'Z1'],['Y3',152,168,'Y2'],['T2',4,214,'T1'],['T3',96,226,'T1'],['J2',250,76,'J'],['K2',272,28,'K'],['U4',230,122,'U3'],['Y4',198,180,'Y3'],['Z3',-82,182,'Z2'],['T4',-42,222,'T2'],['T5',144,216,'T3'],['V1',56,264,'T1'],['V2',8,268,'V1'],['V3',104,272,'V1'],['T6',190,226,'T5']]){NODE[i]=[x,y];PAR[i]=p;SLOTS.push(i)}
@@ -219,7 +271,13 @@ const FIND={
   ruin:{name:'버려진 옛 굴',text:'방이 바로 2단계가 됩니다',log:'오래전 사라진 나라의 빈방을 발견하다. 벽이 아직 단단하다.'}
 };
 const FAR=['M3','J','K','R2','U3','Z1','Y2','T1','R3','Y3','T3','J2','K2','Z2'];
-const bury=used=>{const l=FAR.filter(i=>!used[i]).sort(()=>Math.random()-.5),o={};Object.keys(FIND).forEach((k,n)=>{if(l[n])o[l[n]]=k});return o};
+// 첫 보물은 가까운 곳에, 둘째는 그 너머에, 셋째는 깊고 먼 곳에. 보물이 아닌 것도 셋 섞인다
+const NEAR=[['E','H','P1','B','M2'],['F','I','U1','R1','C','Y1']];
+const bury=(used,gen=0,have=[])=>{const mix=l=>l.filter(i=>!used[i]).sort(()=>Math.random()-.5),o={},t=relicsOf(gen).filter(k=>!have.includes(k)).sort(()=>Math.random()-.5),x=['root','amber','spring','coin'].sort(()=>Math.random()-.5)[0];
+  for(const N of NEAR){const near=mix(N)[0];if(near&&t.length)o[near]=t.shift()}const l=mix(FAR);[...t,'ruin','acorn',x].forEach((k,n)=>{if(l[n])o[l[n]]=k});return o};
+// 받침에 맞는 조사를 붙인다. jo('무기고','이') → 무기고가
+const JO={'을':'를','이':'가','은':'는','으로':'로','과':'와'};
+const jo=(w,p)=>{const c=(''+w).trim().slice(-1),n=c.charCodeAt(0)-44032,f=n>=0&&n<11172?n%28:/[0-9]/.test(c)?[21,8,0,16,0,0,1,8,8,0][+c]:0;return w+(p==='으로'?(f&&f!==8?p:JO[p]):f?p:JO[p])};
 const GRAVE=14;
 const NAMES=['보리','콩이','깨알','좁쌀','팥이','밤톨','토리','솔이','찐빵','호두','두부','감자','단추','구슬','이슬','모래','참깨','조약돌','누룽지','망개'];
 const nameOf=id=>{const n=Math.floor(id/NAMES.length);return NAMES[id%NAMES.length]+(n?` ${n+1}세`:'')};
@@ -249,7 +307,7 @@ const ROOM={
   lab:{name:'연구실',text:'기술을 연구합니다. 배운 것은 다음 세대에도 남습니다',at:22,mat:{crys:4}},
   armory:{name:'무기고',text:'모든 개미가 30% 세게 싸웁니다',at:28,mat:{shell:5}},
   gym:{name:'체력단련실',text:'모든 개미가 8% 빨리 걷습니다',at:36,mat:{resin:6}},
-  clinic:{name:'치료실',text:'싸우다 다친 개미를 넷 중 하나꼴로 살립니다',at:44,mat:{resin:4,shell:3}},
+  clinic:{name:'치료실',text:'싸우다 다친 개미를 살립니다. 한 단계마다 25%씩 오릅니다',at:44,mat:{resin:4,shell:3}},
   pad:{name:'발사대',text:'도토리 로켓을 세웁니다. 다음 별로 가는 문입니다',tech:'rocket',max:1,mat:{resin:15,shell:15,crys:15}},
   garden:{name:'씨앗 정원',text:'긴 여행을 함께한 씨앗을 심을 자리입니다',tech:'terra',max:1,mat:{resin:15,shell:10,crys:20}}
 };
@@ -263,20 +321,47 @@ const KIND={
   cake:{name:'달토끼의 떡',n:14,val:1.4},cheese:{name:'달 치즈',n:18,val:1.4},spud:{name:'화성 감자',n:17,val:1.5},moss:{name:'붉은 이끼',n:14,val:1.3},
   sap:{name:'나뭇진',n:5,val:1,mat:'resin'},husk:{name:'딱정벌레 껍데기',n:5,val:1,mat:'shell'},gem:{name:'수정 조각',n:5,val:1,mat:'crys'}
 };
+// 물려주는 것. 땅을 떠날 때마다 셋 가운데 하나를 고른다. 셋은 늘 서로 다른 갈래(cat)에서 나온다
+// 효과는 규칙 쪽에서 has(s,'이름')으로 찾아 쓴다. 새로 더할 때는 여기 한 줄, 쓰는 곳 한 군데면 된다
 const TRAIT={
-  stomach:{name:'나눔 위장',text:'먹이를 한 번에 40% 더 나릅니다',fact:'개미는 먹이를 담는 위가 따로 있어 동료에게 입으로 나눠 줍니다.'},
-  raft:{name:'뗏목 본능',text:'홍수에 알을 잃지 않습니다',fact:'불개미는 서로 몸을 엮어 물에 뜨는 뗏목이 됩니다.'},
-  jaw:{name:'큰 턱',text:'싸움이 두 배로 강해집니다',fact:'덫턱개미의 턱은 동물 가운데 손꼽히게 빠릅니다.'},
-  fertile:{name:'다산 여왕',text:'알을 40% 빨리 낳습니다',fact:'어떤 여왕개미는 평생 수백만 개의 알을 낳습니다.'},
-  legs:{name:'긴 다리',text:'모두 25% 빨리 걷습니다',fact:'사하라은개미는 1초에 제 몸길이의 백 배쯤 달립니다.'}
+  // 먹이
+  stomach:{cat:'food',name:'나눔 위장',text:'먹이를 한 번에 40% 더 나릅니다',fact:'개미는 먹이를 담는 위가 따로 있어 동료에게 입으로 나눠 줍니다.'},
+  cellar:{cat:'food',name:'꿀단지 배',text:'먹이방 하나에 먹이를 20 더 담습니다',fact:'꿀단지개미는 천장에 매달려 제 배를 창고로 씁니다.'},
+  farmer:{cat:'food',name:'농부의 손',text:'버섯방에서 먹이가 60% 더 납니다',fact:'잎꾼개미는 수천만 년 전부터 버섯을 길렀습니다.'},
+  herd:{cat:'food',name:'목동의 더듬이',text:'진딧물이 단물을 두 배 빨리 냅니다',fact:'어떤 개미는 진딧물의 알을 굴에 들여 겨울을 나게 합니다.'},
+  // 싸움과 바깥일
+  jaw:{cat:'war',name:'큰 턱',text:'싸움이 두 배로 강해집니다',fact:'덫턱개미의 턱은 동물 가운데 손꼽히게 빠릅니다.'},
+  stink:{cat:'war',name:'고약한 냄새',text:'습격과 비가 30% 뜸해집니다',fact:'냄새집개미는 밟히면 썩은 코코넛 냄새가 납니다.'},
+  heal:{cat:'war',name:'핥아 주는 혀',text:'치료실이 없어도 다친 개미 넷 중 하나를 살립니다',fact:'마타벨레개미는 다친 동료를 집으로 데려와 상처를 핥아 치료합니다.'},
+  raft:{cat:'war',name:'뗏목 본능',text:'비와 운석과 모래폭풍에 아무도 잃지 않습니다',fact:'불개미는 서로 몸을 엮어 물에 뜨는 뗏목이 됩니다.'},
+  eyes:{cat:'war',name:'하늘을 읽는 눈',text:'50% 더 멀리 보고 더 멀리 정찰합니다',fact:'사막개미는 사람 눈에 안 보이는 하늘빛의 결을 보고 집을 찾습니다.'},
+  // 여왕과 새끼
+  fertile:{cat:'queen',name:'다산 여왕',text:'알을 40% 빨리 낳습니다',fact:'어떤 여왕개미는 평생 수백만 개의 알을 낳습니다.'},
+  wings:{cat:'queen',name:'든든한 날개 근육',text:'새 땅에서 여왕의 영양이 40% 많습니다',fact:'여왕은 쓸모없어진 날개 근육을 녹여 첫 새끼를 먹입니다.'},
+  nanny:{cat:'queen',name:'다정한 유모',text:'새끼가 20% 빨리 자랍니다',fact:'개미는 알을 쉬지 않고 핥아 곰팡이를 막습니다.'},
+  long:{cat:'queen',name:'긴 목숨',text:'모두 40% 오래 삽니다',fact:'어떤 여왕개미는 스무 해 넘게 살았습니다.'},
+  // 살림과 배움
+  legs:{cat:'home',name:'긴 다리',text:'모두 25% 빨리 걷습니다',fact:'사하라은개미는 1초에 제 몸길이의 백 배쯤 달립니다.'},
+  weave:{cat:'home',name:'베 짜는 손',text:'쉼방 하나에 8마리가 더 삽니다',fact:'베짜기개미는 애벌레가 뽑은 실로 잎을 이어 집을 짓습니다.'},
+  spade:{cat:'home',name:'삽 같은 앞발',text:'굴을 35% 빨리 팝니다',fact:'잎꾼개미의 굴은 땅속 몇 미터까지 내려갑니다.'},
+  zinc:{cat:'home',name:'아연 이빨',text:'재료를 열 번에 네 번은 두 개씩 나릅니다',fact:'잎꾼개미의 이빨에는 아연이 들어 있어 단단합니다.'},
+  memory:{cat:'home',name:'외우는 더듬이',text:'연구가 40% 빨라집니다',fact:'개미는 냄새와 먹이의 짝을 몇 번 만에 외웁니다.'},
+  gland:{cat:'home',name:'큰 냄새샘',text:'한 번에 두 곳을 더 이을 수 있습니다',fact:'냄새길은 여러 마리가 덧칠할수록 진해집니다.'}
 };
-function fresh(gen=0,traits=[],tech=[]){return{v:4,mat:{resin:0,shell:0,crys:0},tech:[...tech],study:null,mspawn:6,goal:GOAL[gen],bodies:[],graves:0,births:0,law:{},finds:bury({}),got:{},bill:null,mig:0,gen,traits,phase:0,t:0,reserve:100,dug:0,food:0,brood:[],ants:[],id:1,rooms:{},dig:null,foods:[],spawn:1,lay:0,foes:[],alarm:0,rain:null,next:gen?48:CFG.event.first,evn:gen?1:0,rep:false,gov:'mon',turm:0,reforms:0,self:0,lock:0,ink:CFG.ink.max,vote:null,voteT:0,eggs:0,seen:{},
-  stat:{mon:{t:0,born:0,taps:0},rep:{t:0,born:0,taps:0}}}}
+// 이번에 고를 셋. 같은 나라에서는 다시 열어도 같다
+const offer=s=>{const h=k=>{let x=s.births*31+s.graves*17+s.gen*101;for(const c of k)x=(x*33+c.charCodeAt(0))%9973;return x},l=Object.keys(TRAIT).filter(k=>!s.traits.includes(k)).sort((a,b)=>h(a)-h(b)),o=[];
+  for(const k of l)if(o.length<3&&!o.some(j=>TRAIT[j].cat===TRAIT[k].cat))o.push(k);for(const k of l)if(o.length<3&&!o.includes(k))o.push(k);return o};
+function fresh(gen=0,traits=[],tech=[],relics=[]){const s={v:4,mat:{resin:0,shell:0,crys:0},tech:[...tech],study:null,mspawn:6,goal:GOAL[gen],bodies:[],graves:0,births:0,law:{},finds:bury({},gen,relics),relics:[...relics],queue:[],got:{},bill:null,mig:0,gen,traits,phase:0,t:0,reserve:traits.includes('wings')?140:100,dug:0,food:0,brood:[],ants:[],id:1,rooms:{},digs:[],foods:[],spawn:1,lay:0,foes:[],alarm:0,rain:null,next:gen?48:CFG.event.first,evn:gen?1:0,rep:false,gov:'mon',turm:0,reforms:0,self:0,lock:0,ink:CFG.ink.max,vote:null,voteT:0,eggs:0,seen:{},
+  stat:{mon:{t:0,born:0,taps:0},rep:{t:0,born:0,taps:0}}};newFog(s);return s}
 // 예전 저장을 새 규칙에 맞춘다
-function mend(s){s.gov??=s.rep?'rep':'mon';s.turm??=0;s.reforms??=0;s.ink??=CFG.ink.max;s.got??={};s.finds??=bury(s.rooms);s.mat??={resin:0,shell:0,crys:0};s.tech??=[];s.study??=null;s.mspawn??=3;s.goal??=CFG.goal;if(s.rain&&s.rain.swept===undefined)s.rain=null;if(s.vote&&(s.vote.win===undefined||s.vote.n[0]+s.vote.n[1]>s.ants.length))s.vote=null;return s}
+function mend(s){s.gov??=s.rep?'rep':'mon';s.turm??=0;s.reforms??=0;s.ink??=CFG.ink.max;s.got??={};if(!s.relics){s.relics=[];s.finds=bury(s.rooms,s.gen)}s.finds??={};s.queue??=[];s.mat??={resin:0,shell:0,crys:0};s.tech??=[];s.study??=null;s.mspawn??=3;s.goal=Math.min(s.goal??CFG.goal,GOAL[s.gen]??CFG.goal);s.digs??=s.dig?[s.dig]:[];delete s.dig;if(s.rain&&s.rain.swept===undefined)s.rain=null;if(s.vote&&(s.vote.win===undefined||s.vote.n[0]+s.vote.n[1]>s.ants.length))s.vote=null;s.gen=Math.max(0,Math.min(WORLD.length-1,s.gen|0));
+  // 안개가 없던 때의 저장: 입구 둘레와 이미 알던 먹이는 아는 곳으로 친다
+  if(s.fog?.length!==fogW(s)*FOGH){newFog(s);for(let x=NODE.e[0]-60;x<NODE.e[0]+110;x+=CELL)s.fog[cell(s,x,0)]=1;for(const f of s.foods){f.seen=1;s.fog[cell(s,f.x,0)]=1}}
+  // 저장하면 끊어지는 연결을 다시 잇는다: 시신을 나르던 개미와 그 시신
+  for(const a of s.ants)if(a.b)a.b=s.bodies.find(b=>b.id===a.b.id)||null;for(const b of s.bodies)if(b.by&&!s.ants.some(a=>a.b===b)){b.by=0;b.up=0}return s}
 const has=(s,k)=>s.traits.includes(k);
 const knows=(s,k)=>s.tech.includes(k);
-const inkMax=s=>CFG.ink.max+(knows(s,'radio')?2:0);
+const inkMax=s=>CFG.ink.max+(knows(s,'radio')?2:0)+(has(s,'gland')?2:0);
 // 재료가 넉넉한지, 내는 일
 const afford=(s,m)=>!m||MATS.every(k=>s.mat[k]>=(m[k]||0));
 const spend=(s,m)=>{for(const k in m||{})s.mat[k]-=m[k]};
@@ -286,18 +371,24 @@ const goalRoom=s=>s.gen>=6?'garden':s.gen>=4?'pad':null;
 const ready=s=>pop(s)>=s.goal&&(!goalRoom(s)||lvl(s,goalRoom(s))>0);
 const pop=s=>s.ants.length;
 const lvl=(s,k)=>Object.values(s.rooms).reduce((a,r)=>a+(r.type===k?r.lv:0),0);
-const popCap=s=>12+32*lvl(s,'home');
+const popCap=s=>12+(has(s,'weave')?40:32)*lvl(s,'home')+fx(s,'home');
 const broodCap=s=>5+9*lvl(s,'nursery');
-const foodCap=s=>40+60*lvl(s,'store');
+const foodCap=s=>40+(has(s,'cellar')?80:60)*lvl(s,'store')+fx(s,'store');
 const built=s=>Object.values(s.rooms).reduce((a,r)=>a+r.lv,0);
 // 재료로 짓는 특별한 방은 보통 방의 값을 올리지 않는다
-const basic=s=>Object.values(s.rooms).reduce((a,r)=>a+(ROOM[r.type].mat?0:r.lv),0);
+// 동시에 팔 수 있는 곳. 식구가 늘면 늘어난다. 비운 동안에는 한 곳만 판다
+const CREW=[0,50,110],crews=s=>s.calm?1:CREW.filter(n=>pop(s)>=n).length,busy=s=>s.digs.length>=crews(s);
+const digging=(s,id)=>s.digs.find(d=>d.id===id);
+// 짓고 있는 것까지 친 단계. 값과 다음에 지을 방은 이것으로 따진다
+const pend=(s,k)=>s.digs.reduce((a,d)=>a+(s.rooms[d.id].type===k),0),plan=(s,k)=>lvl(s,k)+pend(s,k);
+const basic=s=>Object.values(s.rooms).reduce((a,r)=>a+(ROOM[r.type].mat?0:r.lv),0)+s.digs.filter(d=>!ROOM[s.rooms[d.id].type].mat).length;
 const roomMax=t=>ROOM[t].max||3;
-const matCost=(s,t)=>{const m=ROOM[t].mat;if(!m)return null;const o={},k=1+lvl(s,t);for(const i in m)o[i]=m[i]*k;return o};
+const matCost=(s,t)=>{const m=ROOM[t].mat;if(!m)return null;const o={},k=1+plan(s,t);for(const i in m)o[i]=m[i]*k;return o};
 const known=(s,t)=>{const r=ROOM[t];return(!r.at||pop(s)>=r.at||lvl(s,t)>0)&&(!r.tech||knows(s,r.tech)&&goalRoom(s)===t)};
 // 10단계까지는 20%씩, 그 뒤로는 13씩만 오른다. 많이 지은 나라가 막히지 않게
 const basePrice=b=>b<=10?CFG.room.base*Math.pow(CFG.room.grow,b):CFG.room.base*Math.pow(CFG.room.grow,10)+(b-10)*13;
-const roomCost=(s,type)=>{if(type&&ROOM[type].mat)return Math.min(Math.floor(foodCap(s)*.7),16+9*(built(s)-basic(s)));const c=Math.round(basePrice(basic(s))*(s.gov==='fed'?.8:1));return type==='store'?Math.min(c,Math.floor(foodCap(s)*.7)):c};
+const roomCost=(s,type)=>{if(type&&ROOM[type].mat)return Math.min(Math.floor(foodCap(s)*.7),Math.round((16+9*(built(s)+s.digs.length-basic(s)))*(s.gov==='fed'?.8:1)));const c=Math.round(basePrice(basic(s))*(s.gov==='fed'?.8:1));return type==='store'?Math.min(c,Math.floor(foodCap(s)*.7)):c};
+const queued=(s,id)=>s.queue.find(q=>q.id===id);
 const isS=n=>n==='e'||typeof n==='number';
 const SX=n=>n==='e'?NODE.e[0]:n;
 const XY=n=>typeof n==='number'?[n,0]:NODE[n];
@@ -314,8 +405,8 @@ const rnd=Math.random;
 // 둘을 골라 입구에서 가까운 방으로 간다
 const near2=l=>{const p=()=>l[rnd()*l.length|0],a=p(),b=p(),d=i=>NODE[i][1]+Math.abs(NODE[i][0]-NODE.e[0])*.6;return d(a)<=d(b)?a:b};
 const nestRoom=(s,k)=>{const l=Object.keys(s.rooms).filter(i=>s.rooms[i].type===k&&s.rooms[i].lv>0);return l.length?near2(l):'q'};
-const jobs=s=>{const c={forage:0,nurse:0,dig:0,fight:0,bury:0,haul:0,rest:0};for(const a of s.ants)c[a.job]++;return c};
-function born(s,k,at){const L=CFG.life[k];s.births++;s.ants.push({no:s.births-1,age:0,life:L[0]+rnd()*L[1],n:0,id:s.id++,k,at,path:[],t:0,st:'idle',job:'rest',w:rnd(),c:0,f:0});s.stat[s.rep?'rep':'mon'].born++}
+const jobs=s=>{const c={forage:0,nurse:0,dig:0,fight:0,bury:0,haul:0,scout:0,rest:0};for(const a of s.ants)c[a.job]++;return c};
+function born(s,k,at){const L=CFG.life[k];s.births++;s.ants.push({no:s.births-1,age:0,life:(L[0]+rnd()*L[1])*(has(s,'long')?1.4:1),n:0,id:s.id++,k,at,path:[],t:0,st:'idle',job:'rest',w:rnd(),c:0,f:0});s.stat[s.rep?'rep':'mon'].born++}
 
 // ---- 여왕의 홀로서기
 function queenTap(s,ev){const F=CFG.found;
@@ -323,16 +414,42 @@ function queenTap(s,ev){const F=CFG.found;
   else if(s.phase===1){s.dug=Math.min(1,s.dug+1/F.dig);ev.push({t:'dig'});if(s.dug>=.999)s.phase=2}
   else if(s.phase===2){s.phase=3;ev.push({t:'seal'})}
   else if(s.phase===3){if(s.eggs<F.maxEgg&&s.reserve>=F.egg){s.reserve-=F.egg;s.eggs++;s.brood.push({s:0,p:0,h:0});ev.push({t:'egg'})}else feed(s,ev)}
-  else if(s.phase===4){if(ready(s)){s.phase=5;ev.push({t:'flight'})}else if(layEgg(s))ev.push({t:'egg'});else ev.push({t:'noegg'})}
+  else if(s.phase===4){if(ready(s)&&!s.foes.length&&!s.rain){s.phase=5;ev.push({t:'flight'})}else if(layEgg(s))ev.push({t:'egg'});else ev.push({t:'noegg'})}
 }
 function feed(s,ev){const b=s.brood.find(b=>b.s===1&&!b.h);if(s.phase!==3||!b)return false;s.reserve=Math.max(0,s.reserve-CFG.found.feed);b.h=1;ev.push({t:'feed'});return true}
-function layEgg(s){if(s.hold&&pop(s)+s.brood.length>=s.hold||s.food<CFG.eat[0]||s.brood.length>=broodCap(s)||pop(s)+s.brood.length>=popCap(s))return false;s.food-=CFG.eat[0];s.brood.push({s:0,p:0,h:0});return true}
+function layEgg(s){if(s.turm>0||s.hold&&pop(s)+s.brood.length>=s.hold||s.food<CFG.eat[0]||s.brood.length>=broodCap(s)||pop(s)+s.brood.length>=popCap(s))return false;s.food-=CFG.eat[0];s.brood.push({s:0,p:0,h:0});return true}
 
+// ---- 안개. 땅은 처음에 모두 어둡다. 개미가 다녀온 곳은 걷히고(s.fog), 지금 개미가 있는 곳만 실시간으로 보인다(sight)
+// 칸 하나는 가로세로 10. 맨 윗줄은 땅 위, 그 아래는 땅속 깊이다
+const CELL=10,FOGH=1+Math.ceil(DEPTH/CELL),FOG={ant:16,under:15,room:[34,24],door:32,beyond:5,own:.7};
+const fogW=s=>Math.ceil((right(s)-LEFT)/CELL),col=(s,x)=>Math.max(0,Math.min(fogW(s)-1,Math.floor((x-LEFT)/CELL)));
+const cell=(s,x,d)=>col(s,x)+fogW(s)*(d<=0?0:Math.min(FOGH-1,1+Math.floor(d/CELL)));
+const explored=(s,x,d=0)=>!!s.fog[cell(s,x,d)];
+const SIGHT=new WeakMap(),sight=s=>SIGHT.get(s)||lookAround(s),inSight=(s,x,d=0)=>!!sight(s)[cell(s,x,d)];
+const eye=s=>FOG.ant*(has(s,'eyes')?1.5:1)*(knows(s,'radio')?1.25:1);
+function lookAround(s){const W=fogW(s),v=new Uint8Array(W*FOGH);
+  const top=(x,r)=>{for(let i=col(s,x-r),j=col(s,x+r);i<=j;i++)v[i]=1};
+  const den=(x,d,rx,ry)=>{for(let y=Math.max(0,d-ry);y<=d+ry+CELL-1&&y<DEPTH+CELL;y+=CELL)for(let u=x-rx;u<=x+rx+CELL-1;u+=CELL){const Y=Math.floor(y/CELL)*CELL+5,U=Math.floor((u-LEFT)/CELL)*CELL+LEFT+5;if(((U-x)/(rx+3))**2+((Y-d)/(ry+3))**2<=1&&U>=LEFT&&U<right(s))v[cell(s,U,Y)]=1}};
+  top(NODE.e[0],FOG.door);den(...NODE.q,...FOG.room);for(let d=5;d<NODE.q[1];d+=8)den(NODE.e[0],d,8,6);
+  for(const i in s.rooms)s.rooms[i].lv?den(...NODE[i],...FOG.room):den(...NODE[i],14,10);
+  const r=eye(s);for(const a of s.ants){let[x,d]=XY(a.at);if(a.path.length){const q=XY(a.path[0]);x+=(q[0]-x)*a.t;d+=(q[1]-d)*a.t}if(d<4)top(x,r);if(d>0)den(x,d,FOG.under,12)}
+  if(s.big)top(s.big.x,14);
+  SIGHT.set(s,v);return v}
+function newFog(s){s.fog=new Array(fogW(s)*FOGH).fill(0);lookAround(s).forEach((q,i)=>{if(q)s.fog[i]=1})}
+function fogStep(s,dt,ev){s.fogT=(s.fogT||0)-dt;if(s.fogT>0)return;s.fogT=.25;const v=lookAround(s);for(let i=0;i<v.length;i++)if(v[i])s.fog[i]=1;
+  for(const f of s.foods)if(!f.seen&&inSight(s,f.x)){f.seen=1;ev.push(f.kind==='aphid'?{t:'aphid'}:{t:'spotted',x:f.x,m:KIND[f.kind].mat})}}
+// 아직 가 보지 않은 땅 가운데 입구에서 가까운 양쪽 끝. 스스로는 식구가 는 만큼만 멀리 간다
+const frontier=s=>{const e=NODE.e[0],o=[];for(const d of[-1,1])for(let x=e+d*CELL;x>LEFT+4&&x<right(s)-6;x+=d*CELL)if(!explored(s,x)){o.push(x+d*FOG.beyond);break}return o};
+function scoutSpot(s){const n=pop(s),l=frontier(s).filter(x=>Math.abs(x-NODE.e[0])<90+n*4*(has(s,'eyes')?1.5:1));if(l.length)return l[rnd()*l.length|0];
+  for(let i=0;i<6;i++){const x=LEFT+8+rnd()*(right(s)-LEFT-20);if(explored(s,x)&&!inSight(s,x))return x}return null}
+const scouts=s=>s.calm?1:Math.min(5,1+Math.floor(pop(s)/12));
+// 어두운 곳을 누르면 그리로 정찰을 보낸다
+function scoutTo(s,x,ev){if(!canLink(s)||s.foes.length)return false;x=Math.max(LEFT+6,Math.min(right(s)-8,x));const l=idle(s,x).slice(0,2);if(!l.length)return false;for(const a of l)send(a,x,'go','scout');ev.push({t:'scout',x});return true}
 // ---- 플레이어 행동
 const canLink=s=>s.phase===4&&!(s.rain&&(s.rain.called||s.rain.plug||s.rain.t>CFG.rain.warn));
 function mark(s,id,ev){return link(s,[id],ev)}
 // 한 획으로 이은 먹이가 많을수록 그 길로 나르는 양이 는다. 한 번 이은 길은 먹이가 떨어질 때까지 개미들이 지킨다
-function link(s,ids,ev){if(!canLink(s))return false;const l=[...new Set(ids)].map(i=>s.foods.find(f=>f.id===i)).filter(Boolean).slice(0,Math.floor(s.ink+1e-6));if(!l.length)return false;
+function link(s,ids,ev){if(!canLink(s))return false;const l=[...new Set(ids)].map(i=>s.foods.find(f=>f.id===i&&f.seen)).filter(Boolean).slice(0,Math.floor(s.ink+1e-6));if(!l.length)return false;
   const b=1+CFG.ink.combo*(l.length-1),team=s.rep?1:Math.min(6,2+Math.floor(pop(s)/12));s.ink-=l.length;s.stat[s.rep?'rep':'mon'].taps++;let n=0;
   if(s.rep)s.self=Math.max(0,s.self-CFG.auto.perTap);
   for(const f of l){f.line=1;f.bonus=Math.max(f.bonus||1,b);f.scent=Math.min(CFG.scent.max,f.scent+(s.rep?.4:.7));for(const a of idle(s,f.x).slice(0,Math.min(team,Math.ceil(f.left)))){a.f=f.id;send(a,f.x,'go','forage');n++}}
@@ -353,7 +470,7 @@ function bigStep(s,dt,ev){const n=pop(s);
   if(s.rep&&s.self>.15&&(b.auto=(b.auto||0)+dt)>2.2-1.2*s.self){b.auto=0;if(k<b.need)rally(s,[])}
   if(k>=b.need){if(!b.go){b.go=1;ev.push({t:'heave'})}b.x-=dt*(9+2*Math.min(3,k-b.need))*(1+b.push);for(const a of s.ants)if(a.job==='haul'&&a.st==='hold')a.at=b.x}
   else b.go=0;
-  const end=b.x<=NODE.e[0]+6;if(end){const v=Math.min(b.val,foodCap(s)-s.food);s.food+=v;if(b.kind==='star')gainMat(s,'crys',8);ev.push({t:'bigin',v:Math.round(b.val)})}
+  const end=b.x<=NODE.e[0]+6;if(end){const v=Math.min(b.val,foodCap(s)-s.food);s.food+=v;if(b.kind==='star')gainMat(s,'crys',8);ev.push({t:'bigin',v:Math.round(v),full:v<b.val-1})}
   if(end||(!b.go&&b.t>CFG.big.stay+n*.1)){if(!end)ev.push({t:'biglost'});s.big=null;for(const a of s.ants)if(a.job==='haul'){if(end&&a.st==='hold')a.n++;send(a,'q','go','rest')}}}
 function alarm(s,ev){if(!s.foes.length)return false;s.alarm=5;for(const a of s.ants)if(a.job!=='fight'&&!a.c&&a.job!=='nurse')a.w=0,a.st==='stay'&&(a.st='idle');ev.push({t:'alarm'});return true}
 // ---- 큰비. 밖에 있는 개미를 불러들이고, 물이 들기 전에 문을 닫는다. 닫으면 정말로 아무도 드나들지 못한다
@@ -372,27 +489,39 @@ function rainStep(s,dt,ev){const r=s.rain,R=CFG.rain;r.t+=dt;r.pass=Math.min(3,(
   if(r.t>R.end){const ok=!r.lost&&!r.swept;ev.push({t:'rainend',lost:r.lost,swept:r.swept,ok});s.rain=null;
     if(ok){const n=pop(s);s.big={kind:WORLD[s.gen].wx?'star':'worm',x:130+rnd()*60,need:Math.min(16,Math.round(3+n*.11)),val:Math.round((12+n*.75)*1.4),t:0,go:0,push:0};s.bigT=CFG.big.gap;ev.push({t:'worm'})}}}
 const canPay=(s,t)=>known(s,t)&&s.food>=roomCost(s,t)&&afford(s,matCost(s,t));
-function site(s,type){const old=Object.keys(s.rooms).find(i=>s.rooms[i].type===type&&s.rooms[i].lv<roomMax(type)),nw=SLOTS.find(i=>!s.rooms[i]&&open(s,i));if(ROOM[type].mat)return lvl(s,type)?old||null:nw||null;return(Object.keys(s.rooms).length<=built(s)/1.15?nw||old:old||nw)||null}
+function site(s,type){const old=Object.keys(s.rooms).find(i=>s.rooms[i].type===type&&s.rooms[i].lv<roomMax(type)&&!digging(s,i)&&!queued(s,i)),can=i=>!s.rooms[i]&&open(s,i)&&!queued(s,i),nw=SLOTS.find(i=>can(i)&&RELIC[s.finds[i]]&&explored(s,...NODE[i]))||SLOTS.find(can);if(ROOM[type].mat)return plan(s,type)?old||null:nw||null;return(Object.keys(s.rooms).length<=built(s)/1.15?nw||old:old||nw)||null}
 function open(s,i){return!s.rooms[i]&&(PAR[i]==='q'||(s.rooms[PAR[i]]?.lv>0))}
-function build(s,id,type,ev){if(s.phase!==4||s.dig||!id)return false;const r=s.rooms[id],c=roomCost(s,type);if(!canPay(s,type)||(r?r.lv>=roomMax(type)||r.type!==type:!open(s,id)))return false;
-  s.food-=c;spend(s,matCost(s,type));s.dig={id,p:0,need:CFG.room.work*(1+basic(s)*.35)*(ROOM[type].mat?.7:1)};if(!r)s.rooms[id]={type,lv:0};ev.push({t:'build',type});return true}
+function build(s,id,type,ev){if(s.phase!==4||busy(s)||!id||digging(s,id)||ROOM[type].max&&plan(s,type)>=ROOM[type].max)return false;const r=s.rooms[id],c=roomCost(s,type);if(!canPay(s,type)||(r?r.lv>=roomMax(type)||r.type!==type:!open(s,id)))return false;
+  const need=CFG.room.work*(1+basic(s)*.35)*(ROOM[type].mat?.7:1);s.food-=c;spend(s,matCost(s,type));if(!r)s.rooms[id]={type,lv:0};s.digs.push({id,p:0,need});ev.push({t:'build',type});return true}
 // 지금 꼭 있어야 하는 방. 없으면 null
-function must(s){if(pop(s)+s.brood.length>=popCap(s)*.8&&popCap(s)<s.goal)return'home';
-  if(s.brood.length>=broodCap(s)*.8&&s.food>roomCost(s)*.6)return'nursery';if(!lvl(s,'farm')&&pop(s)>22)return'farm';if(!lvl(s,'guard')&&pop(s)>18)return'guard';return null}
+const capSoon=s=>popCap(s)+(has(s,'weave')?40:32)*pend(s,'home');
+function must(s){if(pop(s)+s.brood.length>=capSoon(s)*.8&&capSoon(s)<s.goal)return'home';
+  if(s.brood.length>=(broodCap(s)+9*pend(s,'nursery'))*.8&&s.food>roomCost(s)*.6)return'nursery';if(!plan(s,'farm')&&pop(s)>22)return'farm';if(!plan(s,'guard')&&pop(s)>18)return'guard';return null}
+// 아직 배울 것이 남았는가. 다 익힌 나라에는 연구실을 권하지 않는다
+const learnable=s=>s.tech.length<TECHS.length;
 // 재료가 모이면 지을 만한 특별한 방
-function want(s){const g=goalRoom(s);if(g&&!lvl(s,g)&&canPay(s,g)&&site(s,g))return g;
-  if(g&&knows(s,ROOM[g].tech)&&!lvl(s,g))return null; // 떠날 채비를 할 때는 재료를 아낀다
-  const n=pop(s);return['lab','armory','clinic','gym'].find(k=>known(s,k)&&lvl(s,k)<(n>=100&&k!=='lab'?2:1)&&afford(s,matCost(s,k))&&site(s,k))||null}
-function need(s){if(roomCost(s)>foodCap(s)*.85)return'store';if(pop(s)>30&&!lvl(s,'lab')&&canPay(s,'lab')&&site(s,'lab'))return'lab';const k=must(s)||want(s);if(k)return k;
-  if(popCap(s)<s.goal)return'home';return['nursery','store','farm'].reduce((a,b)=>lvl(s,b)<lvl(s,a)?b:a)}
+function want(s){const g=goalRoom(s);if(g&&!plan(s,g)&&canPay(s,g)&&site(s,g))return g;
+  if(g&&knows(s,ROOM[g].tech)&&!plan(s,g))return null; // 떠날 채비를 할 때는 재료를 아낀다
+  const n=pop(s);return['lab','armory','clinic','gym'].find(k=>known(s,k)&&(k!=='lab'||learnable(s))&&plan(s,k)<(n>=100&&k!=='lab'?2:1)&&afford(s,matCost(s,k))&&site(s,k))||null}
+function need(s){if(roomCost(s)>foodCap(s)*.85&&!pend(s,'store'))return'store';if(pop(s)>30&&learnable(s)&&!plan(s,'lab')&&canPay(s,'lab')&&site(s,'lab'))return'lab';const k=must(s)||want(s);if(k)return k;
+  if(capSoon(s)<s.goal)return'home';return['nursery','store','farm'].reduce((a,b)=>plan(s,b)<plan(s,a)?b:a)}
 // 여왕이 없는 동안에는 꼭 필요한 방만 짓는다
 const content=s=>!!s.calm&&!(pop(s)<s.hold&&must(s));
+// 공사 예약. 자리가 나고 값이 모이면 차례로 시작한다. 값은 시작할 때 낸다
+const QUEUE=3;
+function reserve(s,id,type,ev){const r=s.rooms[id];if(s.phase!==4||s.queue.length>=QUEUE||queued(s,id)||digging(s,id)||(r?r.type!==type||r.lv>=roomMax(type):!open(s,id))||ROOM[type].max&&plan(s,type)>=ROOM[type].max)return false;s.queue.push({id,type});ev.push({t:'reserve',type,id});return true}
+const unreserve=(s,id)=>{s.queue=s.queue.filter(q=>q.id!==id)};
+function queueStep(s,ev){const q=s.queue[0];if(!q||busy(s))return;const r=s.rooms[q.id];if(digging(s,q.id)||(r?r.type!==q.type||r.lv>=roomMax(q.type):!open(s,q.id))||ROOM[q.type].max&&plan(s,q.type)>=ROOM[q.type].max){s.queue.shift();return}if(canPay(s,q.type)&&build(s,q.id,q.type,ev))s.queue.shift()}
+// 냄새로 재촉하기. 냄새샘 하나로 잠시 그 공사가 빨라진다
+const HURRY={x:2,sec:12};
+function hurry(s,id,ev){const D=digging(s,id);if(!D||D.hot>0||s.ink<1)return false;s.ink--;D.hot=HURRY.sec;ev.push({t:'hurry',id});return true}
+const eta=D=>D.r>.01?Math.max(1,Math.ceil((D.need-D.p)/D.r)):0;
 // ---- 연구
 const canStudy=(s,k)=>{const T=TECH[k];return s.phase===4&&!s.study&&lvl(s,'lab')>0&&!knows(s,k)&&s.gen>=T.at&&s.tech.length>=(T.need||0)&&afford(s,T.mat)};
 // 떠나는 데 꼭 필요한 기술을 먼저, 그 다음은 배울 수 있는 것부터
 const nextTech=s=>{const g=goalRoom(s),k=g&&ROOM[g].tech;if(k&&knows(s,k)&&!lvl(s,g))return null;if(k&&!knows(s,k)&&s.tech.length>=TECH[k].need)return canStudy(s,k)?k:null;return TECHS.find(k=>canStudy(s,k))||null};
 function study(s,k,ev){if(!canStudy(s,k))return false;spend(s,TECH[k].mat);s.study={k,p:0};ev.push({t:'study',k});return true}
-function studyStep(s,dt,ev){if(s.study){const T=TECH[s.study.k];s.study.p+=dt/T.t*(.7+.3*lvl(s,'lab'))*(knows(s,'lens')?1.3:1);if(s.study.p>=1){const k=s.study.k;s.tech.push(k);s.study=null;ev.push({t:'tech',k})}}
+function studyStep(s,dt,ev){if(s.study){const T=TECH[s.study.k];s.study.p+=dt/T.t*(has(s,'memory')?1.4:1)*(1+fx(s,'study'))*(.7+.3*lvl(s,'lab'))*(knows(s,'lens')?1.3:1);if(s.study.p>=1){const k=s.study.k;s.tech.push(k);s.study=null;ev.push({t:'tech',k})}}
   else if((s.rep&&s.self>.3||s.gov==='eld')&&!s.calm&&!s.turm){s.thinkT=(s.thinkT||0)+dt;if(s.thinkT>6){s.thinkT=0;const k=nextTech(s);if(k)study(s,k,ev)}}}
 const reformCost=s=>Math.ceil(foodCap(s)*REFORM.food);
 const turmoil=s=>Math.min(REFORM.max,REFORM.turm+REFORM.more*s.reforms);
@@ -411,27 +540,29 @@ function sway(s,i){const v=s.vote;if(!v||v.used||v.win>=0)return false;v.used=1;
 function decide(s,a,c,ev){const n=pop(s);
   if(s.foes.length&&s.alarm>0&&(s.law.army!==1||a.k===2||a.id%4===0)){send(a,near(s,a).x,'go','fight');return}
   const shut=s.rain&&(s.rain.called||s.rain.plug||s.rain.t>4);
-  if(s.dig&&c.dig<Math.min(6,1+n/7)){c.dig++;send(a,PAR[s.dig.id],'go','dig');return}
+  if(s.digs.length){const m=Math.min(6,1+n/7);if(c.dig<m*s.digs.length){const k=d=>s.ants.reduce((x,b)=>x+(b.job==='dig'&&b.d===d.id),0),d=s.digs.find(d=>k(d)<m);if(d){a.d=d.id;c.dig++;send(a,PAR[d.id],'go','dig');return}}}
   const body=s.foes.length||shut?null:s.bodies.find(b=>!b.by);if(body){body.by=a.id;a.b=body;c.bury++;send(a,body.n,'go','bury');return}
   if(c.nurse<Math.ceil(s.brood.length/4)&&(a.age<90||c.nurse<2||rnd()<.3)){c.nurse++;send(a,nestRoom(s,'nursery'),'go','nurse');return}
+  if(!shut&&!s.foes.length&&c.scout<scouts(s)&&rnd()<(n<8?.12:.3)){const x=scoutSpot(s);if(x!==null){c.scout++;send(a,x,'go','scout');return}}
   if(!shut&&s.foods.length){
-    if(rnd()<(s.rep?CFG.scout.rep+CFG.scout.self*s.self:CFG.scout.mon)*.6*(knows(s,'star')?1.8:1)){const l=s.foods.filter(f=>f.left>=1),f=l[rnd()*l.length|0];if(f){f.line=1;f.scent=Math.min(1.2,f.scent+.3);a.f=f.id;c.forage++;send(a,f.x,'go','forage');return}}
+    if(rnd()<(s.rep?CFG.scout.rep+CFG.scout.self*s.self:CFG.scout.mon)*.6*(knows(s,'star')?1.8:1)){const l=s.foods.filter(f=>f.seen&&f.left>=1),f=l[rnd()*l.length|0];if(f){f.line=1;f.scent=Math.min(1.2,f.scent+.3);a.f=f.id;c.forage++;send(a,f.x,'go','forage');return}}
     let best=null,sum=0;for(const f of s.foods)if(f.scent>.06){sum+=f.scent;if(rnd()*sum<f.scent)best=f}
     if(best&&rnd()<Math.min(.95,best.scent*1.1)){const on=s.ants.reduce((k,b)=>k+(b.job==='forage'&&b.f===best.id),0);if(on<2+best.scent*n*.55){a.f=best.id;c.forage++;send(a,best.x,'go','forage');return}}
   }
   if(rnd()<.35){const l=Object.keys(s.rooms).filter(i=>s.rooms[i].lv>0);send(a,l.length?l[rnd()*l.length|0]:'q','go','rest')}else{a.job='rest';a.w=.6}
 }
-const atk=s=>(has(s,'jaw')?2:1)*(s.gov==='mil'?2:1)*(s.law.army===1?1.8:1)*(1+.3*lvl(s,'armory'))*(knows(s,'acid')?1.35:1);
+const atk=s=>(has(s,'jaw')?2:1)*(1+fx(s,'atk'))*(s.gov==='mil'?2:1)*(s.law.army===1?1.8:1)*(1+.3*lvl(s,'armory'))*(knows(s,'acid')?1.35:1);
 const near=(s,a)=>s.foes.reduce((x,f)=>Math.abs(f.x-SX(isS(a.at)?a.at:'e'))<Math.abs(x.x-SX(isS(a.at)?a.at:'e'))?f:x);
 function arrive(s,a,ev){
   if(a.job==='haul'){if(!s.big){send(a,'q','go','rest')}else if(Math.abs(SX(a.at)-s.big.x)>4)send(a,s.big.x,'go','haul');else a.st='hold';return}
   if(a.job==='forage'){
-    if(a.c){const m=KIND[a.fk]?.mat;if(m)gainMat(s,m,a.c=1);else s.food=Math.min(foodCap(s),s.food+a.c);ev.push({t:'gain',v:a.c,at:a.at,m});a.n++;a.c=0;a.st='idle';a.w=.1;return}
+    if(a.c){const m=KIND[a.fk]?.mat;if(m)gainMat(s,m,a.c=has(s,'zinc')&&rnd()<.4?2:1);else{a.c=Math.min(a.c,Math.max(0,foodCap(s)-s.food));s.food+=a.c}ev.push({t:'gain',v:a.c,at:a.at,m});a.n++;a.c=0;a.st='idle';a.w=.1;return}
     const f=s.foods.find(f=>f.id===a.f);
     if(!f||f.left<1){if(f&&f.scent>.75){a.st='mill';a.w=3+rnd()*2;a.f=f.id;if(!f.mill){f.mill=1;ev.push({t:'mill'})}}else{send(a,nestRoom(s,'home'),'go','rest')}return}
     f.left--;a.c=KIND[f.kind].val*(has(s,'stomach')?1.4:1)*(knows(s,'lever')?1.15:1)*(f.bonus||1)*(a.k===2?1.5:1)*(s.law.food===0?.9:s.law.food===1?1.2:1);a.fk=f.kind;f.scent=Math.min(CFG.scent.max,f.scent+CFG.scent.back*Math.min(1,14/pop(s)+.25));send(a,nestRoom(s,'store'),'go','forage')}
-  else if(a.job==='fight'){if(!s.foes.length){send(a,'q','go','rest');return}const f=near(s,a),x=SX(isS(a.at)?a.at:'e');const F=FOE[f.kind||'ant'];if(Math.abs(f.x-x)<(f.kind?13:9)){a.st='bite';a.w=.4;f.hp-=(a.k===2?1.8:.45)*atk(s)*(F.air&&!knows(s,'acid')?.3:1);f.hit=.15;if(rnd()<(a.k===2?.01:.035)*(f.kind?.3:1)*(knows(s,'armor')?.5:1)){if(rnd()<.25*lvl(s,'clinic')){s.healed=(s.healed||0)+1;ev.push({t:'heal',no:a.no});send(a,nestRoom(s,'clinic'),'go','rest')}else die(s,a,'war',ev)}}else if(s.alarm>0)send(a,f.x,'go','fight');else send(a,'q','go','rest')}
+  else if(a.job==='fight'){if(!s.foes.length){send(a,'q','go','rest');return}const f=near(s,a),x=SX(isS(a.at)?a.at:'e');const F=FOE[f.kind||'ant'];if(Math.abs(f.x-x)<(f.kind?13:9)){a.st='bite';a.w=.4;f.hp-=(a.k===2?1.8:.45)*atk(s)*(F.air&&!knows(s,'acid')?.3:1);f.hit=.15;if(rnd()<(a.k===2?.01:.035)*(f.kind?.3:1)*(knows(s,'armor')?.5:1)){if(rnd()<.25*(lvl(s,'clinic')+(has(s,'heal')?1:0))){s.healed=(s.healed||0)+1;ev.push({t:'heal',no:a.no});send(a,nestRoom(s,'clinic'),'go','rest')}else die(s,a,'war',ev)}}else if(s.alarm>0)send(a,f.x,'go','fight');else send(a,'q','go','rest')}
   else if(a.job==='bury'){if(!a.b){send(a,'q','go','rest')}else if(!a.b.up){a.b.up=1;send(a,GRAVE,'go','bury')}else{s.bodies=s.bodies.filter(b=>b.id!==a.b.id);a.b=null;s.graves++;ev.push({t:'grave'});a.st='stay';a.w=1.5}}
+  else if(a.job==='scout')send(a,'q','go','rest'); // 본 것을 알리러 돌아온다
   else if(a.job==='nurse'){a.st='stay';a.w=3+rnd()*2}
   else if(a.job==='dig'){a.st='stay';a.w=2.5}
   else{a.st='stay';a.w=1+rnd()*3}
@@ -451,15 +582,16 @@ function beast(s,f,dt,ev){const F=FOE[f.kind],n=pop(s);f.t+=dt;f.snap=Math.max(0
     if(l.length&&!(s.floor&&n<=s.floor)){const a=l[rnd()*l.length|0];a.dead=1;f.eat=0;f.ate++;f.snap=.35;f.at=SX(a.at)+(a.path.length?(SX(a.path[0])-SX(a.at))*a.t:0);s.eaten=(s.eaten||0)+1;ev.push({t:'eaten',no:a.no,x:f.x,k:f.kind})}}}
 function step(s,dt,ev){
   s.t+=dt;if(s.phase<3||s.phase>4)return;
+  fogStep(s,dt,ev);
   const n=pop(s),J=jobs(s),sick=s.bodies.length>5&&!knows(s,'balm')?.65:1,nurse=s.phase===3?1:sick*(.45+.75*Math.min(1,s.ants.reduce((k,a)=>k+(a.job==='nurse'&&a.st==='stay'),0)*4/Math.max(1,s.brood.length)));
   // 알 → 애벌레 → 번데기 → 개미
   for(const b of s.brood){
     if(b.s===1&&!b.h){const e=CFG.eat[1]*(s.law.food===0?.75:s.law.food===1?1.15:1)*(s.gov==='mil'?1.3:1)*(s.got.spring?.9:1);if(s.phase===4&&s.food>=e){s.food-=e;b.h=1}else continue}
-    if(s.hold&&b.s===2&&pop(s)>=Math.max(s.floor,s.goal-1))continue;b.p+=dt/CFG.grow[b.s]*nurse*(knows(s,'balm')?1.1:1);if(b.p>=1){b.p=0;b.s++;if(b.s===1&&s.phase===3)ev.push({t:'larva'});if(b.s===3){b.x=1;hatch(s,b,ev)}}}
+    if(s.hold&&b.s===2&&pop(s)>=Math.max(s.floor,s.goal-1))continue;b.p+=dt/CFG.grow[b.s]*nurse*(knows(s,'balm')?1.1:1)*(has(s,'nanny')?1.2:1);if(b.p>=1){b.p=0;b.s++;if(b.s===1&&s.phase===3)ev.push({t:'larva'});if(b.s===3){b.x=1;hatch(s,b,ev)}}}
   s.brood=s.brood.filter(b=>!b.x);
   if(s.phase===3){
     if(s.reserve>CFG.found.egg+CFG.found.feed||s.eggs>=3)s.reserve=Math.max(0,s.reserve-CFG.found.drain*dt);
-    if(!s.brood.length&&s.eggs>=3&&(s.eggs>=CFG.found.maxEgg||s.reserve<CFG.found.egg)||n>=3&&!s.brood.length){s.phase=4;s.food=8;s.foods.push({id:s.id++,x:84,kind:'crumb',left:15,max:15,scent:0});ev.push({t:'open'})}
+    if(!s.brood.length&&s.eggs>=3&&(s.eggs>=CFG.found.maxEgg||s.reserve<CFG.found.egg)||n>=3&&!s.brood.length){s.phase=4;s.food=8;s.foods.push({id:s.id++,x:84,kind:WORLD[s.gen].food[0],seen:1,left:15,max:15,scent:0});ev.push({t:'open'})}
     walk(s,dt,J,ev);return}
   const st=s.stat[s.rep?'rep':'mon'];st.t+=dt;s.lock=Math.max(0,s.lock-dt);s.alarm=Math.max(0,s.alarm-dt);
   s.turm=Math.max(0,s.turm-dt);
@@ -467,29 +599,31 @@ function step(s,dt,ev){
   if(!s.seen.goal&&ready(s)){s.seen.goal=1;ev.push({t:'goal'})}
   for(const k in STORY[s.gen].b)if(n>=+k&&!s.seen['b'+k]){s.seen['b'+k]=1;ev.push({t:'beat',k})}
   if(s.rep&&!s.turm)s.self=Math.min(1,s.self+CFG.auto.grow*(s.gov==='fed'?.5:1)*dt);
-  s.food=Math.min(foodCap(s),s.food+(lvl(s,'farm')*.28*(knows(s,'lens')?2:1)+(s.got.root?.25:0))*dt);if(n<4&&s.food<5)s.food+=.3*dt; // 식구가 끊길 듯하면 여왕이 제 몸을 녹여 새끼를 먹인다
-  s.lay+=dt*(has(s,'fertile')?1.4:1)*(s.got.amber?1.1:1)*(s.rep?.75+1.5*s.self:s.gov==='eld'?.8:1)*(s.turm?0:1);if(s.lay>=Math.max(1,3.6/(1+n/40))){if(layEgg(s))s.lay=0;else s.lay=1}
+  s.food=Math.min(foodCap(s),s.food+(lvl(s,'farm')*.28*(has(s,'farmer')?1.6:1)*(knows(s,'lens')?2:1)+(s.got.root?.25:0)+fx(s,'root'))*dt);if(n<4&&s.food<5)s.food+=.3*dt; // 식구가 끊길 듯하면 여왕이 제 몸을 녹여 새끼를 먹인다
+  s.lay+=dt*(has(s,'fertile')?1.4:1)*(s.got.amber?1.1:1)*(1+fx(s,'egg'))*(s.rep?.75+1.5*s.self:s.gov==='eld'?.8:1)*(s.turm?0:1);if(s.lay>=Math.max(1,3.6/(1+n/40))){if(layEgg(s))s.lay=0;else s.lay=1}
   // 수명과 병, 법안, 이주
   if(sick<1&&!s.seen.sick){s.seen.sick=1;ev.push({t:'sick'})}
   for(const k in LAW)if(!s.bill&&s.law[k]===undefined&&n>=LAW[k].at){s.bill={k,poll:.25+rnd()*.5,t:0};ev.push({t:'bill',k})}
   if(s.bill&&s.rep){s.bill.t+=dt;if(s.bill.t>25)enact(s,s.bill.poll>=.5?0:1,ev)}
   if(s.law.border===0&&!s.rain&&!s.foes.length&&pop(s)+s.brood.length<Math.min(popCap(s),s.hold||1e9)){s.mig+=dt;if(s.mig>14){s.mig=0;born(s,1,right(s)-4);ev.push({t:'migrant',no:s.births-1})}}
   // 먹이
-  s.spawn-=dt;const W=WORLD[s.gen],wild=s.foods.filter(f=>f.kind!=='aphid'&&!KIND[f.kind].mat).length;
-  const spot=()=>{let x=0;for(let i=0;i<12;i++){x=n>14&&rnd()<.3?LEFT+16+rnd()*86:88+rnd()*(142+(right(s)-250)*Math.min(1,n/80));if(s.foods.every(f=>Math.abs(f.x-x)>21))break}return x};
-  if(s.spawn<=0&&wild<Math.min(9,2+n/20)){s.spawn=3+rnd()*4;const k=W.food[Math.floor(rnd()*(n<10?3:lvl(s,'farm')?8:6))],m=Math.round(KIND[k].n*(1+n/45));s.foods.push({id:s.id++,x:spot(),kind:k,left:m,max:m,scent:0});ev.push({t:'food',k})}
+  s.spawn-=dt;const W=WORLD[s.gen],eat=s.foods.filter(f=>f.kind!=='aphid'&&!KIND[f.kind].mat),wild=eat.filter(f=>f.seen).length,dark=eat.length-wild; // 어둠 속에 놓인 것은 셋까지만
+  const spot=()=>{let x=0;for(let i=0;i<12;i++){x=n>14&&rnd()<.3?LEFT+16+rnd()*86:88+rnd()*(142+(right(s)-250)*Math.min(1,n/80));if(s.foods.every(f=>Math.abs(f.x-x)>21)&&(i>9||explored(s,x)||dark<2&&rnd()<.5))break}return x};
+  if(s.spawn<=0&&dark<3+n/40&&wild<Math.min(9,2+n/20)){s.spawn=3+rnd()*4;const k=W.food[Math.floor(rnd()*(n<10?3:lvl(s,'farm')?8:6))],m=Math.round(KIND[k].n*(1+n/45));s.foods.push({id:s.id++,x:spot(),kind:k,left:m,max:m,scent:0});ev.push({t:'food',k})}
   // 재료는 식구가 열둘을 넘으면 보이기 시작한다. 땅마다 많이 나는 것이 다르다
   if(n>=12){s.mspawn-=dt;if(s.mspawn<=0&&s.foods.filter(f=>KIND[f.kind].mat).length<Math.min(4,2+n/60)){s.mspawn=11+rnd()*7;const g=goalRoom(s),g0=g&&!lvl(s,g)?ROOM[g].mat:!lvl(s,'lab')?ROOM.lab.mat:{},w=W.mat.map((v,j)=>v+(s.mat[MATS[j]]<(g0[MATS[j]]||0)?6:0));let r=rnd()*w.reduce((a,b)=>a+b),i=0;while(r>=w[i]&&i<2)r-=w[i++];const k=['sap','husk','gem'][i],m=KIND[k].n+(n>100?1:0);s.foods.push({id:s.id++,x:spot(),kind:k,left:m,max:m,scent:0});ev.push({t:'food',k})}}
-  if(n>=35&&!s.foods.some(f=>f.kind==='aphid')){s.foods.push({id:s.id++,x:232,kind:'aphid',left:12,max:30,scent:0});ev.push({t:'aphid'})}
-  s.ink=Math.min(inkMax(s),s.ink+CFG.ink.back*(s.got.coin?1.5:1)*(knows(s,'radio')?1.5:1)*dt);studyStep(s,dt,ev);
-  for(const f of s.foods){f.scent*=Math.exp(-dt/CFG.scent.fade*(f.left<1?2.2:1));if(f.line&&f.left>=1)f.scent=Math.max(CFG.ink.keep,f.scent);if(f.kind==='aphid')f.left=Math.min(f.max,f.left+1.5*dt)}
+  if(n>=35&&!s.foods.some(f=>f.kind==='aphid')){s.foods.push({id:s.id++,x:232,kind:'aphid',left:12,max:30,scent:0})}
+  s.ink=Math.min(inkMax(s),s.ink+CFG.ink.back*(s.got.coin?1.5:1)*(1+fx(s,'ink'))*(knows(s,'radio')?1.5:1)*dt);studyStep(s,dt,ev);
+  for(const f of s.foods){f.scent*=Math.exp(-dt/CFG.scent.fade*(f.left<1?2.2:1));if(f.line&&f.left>=1)f.scent=Math.max(CFG.ink.keep,f.scent);if(f.kind==='aphid')f.left=Math.min(f.max,f.left+1.5*(has(s,'herd')?2:1)*dt)}
   s.foods=s.foods.filter(f=>f.left>=1||f.kind==='aphid'||f.scent>.12);
   bigStep(s,dt,ev);
   // 굴 파기
-  if(s.dig){s.dig.p+=dt*s.ants.reduce((k,a)=>k+(a.job==='dig'&&a.st==='stay'),0)*(1+(s.rep?s.self*.5:s.gov==='eld'?.3:0))*(knows(s,'steam')?1.5:1)*(WORLD[s.gen].dig||1);if(s.dig.p>=s.dig.need){const r=s.rooms[s.dig.id];r.lv++;const deep=NODE[s.dig.id][1];if(r.lv===1&&deep>105){const v=deep>205?5:2;gainMat(s,'crys',v);ev.push({t:'ore',v,id:s.dig.id})}const k=s.finds[s.dig.id];if(k){delete s.finds[s.dig.id];s.got[k]=s.dig.id;if(k==='acorn')s.food=foodCap(s);if(k==='ruin')r.lv=Math.min(roomMax(r.type),r.lv+1);ev.push({t:'find',k,id:s.dig.id})}ev.push({t:'room',type:r.type,lv:r.lv});s.dig=null}}
+  queueStep(s,ev);
+  for(const D of[...s.digs]){const v=s.ants.reduce((k,a)=>k+(a.job==='dig'&&a.st==='stay'&&a.d===D.id),0)*(1+(s.rep?s.self*.5:s.gov==='eld'?.3:0))*(knows(s,'steam')?1.5:1)*(has(s,'spade')?1.35:1)*(WORLD[s.gen].dig||1)*(1+fx(s,'dig'))*(D.hot>0?HURRY.x:1);D.hot=Math.max(0,(D.hot||0)-dt);D.r=(D.r??v)+(v-(D.r??v))*Math.min(1,dt/2);D.p+=v*dt;if(D.p>=D.need){s.digs=s.digs.filter(d=>d!==D);const r=s.rooms[D.id];r.lv++;const deep=NODE[D.id][1];if(r.lv===1&&deep>105){const v=deep>205?5:2;gainMat(s,'crys',v);ev.push({t:'ore',v,id:D.id})}const k=s.finds[D.id];if(k){delete s.finds[D.id];s.got[k]=D.id;if(RELIC[k]&&!s.relics.includes(k))s.relics.push(k);if(k==='acorn')s.food=foodCap(s);if(k==='ruin')r.lv=Math.min(roomMax(r.type),r.lv+1);ev.push({t:'find',k,id:D.id,set:!!RELIC[k]&&setDone(s,RELIC[k].gen)})}ev.push({t:'room',type:r.type,lv:r.lv})}}
+  for(const k of CREW)if(k&&n>=k&&!s.seen['crew'+k]){s.seen['crew'+k]=1;ev.push({t:'crew',n:CREW.indexOf(k)+1})}
   // 공화정: 정찰개미가 모여 정족수로 결정한다
-  if(s.gov==='eld'&&!s.turm&&!s.dig&&!content(s)){const k=need(s),i=site(s,k);if(i&&canPay(s,k))build(s,i,k,ev)}
-  if(s.rep&&!s.turm&&s.self>.2&&!s.dig&&!content(s)){const v=s.vote,fits=k=>known(s,k)&&site(s,k)&&roomCost(s,k)<=foodCap(s)&&afford(s,matCost(s,k));
+  if(s.gov==='eld'&&!s.turm&&!busy(s)&&!content(s)){const k=need(s),i=site(s,k);if(i&&canPay(s,k))build(s,i,k,ev)}
+  if(s.rep&&!s.turm&&s.self>.2&&!busy(s)&&!content(s)){const v=s.vote,fits=k=>known(s,k)&&site(s,k)&&roomCost(s,k)<=foodCap(s)&&afford(s,matCost(s,k));
     if(!v){s.voteT+=dt;if(s.voteT>2){s.voteT=0;const a=need(s);if(fits(a)&&s.food>=roomCost(s,a)){const l=Object.keys(ROOM).filter(k=>k!==a&&fits(k)),b=l[rnd()*l.length|0];if(b){s.vote={o:[a,b],n:[0,0],win:-1,used:0};ev.push({t:'vote'})}else build(s,site(s,a),a,ev)}}}
     else if(v.win<0){const q=quorum(s),add=(i,x)=>v.n[i]+=Math.min(undecided(s),x);add(0,dt*(1+n*.045)*(.5+rnd()));add(1,dt*(1+n*.045)*(.15+rnd()*.7));
       v.win=v.n[0]>=q?0:v.n[1]>=q?1:-1;if(v.win<0&&undecided(s)<=0)v.win=v.n[0]>=v.n[1]?0:1}
@@ -498,12 +632,12 @@ function step(s,dt,ev){
   if(s.rain)rainStep(s,dt,ev);
   if(s.foes.length){if((s.gov==='mil'||s.rep&&s.self>.3)&&s.alarm<=0)alarm(s,ev);
     for(const f of s.foes){f.hit=Math.max(0,(f.hit||0)-dt);if(f.kind){beast(s,f,dt,ev);if(f.hp<=0)f.dead=1;continue}const busy=s.ants.some(a=>a.st==='bite'&&Math.abs(SX(isS(a.at)?a.at:'e')-f.x)<10);if(!busy)f.x+=(f.egg?22:-13)*(right(s)-46)/200*dt;if(!f.egg&&f.x<=46){if(s.brood.length)s.brood.splice(rnd()*s.brood.length|0,1);f.egg=1;ev.push({t:'steal'})}if(f.hp<=0)f.dead=1}
-    const d=s.foes.filter(f=>f.dead);for(const f of d){const F=FOE[f.kind||'ant'];gainMat(s,'shell',F.loot);if(F.crys)gainMat(s,'crys',F.crys);if(f.kind)ev.push({t:'slain',k:f.kind,x:f.x,v:F.loot})}if(d.length){ev.push({t:'kill',x:d[0].x});if(rnd()<.6)s.foods.push({id:s.id++,x:Math.max(80,Math.min(right(s)-20,d[0].x)),kind:'bug',left:6,max:24,scent:.3})}
+    const d=s.foes.filter(f=>f.dead);for(const f of d){const F=FOE[f.kind||'ant'];gainMat(s,'shell',F.loot);if(F.crys)gainMat(s,'crys',F.crys);if(f.kind)ev.push({t:'slain',k:f.kind,x:f.x,v:F.loot})}if(d.length){ev.push({t:'kill',x:d[0].x});if(rnd()<.6)s.foods.push({id:s.id++,x:Math.max(80,Math.min(right(s)-20,d[0].x)),kind:'bug',seen:1,left:6,max:24,scent:.3})}
     s.foes=s.foes.filter(f=>!f.dead&&!f.gone&&f.x<right(s)+17);if(!s.foes.length)ev.push({t:'raidend'})}
-  if(!s.rain&&!s.foes.length&&n>=CFG.event.minPop&&!s.calm){s.next-=dt;if(s.next<=0&&!(s.big&&!(s.evn%2))){s.next=W.gap;if(s.evn++%2){const k=W.foes[(s.raids=(s.raids??-1)+1)%W.foes.length];if(k!=='ant'){s.foes=beasts(s,k);ev.push({t:'raid',n:s.foes.length,k})}else{const m=Math.max(2,Math.round((2+n/14)*Math.sqrt(W.hard)*(s.law.border===0?1.4:s.law.border===1?.6:1)*(s.gov==='fed'?.5:1)));s.foes=Array.from({length:m},(_,i)=>({x:right(s)+3+i*7,hp:(3+n*.03)*Math.sqrt(W.hard)}));ev.push({t:'raid',n:m,k:'ant'})}}else{s.rain={t:0,wet:0,k:0,lost:0,swept:0,pass:0,called:false,plug:false};ev.push({t:'rain'})}}}
+  if(!s.rain&&!s.foes.length&&n>=CFG.event.minPop&&!s.calm){s.next-=dt;if(s.next<=0&&!(s.big&&!(s.evn%2))){s.next=W.gap*(has(s,'stink')?1.3:1);if(s.evn++%2){const k=W.foes[(s.raids=(s.raids??-1)+1)%W.foes.length];if(k!=='ant'){s.foes=beasts(s,k);ev.push({t:'raid',n:s.foes.length,k})}else{const m=Math.max(2,Math.round((2+n/14)*Math.sqrt(W.hard)*(s.law.border===0?1.4:s.law.border===1?.6:1)*(s.gov==='fed'?.5:1)));s.foes=Array.from({length:m},(_,i)=>({x:right(s)+3+i*7,hp:(3+n*.03)*Math.sqrt(W.hard)}));ev.push({t:'raid',n:m,k:'ant'})}}else{s.rain={t:0,wet:0,k:0,lost:0,swept:0,pass:0,called:false,plug:false};ev.push({t:'rain'})}}}
   walk(s,dt,J,ev);
 }
-function walk(s,dt,J,ev){const v=CFG.speed*(has(s,'legs')?1.25:1)*(s.rep?.85+.5*s.self:s.gov==='mil'?1.1:1)*(s.turm?.7:1)*(s.rain?.called?1.4:1)*(1+.08*lvl(s,'gym'))*(WORLD[s.gen].walk||1);
+function walk(s,dt,J,ev){const v=CFG.speed*(has(s,'legs')?1.25:1)*(s.rep?.85+.5*s.self:s.gov==='mil'?1.1:1)*(s.turm?.7:1)*(s.rain?.called?1.4:1)*(1+.08*lvl(s,'gym'))*(1+fx(s,'speed'))*(WORLD[s.gen].walk||1);
   const r=s.rain;
   for(const a of s.ants){
     a.age+=dt;if(a.dead||a.st==='hold')continue;
@@ -519,47 +653,53 @@ const BIG={hop:'메뚜기',worm:'지렁이',star:'운석 조각',meal:'거인의
 // 지금 할 만한 일 하나. 안내 문구와 큰 버튼이 함께 쓴다
 function advice(s){
   if(s.phase===0)return{k:'queen',text:'짝짓기를 마친 여왕이 혼자 내려앉았습니다',btn:'날개 떼기'};
-  if(s.phase===1)return{k:'queen',text:'이제 날지 않습니다. 숨을 곳을 파야 합니다',btn:'땅 파기'};
+  if(s.phase===1)return{k:'queen',text:'이제 날지 않습니다. 숨을 곳을 파야 합니다',btn:`땅 파기 ${Math.round(s.dug*CFG.found.dig)+1}/${CFG.found.dig}`};
   if(s.phase===2)return{k:'queen',text:'첫 식구가 자랄 때까지 문을 닫습니다',btn:'입구 막기'};
-  if(s.phase===3){if(s.brood.some(b=>b.s===1&&!b.h))return{k:'feed',text:'애벌레가 배고픕니다. 여왕의 영양을 나눠 주세요',btn:'먹여 주기'};if(s.eggs<CFG.found.maxEgg&&s.reserve>=CFG.found.egg)return{k:'queen',text:`알을 낳으세요. 몸에 남은 영양이 전부입니다`,btn:'알 낳기'};return{k:'',text:'여왕이 굶으며 첫 새끼를 돌봅니다',btn:''}}
+  if(s.phase===3){if(s.brood.some(b=>b.s===1&&!b.h))return{k:'feed',text:s.reserve>=CFG.found.feed?'애벌레가 배고픕니다. 여왕의 영양을 나눠 주세요':'영양이 바닥났습니다. 여왕이 제 몸을 녹여 먹입니다',btn:`먹여 주기 (영양 ${CFG.found.feed})`};if(s.eggs<CFG.found.maxEgg&&s.reserve>=CFG.found.egg)return{k:'queen',text:`알을 낳으세요. 몸에 남은 영양이 전부입니다`,btn:`알 낳기 (영양 ${CFG.found.egg})`};return{k:'',text:'여왕이 굶으며 첫 새끼를 돌봅니다',btn:''}}
   if(s.phase===5)return{k:'',text:s.gen>=6?'붉은 땅에서 무언가 돋아납니다':s.gen>=4?'도토리 로켓이 떠오릅니다':'새 여왕들이 날아오릅니다',btn:''};
   if(s.foes.length&&s.alarm<=0)return{k:'alarm',text:FOE[s.foes[0].kind||'ant'].cry,btn:'경보 냄새'};
+  if(s.foes.length){const f=s.foes[0],m=s.foes.length;return{k:'alarm',text:f.kind?`${jo(FOE[f.kind].name,'과')} 싸우는 중! 남은 힘 ${Math.max(1,Math.ceil(s.foes.reduce((a,f)=>a+Math.max(0,f.hp),0)/s.foes.reduce((a,f)=>a+f.max,0)*100))}%`:`붉은개미 ${m}마리와 싸우는 중!`,btn:'더 부르기'}}
   if(s.rain){const r=s.rain,n=outside(s).length,left=Math.ceil(CFG.rain.warn-r.t);
     if(!r.called)return{k:'call',text:`${left}초 뒤 ${wx(s).name}! 밖에 ${n}마리가 있습니다`,btn:'불러들이기'};
     if(!r.plug)return{k:'plug',text:left>0?`${left}초 뒤 ${wx(s).name}. 아직 밖에 ${n}마리, 들어오면 문을 닫으세요`:`${wx(s).in}! 아직 밖에 ${n}마리`,btn:'문 닫기'};
     if(n&&r.t<CFG.rain.end-1)return{k:'unplug',text:`문 앞에 ${n}마리가 갇혔습니다. 열면 ${wx(s).also} 함께 들어옵니다`,btn:'문 열기'};
     return{k:'',text:'모두 안에서 날이 개기를 기다립니다',btn:''}}
-  if(s.bill)return{k:'bill',text:`${LAW[s.bill.k].name}이 올라왔습니다. ${s.rep?'두면 여론대로 정해집니다':'여왕의 결정을 기다립니다'}`,btn:'법안 보기'};
-  if(ready(s))return s.gen>=6?{k:'queen',text:'씨앗이 흙을 기다립니다. 온 나라가 모였습니다',btn:'씨앗 심기'}:s.gen>=4?{k:'queen',text:'도토리 로켓이 하늘을 봅니다',btn:'발사!'}:{k:'queen',text:'새 여왕들이 날개를 폈습니다',btn:'결혼비행'};
-  if(s.big&&!s.big.go){const k=held(s),on=s.ants.filter(a=>a.job==='haul').length-k,q=s.big.need,b=BIG[s.big.kind||'hop'];return{k:'big',text:on+k?`${b}까지 ${q}마리가 필요합니다. ${k}마리 도착, ${on}마리 오는 중`:`${b}${s.big.kind==='worm'?'가 비에 놀라 올라왔습니다':s.big.kind==='star'?'이 땅에 박혔습니다':s.big.kind==='meal'?'이 떨어졌습니다':'가 떨어졌습니다'}! ${q}마리가 붙으면 옮길 수 있습니다`,btn:on+k>=q?'서둘러!':'불러 모으기'}}
-  if(!s.dig&&(!s.rep||s.self<=.2)&&canPay(s,need(s))){const t=need(s);if(site(s,t))return{k:'build',type:t,text:ROOM[t].mat?`재료가 모였습니다. ${ROOM[t].name}: ${ROOM[t].text}`:t==='home'&&pop(s)+s.brood.length>=popCap(s)?'쉴 곳이 꽉 차 더 태어나지 못합니다. 쉼방이 필요합니다':`먹이가 모였습니다. 지금은 ${ROOM[t].name}이 필요합니다`,btn:ROOM[t].name+' 파기'}}
+  if(s.bill)return{k:'bill',text:`${jo(LAW[s.bill.k].name,'이')} 올라왔습니다. ${s.rep?'두면 여론대로 정해집니다':'여왕의 결정을 기다립니다'}`,btn:'법안 보기'};
+  if(ready(s)&&!s.foes.length)return s.gen>=6?{k:'queen',text:'씨앗이 흙을 기다립니다. 온 나라가 모였습니다',btn:'씨앗 심기'}:s.gen>=4?{k:'queen',text:'도토리 로켓이 하늘을 봅니다',btn:'발사!'}:{k:'queen',text:'새 여왕들이 날개를 폈습니다',btn:'결혼비행'};
+  if(s.big&&!s.big.go){const k=held(s),on=s.ants.filter(a=>a.job==='haul').length-k,q=s.big.need,b=BIG[s.big.kind||'hop'];return{k:'big',text:on+k?`${b}까지 ${q}마리가 필요합니다. ${k}마리 도착, ${on}마리 오는 중`:`${b}${s.big.kind==='worm'?'가 비에 놀라 올라왔습니다':s.big.kind==='star'?'이 땅에 박혔습니다':s.big.kind==='meal'?'이 떨어졌습니다':'가 떨어졌습니다'}! ${q}마리가 붙으면 옮길 수 있습니다`,btn:on+k>=q?'서둘러!':on+k?`더 부르기 ${on+k}/${q}`:'불러 모으기'}}
+  if(!busy(s)&&(!s.rep||s.self<=.2)&&canPay(s,need(s))){const t=need(s);if(site(s,t))return{k:'build',type:t,text:ROOM[t].mat?`재료가 모였습니다. ${ROOM[t].name}: ${ROOM[t].text}`:t==='home'&&pop(s)+s.brood.length>=popCap(s)?`새끼까지 세면 쉴 곳이 꽉 찼습니다 (${pop(s)+s.brood.length}/${popCap(s)}). 쉼방이 필요합니다`:`먹이가 모였습니다. 지금은 ${jo(ROOM[t].name,'이')} 필요합니다`,btn:ROOM[t].name+(s.rooms[site(s,t)]?' 넓히기':' 파기')}}
   if(!s.study&&nextTech(s))return{k:'study',id:nextTech(s),text:`연구실이 비었습니다. ${TECH[nextTech(s)].name}: ${TECH[nextTech(s)].text}`,btn:'연구 고르기'};
   if(s.turm)return{k:'',text:`체제가 바뀌어 어수선합니다. ${Math.ceil(s.turm)}초 동안 느려지고 알을 낳지 않습니다`,btn:''};
   if(s.big)return{k:'big',text:'다 함께 끌고 갑니다. 박자를 맞춰 주세요!',btn:'영차!'};
-  const G=goalRoom(s);if(G&&pop(s)>=s.goal&&!s.dig&&!s.study){const T=ROOM[G].tech,c=knows(s,T)?matCost(s,G):TECH[T].mat,l=MATS.filter(k=>s.mat[k]<(c[k]||0)).map(k=>`${MAT[k].name} ${Math.floor(s.mat[k])}/${c[k]}`).join(', ');
-    const f=s.foods.find(f=>f.left>=3&&!f.line&&KIND[f.kind].mat&&s.ink>=1);
-    return{k:f?'mark':'',id:f?.id,text:!lvl(s,'lab')?'떠나려면 먼저 연구실이 필요합니다. 수정을 모으세요':!knows(s,T)&&s.tech.length<TECH[T].need?`${TECH[T].name}은 다른 기술 ${TECH[T].need}가지를 익혀야 배울 수 있습니다. 재료를 모으세요`:`${knows(s,T)?ROOM[G].name:TECH[T].name}까지 ${l||'먹이가 더 필요합니다'}`,btn:f?KIND[f.kind].name+' 잇기':''}}
-  const fs=s.foods.filter(f=>f.left>=3&&!f.line).sort((a,b)=>b.left*KIND[b.kind].val-a.left*KIND[a.kind].val),f=fs[0];
+  const G=goalRoom(s);if(G&&pop(s)>=s.goal&&!pend(s,G)&&!s.study){const T=ROOM[G].tech,c=knows(s,T)?matCost(s,G):TECH[T].mat,l=MATS.filter(k=>s.mat[k]<(c[k]||0)).map(k=>`${MAT[k].name} ${Math.floor(s.mat[k])}/${c[k]}`).join(', ');
+    const f=s.foods.find(f=>f.seen&&f.left>=3&&!f.line&&KIND[f.kind].mat&&s.ink>=1);
+    return{k:f?'mark':'',id:f?.id,text:!lvl(s,'lab')&&!knows(s,T)?'떠나려면 먼저 연구실이 필요합니다. 수정을 모으세요':!knows(s,T)&&s.tech.length<TECH[T].need?`${jo(TECH[T].name,'은')} 다른 기술 ${TECH[T].need}가지를 익혀야 배울 수 있습니다. 재료를 모으세요`:`${knows(s,T)?ROOM[G].name:TECH[T].name}까지 ${l||'먹이가 더 필요합니다'}`,btn:f?KIND[f.kind].name+' 잇기':''}}
+  const fs=s.foods.filter(f=>f.seen&&f.left>=3&&!f.line).sort((a,b)=>b.left*KIND[b.kind].val-a.left*KIND[a.kind].val),f=fs[0],can=Math.min(fs.length,Math.floor(s.ink)); // 냄새샘이 닿는 데까지만 권한다
   if(s.rep)return{k:'',text:s.self<.35?'스스로 길을 찾는 중입니다. 조금만 참아 보세요':'아무도 시키지 않아도 굴러갑니다',btn:''};
   if(f&&s.ink<1)return{k:'',text:'냄새샘이 다시 차기를 기다립니다. 낸 길은 개미들이 지킵니다',btn:''};
-  if(f)return{k:'mark',id:f.id,text:fs.length>1?`${fs.some(f=>KIND[f.kind].mat)?'먹이와 재료':'먹이'} ${fs.length}곳을 손가락으로 쭉 그어 한 번에 이어 보세요`:`${KIND[f.kind].name}까지 땅을 손가락으로 그으면 냄새길이 납니다`,btn:fs.length>1?'한 곳만 잇기':'잇기'};
+  if(f)return{k:'mark',id:f.id,text:can>1?`${fs.some(f=>KIND[f.kind].mat)?'먹이와 재료':'먹이'} ${can}곳을 손가락으로 쭉 그어 한 번에 이어 보세요`:`${KIND[f.kind].name}까지 땅을 손가락으로 그으면 냄새길이 납니다`,btn:can>1?'한 곳만 잇기':'잇기'};
+  if(frontier(s).length&&idle(s,0).length>1)return{k:'scout',text:'땅의 어두운 곳을 누르면 정찰개미가 살피러 갑니다',btn:'정찰 보내기'};
   return{k:'',text:'개미들이 냄새길을 지키며 바쁘게 오갑니다',btn:''};
 }
-function act(s,ev){const a=advice(s);if(a.k==='queen')queenTap(s,ev);if(a.k==='feed')feed(s,ev);if(a.k==='alarm')alarm(s,ev);if(a.k==='call')call(s,ev);if(a.k==='plug')plug(s,ev);if(a.k==='unplug')unplug(s,ev);if(a.k==='build')build(s,site(s,a.type),a.type,ev);if(a.k==='mark')mark(s,a.id,ev);if(a.k==='big')rally(s,ev);if(a.k==='study')study(s,a.id,ev);return a}
+function act(s,ev){const a=advice(s);if(a.k==='queen')queenTap(s,ev);if(a.k==='feed')feed(s,ev);if(a.k==='alarm')alarm(s,ev);if(a.k==='call')call(s,ev);if(a.k==='plug')plug(s,ev);if(a.k==='unplug')unplug(s,ev);if(a.k==='build')build(s,site(s,a.type),a.type,ev);if(a.k==='mark')mark(s,a.id,ev);if(a.k==='big')rally(s,ev);if(a.k==='study')study(s,a.id,ev);if(a.k==='scout')scoutTo(s,frontier(s).sort((x,y)=>Math.abs(x-54)-Math.abs(y-54))[0],ev);return a}
 
 // ---- 자리를 비운 동안. 직접 할 때보다 늘 적게 자란다: 시간은 30%로 흐르다 점점 더뎌지고(최대 10분어치), 식구는 목표의 80%까지만 는다
-const AWAY={rate:.3,max:600,part:.8,dt:.1,steward:20};
+const AWAY={rate:.3,max:600,part:.8,dt:.1,steward:20,toll:.3};
+const AWAYLOG=['beat','canrep','cangov','sick','find','aphid','crew','goal','bill']; // 비운 사이 일어나도 실록에 남길 일
 const awayTime=sec=>AWAY.max*(1-Math.exp(-sec*AWAY.rate/AWAY.max));
 function away(s,sec,sample){
-  const r={sec,day:dayOf(s.t),pop:pop(s),births:s.births,graves:s.graves,built:built(s),food:0,mats:0,techs:[],rooms:[],rep:!!s.seen.rep,goal:!!s.seen.goal,open:s.phase===3};
+  const r={sec,day:dayOf(s.t),pop:pop(s),births:s.births,graves:s.graves,built:built(s),food:0,mats:0,techs:[],rooms:[],news:[],hurt:'',rep:!!s.seen.rep,goal:!!s.seen.goal,open:s.phase===3};
   if(s.phase<3||s.phase>4||sec<=0)return r;
+  // 습격이나 비를 잠깐 나가서 피할 수는 없다. 1분이 안 되면 그대로 멈춰 있고, 더 길면 대가를 치른다
+  if(s.foes.length||s.rain){if(sec<60)return Object.assign(r,{days:0,popTo:pop(s),born:0,died:0,rep:false,goal:false,open:false,best:null,still:1});
+    r.hurt=s.foes.length?s.foes[0].kind||'ant':'rain';r.lost=Math.floor(s.food*AWAY.toll);s.food-=r.lost;if(s.rain)for(const f of s.foods){f.line=0;f.bonus=1;f.scent*=.1}}
   s.calm=1;s.floor=pop(s);s.hold=Math.max(pop(s),s.goal*AWAY.part);s.foes=[];s.rain=null;s.alarm=0;
   if(s.big){s.big=null;for(const a of s.ants)if(a.job==='haul')send(a,'q','go','rest')}
   const run=awayTime(sec);let t=0,w=0,q=0;
   while(t<run){const dt=Math.min(AWAY.dt,run-t)||run,ev=[];step(s,dt,ev);t+=dt;w+=dt;q+=dt;
     if(s.phase===3){if(w>1.5){w=0;act(s,ev)}}
-    else if(!s.rep&&s.gov!=='eld'&&w>AWAY.steward){w=0;if(pop(s)<20){const f=s.foods.filter(f=>f.left>=3).sort((a,b)=>a.x-b.x)[0];if(f)mark(s,f.id,[])}const k=need(s);if(!s.dig&&!content(s)&&site(s,k)&&canPay(s,k))build(s,site(s,k),k,ev)} // 왕이 없으면 일개미들이 천천히 알아서 판다
-    for(const e of ev){if(e.t==='gain')e.m?r.mats+=e.v:r.food+=e.v;if(e.t==='tech')r.techs.push(e.k);if(e.t==='room')r.rooms.push(e.type)}
+    else if(!s.rep&&s.gov!=='eld'&&w>AWAY.steward){w=0;if(pop(s)<20){const f=s.foods.filter(f=>f.seen&&f.left>=3).sort((a,b)=>a.x-b.x)[0];if(f)mark(s,f.id,[])}const k=need(s);if(!busy(s)&&!content(s)&&site(s,k)&&canPay(s,k))build(s,site(s,k),k,ev)} // 왕이 없으면 일개미들이 천천히 알아서 판다
+    for(const e of ev){if(e.t==='gain')e.m?r.mats+=e.v:r.food+=e.v;if(e.t==='tech')r.techs.push(e.k);if(e.t==='room')r.rooms.push(e.type);if(AWAYLOG.includes(e.t))r.news.push(e)}
     if(q>=run/40){q=0;sample?.(s)}}
   delete s.calm;delete s.hold;delete s.floor;s.next=Math.max(s.next,40);
   r.days=dayOf(s.t)-r.day;r.popTo=pop(s);r.born=s.births-r.births;r.died=s.graves-r.graves;r.rep=!r.rep&&!!s.seen.rep;r.goal=ready(s);r.open=r.open&&s.phase===4;
@@ -835,12 +975,39 @@ function nest(g,box,gy,all,mx,md,shut){const[bx,by,bw,bh]=box,hit=(x0,y0,x1,y1)=
   g.restore()}
 return{icons,mats,bubbles,beast,seed,rocket,bloom,floor,ceil,HUE,big,worm,meal,star,plus,scene,nest,unit,foe,brood,wing,fallen,food,crumb,queen,pots,puffs:puffs2,flags,emote,graves,hash,dot}};
 let ART=newArt();
+// 보물 도트. 9×9, 테두리는 저절로 두른다
+const RPAL={k:'#2a1118',w:'#ffffff',b:'#4fb0ee',B:'#2a5fa8',c:'#a8ecf0',r:'#e2483d',R:'#9a2230',y:'#ffd34f',Y:'#d98a1f',g:'#6cc04a',G:'#2f7d3a',s:'#c9ccd6',S:'#7d8194',n:'#a8683a',N:'#6b3a22',p:'#ff9ac0',v:'#9a7be0',o:'#f08a35',d:'#4a4458',e:'#f4e3bd'};
+const RELICART={
+marble:'..bbbbb..|.bwwbccb.|bwwbbccbb|bwbrrbbbb|bbbyrrbbB|bcbbyrrbB|bccbbyrBB|.bbcbbBB.|..bBBBB..',
+button:'..bbbbb..|.bccccbB.|bcbbbbbBB|bcbkbkbBB|bcbbbbbBB|bcbkbkbBB|bbbbbbbBB|.BBBBBBB.|..BBBBB..',
+crayon:'.......rR|......rrR|.....rrR.|....rrR..|...rrR...|..rrR....|.errR....|.eeR.....|k........',
+key:'.nnn.....|nNoNn....|no.on....|nNoNn....|.nnn.....|..onn....|...onn.n.|....onnn.|.....on..',
+coin2:'..sssss..|.swwwwsS.|swwSSwsSS|swSwwssSS|swSwwssSS|swSwwssSS|swwSSssSS|.sssssSS.|..SSSSS..',
+block:'.........|.rr.rr.rr|.RR.RR.RR|rrrrrrrrr|rwrrrrrrR|rrrrrrrRR|rrrrrrrRR|rrrrrrrRR|RRRRRRRRR',
+cap:'.........|..ggggg..|.gwwgggG.|gwggggggG|ggggwgggG|gGgGgGgGG|GgGgGgGgG|.G.G.G.G.|.........',
+scale:'...ccc...|..cwwcb..|.cwcpcbb.|cwcppvcbb|ccppvvbcb|cpcvvbbcb|.ccvbbcb.|..cbbcb..|...bbb...',
+snail:'...eeee..|..eNNNne.|.eNeeeNn.|.eNeNeNn.|.eNeNNNn.|.eNeeeen.|..eNNNNn.|eeeennnn.|.eennnn..',
+amber2:'...yyyy..|..ywyoooY|.ywooooYY|.yoNoNooY|yyNNNNNoY|yooNoNoYY|yoooooYY.|.YooYYY..|..YYY....',
+beewing:'......ccc|....ccwwc|..ccwwswc|.cwwswwsc|cwswwswwc|cwwswwsc.|.cwwswc..|..cccc...|.n.......',
+packet:'eeeeeeee.|erreeppe.|errepype.|eeeeeppe.|egeeegee.|eggeggeee|eegGgeee.|eeeGeeee.|e.ee.e...',
+bolt:'.sssssss.|sswwsssSS|sSSSSSSSS|...swS...|...SSS...|...swS...|...SSS...|...swS...|....S....',
+bell:'...YYY...|...y.y...|..yyyyY..|.ywyyyyY.|yywyyyyYY|YYYYYYYYY|yyykkyyYY|.yykkyYY.|..YYYYY..',
+glow:'....g....|...gwg...|...gwg...|gggwwgggg|.gwwwggG.|..gwggG..|..gggGG..|.gG...GG.|.G.....G.',
+bead:'..ooooo..|.oyyoooR.|oywyoooRR|oyyooooRR|ooooooRRR|oooooRRRR|ooooRRRRR|.oRRRRR..|..RRRRR..',
+foil:'....yy...|.yyywyY..|yywyyYyy.|ywyyYyywY|yyyYywyyY|.YyyyyyYY|.yywyYyY.|..YyyYY..|....Y....',
+meteor:'...dddd..|..dSSddd.|.dSsSddkd|dSSSddddd|dSdkkdddd|dddkkdSdk|.ddddddkk|..dkddkk.|...kkk...',
+tread:'..SSSSS..|.SsSsSsS.|SsS...SsS|SS.....SS|Ss..k..sS|SS.....SS|SsS...SsS|.SsSkSsS.|..SS.SS..',
+berry:'...BBB...|..BbbBd..|.BbcbBBd.|.BbbBBBd.|..BBBdd..|BBd.ddBB.|bcBd.BbBd|BBBd.BBBd|.dd...dd.',
+pebble:'.........|...ooo...|.oooooor.|oeeoooorR|oeoooorrR|ooorrrrRR|eeoooeeeR|.rrrRRRR.|...RRR...'};
+let relicC={};
+function relicIm(k){if(relicC[k])return relicC[k];const c=document.createElement('canvas'),g=c.getContext('2d'),R=RELICART[k].split('|');c.width=c.height=11;const at=(x,y)=>R[y]?.[x]&&R[y][x]!=='.';
+  for(let y=-1;y<10;y++)for(let x=-1;x<10;x++){const v=at(x,y)?RPAL[R[y][x]]:at(x-1,y)||at(x+1,y)||at(x,y-1)||at(x,y+1)?'#2a1118':0;if(v){g.fillStyle=v;g.fillRect(x+1,y+1,1,1)}}return relicC[k]=c}
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='ant-republic-v4',still=matchMedia('(prefers-reduced-motion:reduce)'),T=Math.PI*2;let A=ART;
 let S=fresh(),sound=true,logs=[],hist=[],facts={},lastAt=0;
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.v===4){S=mend(d.S);sound=d.sound;logs=d.logs;hist=d.hist;facts=d.facts;lastAt=d.at||0}}catch{}
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.v===4){S=mend(d.S);sound=d.sound!==false;logs=d.logs?.length?d.logs:[`${dayOf(S.t)}일. 실록을 다시 펴다.`];hist=d.hist||[];facts=d.facts||{};lastAt=d.at||0}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,sound,logs,hist,facts,at:wall}))}catch{}};
 let ac;const beep=(f,d=.08,type='square',v=.03)=>{if(!sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
 const tune=(l,g=90,d=.14)=>l.forEach((f,i)=>setTimeout(()=>beep(f,d),i*g));
@@ -848,13 +1015,29 @@ const note=t=>{t=`${dayOf(S.t)}일. ${t}`;if(logs[0]!==t){logs.unshift(t);logs.l
 const show=()=>{$('log').innerHTML='';for(const l of logs){const e=document.createElement('li');e.textContent=l;$('log').append(e)}};
 const once=(k,t)=>{if(!facts[k]){facts[k]=1;note(t)}};
 const num=n=>Math.floor(n).toLocaleString('ko-KR');
+// 급한 일(경보, 비) 버튼이 다른 일로 바뀐 직후에는 잠깐 누름을 받지 않는다. 연타하다 엉뚱한 것이 눌리지 않게
+let turnedAt=-1e4,btnK='',backTo=null;
+const turned=k=>{if(k!==btnK){if(['alarm','call','plug','unplug'].includes(btnK))turnedAt=performance.now();btnK=k}};
+const beats=[]; // 이야기 카드로 보여 줄 줄. 싸움이나 비가 없을 때 뜬다
 
+// ---- 안개 그리기. 세 단계(보임 0, 다녀온 곳 1, 모르는 곳 2)를 칸 사이로 부드럽게 잇고 점무늬로 나눈다
+const FP=2,BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v/16-.47)*.8),fogC=document.createElement('canvas'),fogG=fogC.getContext('2d');
+let fogL=null,fogI=null,fogD=null;
+const fogNow=i=>S.fog[i]?sight(S)[i]?0:1:2;
+function fogDraw(CX,CY,dt){const W=fogW(S),n=S.fog.length,see=sight(S);if(!fogL||fogL.length!==n){fogL=new Float32Array(n);for(let i=0;i<n;i++)fogL[i]=fogNow(i)}
+  const k=1-Math.exp(-dt*5);for(let i=0;i<n;i++)fogL[i]+=((S.fog[i]?see[i]?0:1:2)-fogL[i])*k;
+  const fw=Math.ceil(w/FP)+1,fh=Math.ceil(h/FP)+1,ox=Math.floor(CX/FP),oy=Math.floor(CY/FP);
+  if(fogC.width!==fw||fogC.height!==fh||!fogI){fogC.width=fw;fogC.height=fh;fogI=fogG.createImageData(fw,fh);fogD=new Uint32Array(fogI.data.buffer)}
+  for(let y=0;y<fh;y++){const Y=(oy+y)*FP,d=(Y-gy-6)*100/U,ry=Y<gy+4?0:Math.max(0,Math.min(FOGH-1.001,d/CELL+.5)),r0=Math.floor(ry),fy=ry-r0,sky=Math.max(0,Math.min(1,(gy-26-Y)/26));
+    for(let x=0;x<fw;x++){const rx=Math.max(0,Math.min(W-1.001,(ux((ox+x)*FP)-LEFT)/CELL-.5)),c0=Math.floor(rx),fx=rx-c0,i=r0*W+c0,a=fogL[i]+(fogL[i+1]-fogL[i])*fx,b=fogL[i+W]===undefined?a:fogL[i+W]+(fogL[i+W+1]-fogL[i+W])*fx,v=a+(b-a)*fy-sky+BAYER[(oy+y&3)*4+(ox+x&3)];
+      fogD[y*fw+x]=v>1.5?0xfa140a10:v>.5?0x64200c14:0}}
+  fogG.putImageData(fogI,0,0);X.drawImage(fogC,ox*FP,oy*FP,fw*FP,fh*FP)}
 // ---- 화면 좌표. 세계(WW x WH)는 화면(w x h)보다 크고 cam 이 보는 곳이다
 const cv=$('cv'),X=cv.getContext('2d');X.imageSmoothingEnabled=false;
 let PX=2,w=1,h=1,gy=1,U=1,scene=null,nestC=null,nestG=null,nestM=new Map(),SC=1,WW=1,WH=1,cam={x:0,y:0,to:null,vx:0,vy:0},pan=null,puffs=[],gains=[],gainT=0,bits=[],rings=[],fall=0,flyT=0,shake=0,drop=0,who=null,stroke=null,comboT=0;
 function size(){const W=$('world').clientWidth,H=$('world').clientHeight;if(!W||!H)return;PX=W<520?1.5:2;w=Math.ceil(W/PX);h=Math.ceil(H/PX);cv.width=w;cv.height=h;cv.style.width=w*PX+'px';cv.style.height=h*PX+'px';gy=Math.round(h*.36);land()}
 // 세대마다 땅의 넓이가 다르다
-function land(){const u=right(S)-LEFT;SC=Math.max(w<300?1.12:1.4,w/u);U=w<300?130:150;WW=Math.ceil(u*SC);WH=Math.max(h,Math.ceil(gy+DEPTH*U/100+56));scene=A.scene(S.gen,WW,WH,gy);nestC=document.createElement('canvas');nestC.width=WW;nestC.height=WH;nestG=nestC.getContext('2d',{willReadFrequently:true});nestM.clear();home(true)}
+function land(){const u=right(S)-LEFT;SC=Math.max(w<300?1.12:1.4,w/u);U=w<300?130:150;WW=Math.ceil(u*SC);WH=Math.max(h,Math.ceil(gy+DEPTH*U/100+56));scene=A.scene(S.gen,WW,WH,gy);nestC=document.createElement('canvas');nestC.width=WW;nestC.height=WH;nestG=nestC.getContext('2d',{willReadFrequently:true});nestM.clear();fogL=null;home(true)}
 const sx=u=>(u-LEFT)*SC,ux=x=>x/SC+LEFT;
 const hold=()=>{cam.x=Math.max(0,Math.min(WW-w,cam.x));cam.y=Math.max(0,Math.min(WH-h,cam.y))};
 // 그 자리가 화면 밖이면 부드럽게 데려간다
@@ -862,7 +1045,8 @@ function look(x,y,now){const X=x-w/2,Y=y-h*.42;cam.vx=cam.vy=0;if(now){cam.x=X;c
 const seenAt=(x,y)=>x>cam.x+14&&x<cam.x+w-14&&y>cam.y+30&&y<cam.y+h-54;
 const show1=(x,y)=>{if(!seenAt(x,y))look(x,y)};
 const home=now=>{const e=pt('e');look(e[0]+w*.16,h*.42,now)};
-function glide(dt){if(cam.to){const k=1-Math.exp(-dt*7),dx=cam.to[0]-cam.x,dy=cam.to[1]-cam.y;cam.x+=dx*k;cam.y+=dy*k;if(Math.abs(dx)+Math.abs(dy)<1)cam.to=null}
+function glide(dt){if(backTo){if(pan||stroke)backTo=null;else if((backTo.t-=dt)<=0){cam.to=[backTo.x,backTo.y];backTo=null}}
+  if(cam.to){const k=1-Math.exp(-dt*7),dx=cam.to[0]-cam.x,dy=cam.to[1]-cam.y;cam.x+=dx*k;cam.y+=dy*k;if(Math.abs(dx)+Math.abs(dy)<1)cam.to=null}
   else if(!pan&&(cam.vx||cam.vy)){cam.x+=cam.vx*dt;cam.y+=cam.vy*dt;const k=Math.exp(-dt*5);cam.vx*=k;cam.vy*=k;if(Math.abs(cam.vx)+Math.abs(cam.vy)<4)cam.vx=cam.vy=0}
   if(stroke){const v=stroke.at>w-24?1:stroke.at<24?-1:0;if(v){cam.x+=v*110*dt;hold();stroke.x=Math.max(0,Math.min(WW,stroke.at+cam.x));reach(ux(stroke.x))}}hold()}
 const ro=new ResizeObserver(size);
@@ -870,7 +1054,7 @@ const pt=n=>typeof n==='number'?[sx(n),gy+2]:n==='e'?[sx(NODE.e[0]),gy+2]:[sx(NO
 const rad=(id,lv)=>id==='q'?[Math.min(24,26*SC),Math.min(14,U*.11)]:[Math.min(15+lv*3.5,20.5*SC*(.8+lv*.07)),Math.min(9+lv*1.5,U*(.078+lv*.009))];
 const put=(im,x,y)=>X.drawImage(im,Math.round(x),Math.round(y));
 ro.observe($('world'));size();
-function rooms(){const l=[];if(S.phase>0)l.push({id:'q',type:'q',k:S.phase>1?1:Math.max(0,S.dug*1.4-.4)});for(const i in S.rooms){const r=S.rooms[i],d=S.dig?.id===i?S.dig.p/S.dig.need:0;l.push({id:i,type:r.type,lv:r.lv+d,k:r.lv?1:Math.max(.12,d)})}return l}
+function rooms(){const l=[];if(S.phase>0)l.push({id:'q',type:'q',k:S.phase>1?1:Math.max(0,S.dug*1.4-.4)});for(const i in S.rooms){const r=S.rooms[i],D=digging(S,i),d=D?D.p/D.need:0;l.push({id:i,type:r.type,lv:r.lv+d,k:r.lv?1:Math.max(.12,d)})}return l}
 function nest(){const l=rooms(),mound=S.phase<1?0:S.phase===1?S.dug*.3:S.phase<4?.3:Math.min(1,.4+built(S)*.05),shut=S.phase===3||!!S.rain?.plug,ex=Math.round(pt('e')[0]),dirty=[],keep=new Set(['*']);
   const mk=mound.toFixed(1)+shut;if(nestM.get('*')?.k!==mk){nestM.set('*',{k:mk});dirty.push([ex-28,gy-26,56,40])}
   const key=r=>r.type+((r.lv||0)*5|0)+'/'+(r.k*8|0),stale=l.some(r=>nestM.get(r.id)?.k!==key(r))||nestM.size-1>l.length;if(!stale&&!dirty.length)return nestC;
@@ -887,12 +1071,12 @@ function antAt(a){
   if(a.st==='hold'&&S.big){const i=a.id%9,p=pt(S.big.x);return[p[0]+(i-4)*3.4,p[1]+(a.id%2?4:-1),true,0]}
   if(isS(a.at)){const p=pt(a.at);return[p[0]+(a.id%7-3)*2,p[1]+lane(a),a.id%2>0,0]}
   const lv=a.at==='q'?1:S.rooms[a.at]?.lv||.5,r=rad(a.at,lv),dx=((a.id*37%100)/50-1)*(r[0]-5);return[pt(a.at)[0]+dx,floorY(a.at,lv,dx),a.id%2>0,0]}
-const JOBC={forage:'#e0852c',nurse:'#ff9ab0',dig:'#ffd35a',fight:'#c22f3d',bury:'#5b5470',haul:'#4c9a44',rest:'#8fb35a'},JOBN={forage:'먹이 찾기',nurse:'돌보기',dig:'굴 파기',fight:'싸움',bury:'장례',haul:'함께 끌기',rest:'쉬기'};
+const JOBC={forage:'#e0852c',nurse:'#ff9ab0',dig:'#ffd35a',fight:'#c22f3d',bury:'#5b5470',haul:'#4c9a44',scout:'#2f9ec4',rest:'#8fb35a'},JOBN={forage:'먹이 찾기',nurse:'돌보기',dig:'굴 파기',fight:'싸움',bury:'장례',haul:'함께 끌기',scout:'정찰',rest:'쉬기'};
 const gear=a=>a.job==='haul'?'farm':a.job==='forage'?(a.fk==='leaf'&&a.c?'farm':S.rep?a.no%5:-1):a.job==='rest'?(S.rep?a.no%5:-1):a.job;
 const old=a=>a.age>a.life*.72?1:0;
 const GLOW={food:'#ffe07a',resin:'#ffa53c',shell:'#b79cff',crys:'#7fe0ff'};
 // 화면 밖에 있는 자원은 가장자리 화살표로 알린다
-function edges(CX,CY,t){if(CY+20>gy||S.rain||S.foes.length)return;for(const d of[-1,1]){const l=S.foods.filter(f=>f.left>=3&&!f.line).map(f=>[f,sx(f.x)-CX]).filter(([,x])=>d<0?x<4:x>w-4);if(!l.length)continue;const ms=[...new Set(l.map(([f])=>KIND[f.kind].mat||'food'))],x=d<0?CX+5:CX+w-6,y=gy-22+Math.round(Math.sin(t*4));for(let i=0;i<4;i++)A.dot(X,x+d*(1-i)-(d<0?0:0),y+3-i,1,1+i*2,'#1d0f14'),A.dot(X,x+d*(0-i),y+4-i,1,Math.max(1,i*2-1),'#fff');ms.forEach((m,i)=>put(A.bubbles[m],d<0?x+5+i*12:x-18-i*12,y-3))}}
+function edges(CX,CY,t){if(CY+20>gy||S.rain||S.foes.length)return;for(const d of[-1,1]){const l=S.foods.filter(f=>f.seen&&f.left>=3&&!f.line).map(f=>[f,sx(f.x)-CX]).filter(([,x])=>d<0?x<4:x>w-4);if(!l.length)continue;const ms=[...new Set(l.map(([f])=>KIND[f.kind].mat||'food'))],x=d<0?CX+5:CX+w-6,y=gy-22+Math.round(Math.sin(t*4));for(let i=0;i<4;i++)A.dot(X,x+d*(1-i)-(d<0?0:0),y+3-i,1,1+i*2,'#1d0f14'),A.dot(X,x+d*(0-i),y+4-i,1,Math.max(1,i*2-1),'#fff');ms.forEach((m,i)=>put(A.bubbles[m],d<0?x+5+i*12:x-18-i*12,y-3))}}
 function food(f,t){const x=Math.round(sx(f.x)),im=A.food(f.kind,Math.max(1,Math.ceil(Math.min(1,f.left/f.max)*4))),m=KIND[f.kind].mat||'food',c=GLOW[m];if(f.left>=1&&!f.line){const r=9+Math.round(Math.sin(t*3+f.id)*1.5);for(let i=0;i<18;i++){const n=i/18*T+t*.8;A.dot(X,x+Math.cos(n)*r,gy+3+Math.sin(n)*3,2,1,c)}}
   put(im,x-11,gy-17);
   if(f.left>=1){const bob=Math.round(Math.sin(t*2.6+f.id)*1.4);if(!f.line)put(A.bubbles[m],x-6,gy-36+bob);else put(A.mats[m],x-3,gy-27);if(m==='crys'||m==='resin')if(Math.floor(t*2+f.id)%3===0){const q=A.hash(Math.floor(t*2),f.id);A.dot(X,x-6+q*12,gy-14+q*8,1,3,'#fff');A.dot(X,x-7+q*12,gy-13+q*8,3,1,'#fff')}}
@@ -901,15 +1085,14 @@ function food(f,t){const x=Math.round(sx(f.x)),im=A.food(f.kind,Math.max(1,Math.
 function foe(f,t,mv){const k=f.kind,x=Math.round(sx(f.x)),mvng=k==='rover'||k==='fly'||Math.abs((f.to||f.x)-f.x)>2||f.leave,fr=k==='toad'?Math.floor(t*2)%2:mvng||f.snap>0||k==='lion'?Math.floor(t*(k==='fly'?20:7)*mv)%2:0,im=A.beast(k,fr,k==='spider'||k==='fly'||k==='bear'?!f.leave:k==='toad'||k==='rover'?!!f.leave:false,f.hit>.05);
   let y=gy+5-im.height;if(k==='lion')y=gy-1;if(k==='fly')y=gy-34+Math.round(Math.sin(t*5+f.x)*5)+(f.snap>0?18:0);if(k==='spider'&&f.snap>0)y-=Math.round(Math.sin(f.snap/.35*3.14)*12);
   if(k==='toad'&&f.snap>0&&f.at!==undefined){const x0=x+(f.leave?18:-18),y0=y+17,x1=sx(f.at),k2=Math.sin(f.snap/.35*3.14),n=Math.abs(x1-x0)*k2;for(let i=0;i<n;i++)A.dot(X,x0+Math.sign(x1-x0)*i,y0+(gy+3-y0)*i/Math.max(1,Math.abs(x1-x0)),1,2,i>n-4?'#ff8fb0':'#e0546a')}
-  put(im,x-im.width/2,y);
+  const z=k==='lion'||k==='spider'?1.5:1,iw=Math.round(im.width*z),ih=Math.round(im.height*z);if(z>1&&k!=='lion')y-=ih-im.height;X.drawImage(im,Math.round(x-iw/2),Math.round(y),iw,ih);
   const W=FOE[k].boss?40:18,yy=k==='lion'?gy-20:y-5;A.dot(X,x-W/2-1,yy-1,W+2,4,'#1d0f14');A.dot(X,x-W/2,yy,W,2,'#5b1026');A.dot(X,x-W/2,yy,Math.max(1,W*Math.max(0,f.hp/f.max)),2,FOE[k].boss?'#ff5a3c':'#ffb03c')}
 function draw(t,dt){
   const mv=still.matches?.25:1,rep=GOVS.indexOf(S.gov);X.setTransform(1,0,0,1,0,0);X.imageSmoothingEnabled=false;shake=Math.max(0,shake-dt);const CX=Math.round(cam.x),CY=Math.round(cam.y);X.translate(-CX+(shake&&!still.matches?Math.round(Math.sin(t*70)):0),-CY);
   X.drawImage(scene,CX,CY,w,h,CX,CY,w,h);X.drawImage(nest(),CX,CY,w,h,CX,CY,w,h);const e=pt('e'),Q=pt('q'),qf=Q[1]+rad('q',1)[1]*.78;
-  if(S.phase===4&&!S.dig&&!S.rep)for(const i of SLOTS)if(open(S,i)){const p=pt(i),r=rad(i,1),ok=S.food>=roomCost(S)||SPECIAL.some(k=>canPay(S,k));for(let k=0;k<16;k++){const a=k/16*T+Math.floor(t*3)*.2;A.dot(X,p[0]+Math.cos(a)*r[0]*.8,p[1]+Math.sin(a)*r[1]*.8,1,1,ok?'#ffe07a':'#b9825a')}if(ok){A.dot(X,p[0]-2,p[1],5,1,'#fff3a4');A.dot(X,p[0],p[1]-2,1,5,'#fff3a4')}}
   // 묻힌 것은 반짝이고, 파낸 것은 방에 놓인다
-  if(S.phase===4)for(const i in S.finds){const p=pt(i),b=Math.floor(t*2+p[0])%4;put(A.icons.q,p[0]-3,p[1]-4-(b===1?1:0));if(b===2){A.dot(X,p[0]-7,p[1]-4,1,1,'#fff');A.dot(X,p[0]+7,p[1]+3,1,1,'#ffe07a')}}
-  for(const k in S.got)if(NODE[S.got[k]]){const p=pt(S.got[k]);put(A.icons[k],p[0]-3,p[1]-6)}
+  if(S.phase===4)for(const i in S.finds){if(!explored(S,...NODE[i]))continue;const p=pt(i),b=Math.floor(t*2+p[0])%4;put(A.icons.q,p[0]-3,p[1]-4-(b===1?1:0));if(b===2){A.dot(X,p[0]-7,p[1]-4,1,1,'#fff');A.dot(X,p[0]+7,p[1]+3,1,1,'#ffe07a')}}
+  for(const k in S.got)if(NODE[S.got[k]]){const p=pt(S.got[k]);if(RELIC[k])put(relicIm(k),p[0]-5,p[1]-9);else put(A.icons[k],p[0]-3,p[1]-6)}
   A.graves(X,sx(GRAVE),gy,S.graves);
   // 꿀단지개미는 먹이방 천장에 산다
   const fill=S.food/foodCap(S);for(const i in S.rooms){const r=S.rooms[i];if(r.type!=='store'||!r.lv)continue;const p=pt(i),q=rad(i,r.lv),n=1+r.lv;for(let k=0;k<n;k++){const dx=(k-(n-1)/2)*Math.min(9,q[0]*1.5/n),im=A.pots[Math.round(Math.max(0,Math.min(3,fill*3+(A.hash(k,i.charCodeAt(0))-.5))))];put(im,p[0]+dx-4,p[1]+A.ceil('store',q[0],q[1],dx))}}
@@ -922,7 +1105,10 @@ function draw(t,dt){
     if(S.phase===0)A.wing(X,qx+14,qy+4,t,drop>0,1.3);put(A.queen,qx,qy+(bob&&S.phase!==0?1:0));if(S.phase===0&&drop<=0&&Math.floor(t*2)%2)A.emote(X,'note',qx+24,qy-6)};
   if(S.phase<4)drawQ();
   if(fall>0){fall-=dt;for(const d of[-1,1])A.fallen(X,pt('e')[0]+52+d*(5+(1.6-fall)*9),gy-12+Math.min(11,(1.6-fall)*13),d,fall)}
-  if(S.phase===4){for(const f of S.foes)if(f.kind==='lion')foe(f,t,mv);for(const f of S.foods)food(f,t);edges(CX,CY,t)}
+  fogDraw(CX,CY,dt);
+  if(S.phase===4&&!S.rep)for(const i of SLOTS)if(open(S,i)&&!queued(S,i)){const p=pt(i),r=rad(i,1),ok=!busy(S)&&(S.food>=roomCost(S)||SPECIAL.some(k=>canPay(S,k)));for(let k=0;k<16;k++){const a=k/16*T+Math.floor(t*3)*.2;A.dot(X,p[0]+Math.cos(a)*r[0]*.8,p[1]+Math.sin(a)*r[1]*.8,1,1,ok?'#ffe07a':'#b9825a')}if(ok){A.dot(X,p[0]-2,p[1],5,1,'#fff3a4');A.dot(X,p[0],p[1]-2,1,5,'#fff3a4')}}
+  if(S.phase===4)sitesDraw(t);
+  if(S.phase===4){for(const f of S.foods)if(f.seen)food(f,t);edges(CX,CY,t)}
   if(stroke){const x0=Math.round(pt('e')[0])+6,x1=Math.round(stroke.x),a=Math.min(x0,x1),b=Math.max(x0,x1);for(let i=a;i<b;i+=2)A.dot(X,i,gy+4+Math.round(Math.sin(i*.16)*2),2,2,(i>>1)%2?'#ff5f92':'#ffd3e0');
     for(const id of stroke.ids){const f=S.foods.find(f=>f.id===id);if(f){const fx=Math.round(sx(f.x));for(let i=0;i<14;i++){const an=i/14*T+t*3;A.dot(X,fx+Math.cos(an)*11,gy-6+Math.sin(an)*9,1,1,i%2?'#fff':'#ff8fb0')}}}}
   if(S.big){const b=S.big,x=sx(b.x),hop=b.go?Math.floor(t*6*mv)%2:0,fallY=Math.max(0,1-b.t/.5)*gy;if(b.kind==='worm')put(A.worm,x-13,gy-5-hop+Math.round(Math.max(0,1-b.t)*7));else if(b.kind)put(A[b.kind],x-13,gy-(b.kind==='star'?14:8)-hop-fallY);else put(A.big,x-13,gy-9-hop-fallY);if(b.t>.5){const k=held(S);for(let i=0;i<b.need;i++)A.dot(X,Math.round(x-b.need*1.5)+i*3,gy-16,2,3,i<k?'#ffe07a':'#7a2f22')}}
@@ -940,12 +1126,12 @@ function draw(t,dt){
     if(a.id===who)seen=[px,py-ih];if(a.st==='bite'&&Math.random()<dt*3)puffs.push({x:px+(fl?-5:5),y:py-4,t:0})}
   if(S.phase>3)drawQ();
   const W=$('who');if(seen&&seenAt(seen[0],seen[1])){const n=2+Math.floor(t*3)%2;A.dot(X,seen[0]-2,seen[1]-n-3,5,1,'#fff');A.dot(X,seen[0]-1,seen[1]-n-2,3,1,'#fff');A.dot(X,seen[0],seen[1]-n-1,1,1,'#fff');W.hidden=false;W.style.transform=`translate(${Math.round(Math.max(4,Math.min(w*PX-W.offsetWidth-4,(seen[0]-CX)*PX-W.offsetWidth/2)))}px,${Math.round((seen[1]-CY)*PX-36)}px)`}else W.hidden=true;
-  for(const f of S.foes){if(f.kind){if(f.kind!=='lion')foe(f,t,mv);continue}const x=sx(f.x);put(A.foe(Math.floor(t*10*mv+f.hp)%2,!f.egg),x-6+(f.hit?1:0),gy-3);if(f.egg)put(A.brood(0,0),x+3,gy-7)}
+  for(const f of S.foes){if(f.x<right(S)&&!inSight(S,f.x))continue;if(f.kind){foe(f,t,mv);continue}const x=sx(f.x);put(A.foe(Math.floor(t*10*mv+f.hp)%2,!f.egg),x-6+(f.hit?1:0),gy-3);if(f.egg)put(A.brood(0,0),x+3,gy-7)}
   if(S.rain?.called&&!S.rain.plug)for(let i=0;i<14;i++){const q=(1-(t*.9+i/14)%1)*34,an=i*2.4;A.dot(X,e[0]+Math.cos(an)*q,gy-4+Math.sin(an)*q*.35,1,1,i%2?'#8fd0ff':'#fff')}
   if(S.alarm>0)for(let i=0;i<12;i++){const a=i/12*T+t,q=((t*26+i*7)%26);A.dot(X,e[0]+Math.cos(a)*q,gy-6+Math.sin(a)*q*.5,1,1,i%2?'#ff5a3c':'#ffd866')}
   if(S.phase===4&&S.seen.rep)put(A.flags[rep][Math.floor(t*6*mv)%4],e[0]-1,gy-19-15*Math.min(1,.4+built(S)*.05));
   if(S.phase===5&&S.gen>=6){A.bloom(X,Math.round(e[0]+20),gy+1,Math.min(1,flyT/3.4),t);for(let i=0;i<20;i++)if(flyT>2.6){const q=(t*.35+i/20)%1;A.dot(X,e[0]+20+(A.hash(i,4)-.5)*110*q+Math.sin(t+i)*4,gy-30-q*60,2,1,i%2?'#ffb3cb':'#ffe07a')}if(flyT>5.4&&!$('fly').open)landing()}
-  else if(S.phase===5&&S.gen>=4){const k=Math.max(0,flyT-1.4),y=gy-16-k*k*26,x=e[0]+26+(flyT<1.4?Math.round(Math.sin(t*60)):0);put(A.rocket,x-5,y);for(let i=0;i<16;i++){const q=(t*2.4+i/16)%1;A.dot(X,x-1+(A.hash(i,2)-.5)*(4+q*(k>0?8:26)),y+17+q*(k>0?26:4),2,2,q<.3?'#fff3a4':q<.6?'#ffb03c':q<.8?'#d3352f':'#a89aa0')}if(flyT<2.2&&Math.random()<dt*20)puffs.push({x:x+(Math.random()-.5)*44,y:gy-1,t:0});shake=Math.max(shake,flyT<2.4?.1:0);if(flyT>4.6&&!$('fly').open)landing()}
+  else if(S.phase===5&&S.gen>=4){const k=Math.max(0,flyT-1.4),y=gy-16-k*k*26,x=e[0]+26+(flyT<1.4?Math.round(Math.sin(t*60)):0);X.drawImage(A.rocket,Math.round(x)-A.rocket.width,Math.round(y)-A.rocket.height,A.rocket.width*2,A.rocket.height*2);cam.y=Math.max(0,Math.min(cam.y,y-h*.4));for(let i=0;i<16;i++){const q=(t*2.4+i/16)%1;A.dot(X,x-1+(A.hash(i,2)-.5)*(4+q*(k>0?8:26)),y+17+q*(k>0?26:4),2,2,q<.3?'#fff3a4':q<.6?'#ffb03c':q<.8?'#d3352f':'#a89aa0')}if(flyT<2.2&&Math.random()<dt*20)puffs.push({x:x+(Math.random()-.5)*44,y:gy-1,t:0});shake=Math.max(shake,flyT<2.4?.1:0);if(flyT>4.6&&!$('fly').open)landing()}
   else if(S.phase===5){for(let i=0;i<30;i++){const k=flyT*.42-A.hash(i,1)*.55;if(k<0)continue;const x=e[0]+k*w*(.15+A.hash(i,2)*.75)+Math.sin(k*9+i)*5,y=gy-6-k*gy*1.2;A.wing(X,x-1,y,t+i,true,.7);put(A.unit(i%6?1:2,-1,0,false,0),x-5,y-3)}if(flyT>4.4&&!$('fly').open)landing()}
   for(const p of puffs){p.t+=dt;put(A.puffs[Math.min(4,Math.max(0,p.t/.09|0))],p.x-6,p.y-5-p.t*10)}puffs=puffs.filter(p=>p.t<.44);
   for(const p of gains){p.t+=dt;A.plus(X,p.n,p.x,p.y-Math.min(1,p.t*2)*9,p.m?GLOW[p.m]:p.big?'#ffffff':'#ffe07a',p.m&&A.mats[p.m])}gains=gains.filter(p=>p.t<(p.big?1.6:.8));
@@ -960,7 +1146,7 @@ function draw(t,dt){
 $('cens').innerHTML=['알','애벌레','번데기','일개미','병정'].map((n,i)=>`<div><canvas id="c${i}" width="24" height="13" aria-hidden="true"></canvas><b id="n${i}">0</b>${n}</div>`).join('');
 const icons=()=>[A.brood(0,0),A.brood(1,0),A.brood(2,0),A.unit(1,-1,0,false,0),A.unit(2,-1,0,false,0)].forEach((im,i)=>{const c=$('c'+i);c.width=24;c.getContext('2d').drawImage(im,(24-im.width)/2|0,12-im.height)});icons();
 // 폰이 잠든 사이 브라우저가 그림을 지울 수 있다. 돌아오면 전부 다시 그린다
-function repaint(){const x=cam.x,y=cam.y;A=ART=newArt();cv.width=w;cv.height=h;X.imageSmoothingEnabled=false;land();cam.x=x;cam.y=y;cam.to=null;hold();icons();graph();MATS.forEach(k=>mk(k,$('mc-'+k)));landK='';draw(performance.now()/1e3,0)}
+function repaint(){const x=cam.x,y=cam.y;A=ART=newArt();cv.width=w;cv.height=h;X.imageSmoothingEnabled=false;land();cam.x=x;cam.y=y;cam.to=null;hold();icons();graph();MATS.forEach(k=>mk(k,$('mc-'+k)));landK='';caseK='';relicC={};draw(performance.now()/1e3,0)}
 const wiped=()=>{try{return!scene.getContext('2d').getImageData(WW>>1,gy+20,1,1).data[3]}catch{return false}};
 $('jobs').innerHTML=Object.keys(JOBN).map(k=>`<i id="j-${k}" style="background:${JOBC[k]}"></i>`).join('');
 $('key').innerHTML=Object.keys(JOBN).map(k=>`<span style="--c:${JOBC[k]}">${JOBN[k]}</span>`).join('');
@@ -968,50 +1154,80 @@ let voteK='',landK='';
 const mk=(k,c)=>{const e=c||document.createElement('canvas');e.width=e.height=7;e.getContext('2d').drawImage(A.mats[k],0,0);return e};
 $('mats').innerHTML=MATS.map(k=>`<span aria-label="${MAT[k].name}"><canvas id="mc-${k}"></canvas><b id="m-${k}" style="font-weight:400">0</b></span>`).join('');MATS.forEach(k=>mk(k,$('mc-'+k)));
 // 값: 먹이와 재료. 모자란 것은 가진 수를 함께 적는다
-const price=(f,m)=>[f?`먹이 ${f}`:'',...Object.entries(m||{}).map(([k,v])=>`${MAT[k].name} ${S.mat[k]<v?Math.floor(S.mat[k])+'/':''}${v}`)].filter(Boolean).join(', ');
-function landUi(){const L=WORLD[S.gen],key=S.gen+'/'+(S.phase>3)+Object.keys(facts).filter(k=>k[0]==='~').length;$('lab').hidden=S.phase!==4||!lvl(S,'lab')&&!S.tech.length;if(!$('lab').hidden){const s=S.study;$('labT').textContent=s?`연구 중: ${TECH[s.k].name}`:lvl(S,'lab')?'연구실이 비어 있습니다':'연구실을 지으면 다시 연구할 수 있습니다';$('labB').style.width=(s?s.p*100:0)+'%';$('labO').textContent=`기술 보기 (${S.tech.length}/${TECHS.length})`}
+const price=(f,m)=>[f?`먹이 ${S.food<f?Math.floor(S.food)+'/':''}${f}`:'',...Object.entries(m||{}).map(([k,v])=>`${MAT[k].name} ${S.mat[k]<v?Math.floor(S.mat[k])+'/':''}${v}`)].filter(Boolean).join(', ');
+function landUi(){const lt=letters(S);$('lett').hidden=lt.every(c=>c==='?');$('lett').textContent='이름표에서 찾은 글자: '+lt.join(' ');$('heir').hidden=!S.traits.length;$('heir').textContent='물려받은 것: '+S.traits.map(k=>TRAIT[k].name).join(', ');const L=WORLD[S.gen],key=S.gen+'/'+(S.phase>3)+Object.keys(facts).filter(k=>k[0]==='~').length;$('lab').hidden=S.phase!==4||!lvl(S,'lab')&&!S.tech.length;if(!$('lab').hidden){const s=S.study;$('labT').textContent=s?`연구 중: ${TECH[s.k].name}`:lvl(S,'lab')?'연구실이 비어 있습니다':'연구실을 지으면 다시 연구할 수 있습니다';$('labB').style.width=(s?s.p*100:0)+'%';$('labO').textContent=`기술 보기 (${S.tech.length}/${TECHS.length})`}
   if(key===landK)return;landK=key;$('land').hidden=S.phase<4;$('landN').textContent=PLACES[S.gen];$('landT').textContent=L.trait+'.';$('landF').innerHTML='';for(const k of L.foes){const F=FOE[k],met=facts['~'+k],d=document.createElement('div');d.className='foe';d.innerHTML='<canvas width="26" height="20" aria-hidden="true"></canvas><div><p></p><p></p></div>';const p=d.querySelectorAll('p');p[0].textContent=met?F.name:'아직 만나지 못한 천적';p[1].textContent=met?F.tip+'. '+F.fact:'한 번 만나면 약점을 알게 됩니다.';const im=k==='ant'?A.foe(0,false):A.beast(k,0,false,false),g=d.firstChild.getContext('2d'),z=Math.min(1,24/im.width,18/im.height);g.imageSmoothingEnabled=false;g.drawImage(im,13-im.width*z/2,19-im.height*z,im.width*z,im.height*z);if(!met){g.globalCompositeOperation='source-in';g.fillStyle='#2a1118';g.fillRect(0,0,26,20)}$('landF').append(d)}}
 function ui(){
   const n=pop(S),a=advice(S),p=S.phase;document.body.dataset.gov=S.gov;
   $('gen').textContent=`${S.gen+1}세대, ${PLACES[S.gen]}`;$('pop').textContent=p<4?(n?`여왕과 ${n}마리`:'여왕 혼자'):`식구 ${n}/${popCap(S)}`;$('aim').hidden=p!==4;$('aim').textContent=ready(S)?['결혼비행','결혼비행','결혼비행','결혼비행','로켓','로켓','씨앗 정원'][S.gen]+' 준비 끝':n+S.brood.length>=popCap(S)?`쉴 곳이 꽉 참, 목표 ${S.goal}`:`목표 ${S.goal}마리`+(goalRoom(S)?`와 ${ROOM[goalRoom(S)].name}`:'');
   $('fName').textContent=p<4?'여왕의 영양':'먹이';$('food').textContent=p<4?Math.floor(S.reserve):`${num(S.food)}/${foodCap(S)}`;
-  $('ink').hidden=p!==4;$('ink').textContent='냄새샘 '+Math.floor(S.ink)+'/'+inkMax(S);$('mats').hidden=p!==4;for(const k of MATS)$('m-'+k).textContent=Math.floor(S.mat[k]);landUi();$('tip').textContent=stroke?.ids.length?`${stroke.ids.length}곳. 손을 떼면 길이 납니다`+(stroke.ids.length>1?`. 나르는 양 +${Math.round(CFG.ink.combo*100*(stroke.ids.length-1))}%`:''):a.text;$('do').hidden=!a.btn;$('do').textContent=a.btn;
+  $('ink').hidden=p!==4;$('ink').textContent='냄새샘 '+Math.floor(S.ink)+'/'+inkMax(S);$('mats').hidden=p!==4||!MATS.some(k=>S.mat[k]>=1||facts['m-'+k]);for(const k of MATS)$('m-'+k).textContent=Math.floor(S.mat[k]);landUi();sitesUi();caseUi();$('you').hidden=p!==4;$('youT').textContent=S.rep?'개미들은 스스로 움직입니다. 공화정에서는 명령하지 않고 권합니다. 길과 경보와 재촉은 냄새로 전합니다.':'개미들은 스스로 움직이고, 당신은 냄새로 말합니다. 길 내기, 정찰, 경보, 공사 재촉. 냄새샘은 말할 힘입니다.';$('tip').textContent=stroke?.ids.length?`${stroke.ids.length}곳. 손을 떼면 길이 납니다`+(stroke.ids.length>1?`. 먹이 나르는 양 +${Math.round(CFG.ink.combo*100*(stroke.ids.length-1))}%`:''):a.text;$('do').hidden=!a.btn;$('do').textContent=a.btn;turned(a.k);$('mini').style.bottom=$('say').offsetHeight+20+'px';
   [0,1,2].forEach(i=>$('n'+i).textContent=S.brood.filter(b=>b.s===i).length);const g=S.ants.filter(a=>a.k===2).length;$('n3').textContent=n-g;$('n4').textContent=g;
   $('work').hidden=p<4;$('gBox').hidden=p<4;const J=jobs(S);for(const k in J)$('j-'+k).style.width=J[k]/Math.max(1,n)*100+'%';
   $('gov').hidden=!S.seen.rep;$('gName').textContent=GOV[S.gov].name;$('auto').hidden=!S.rep;
   $('gText').textContent=S.turm>0?`혼란기 ${Math.ceil(S.turm)}초. 모두 느려지고 알을 낳지 않습니다.`:`${GOV[S.gov].good}. 대신 ${GOV[S.gov].bad}.`;
   $('switch').textContent=S.lock>0?`${Math.ceil(S.lock)}초 뒤`:'바꾸기';$('switch').disabled=S.lock>0||p!==4;
   $('aPct').textContent=`자율 ${Math.round(S.self*100)}%`;$('aBar').style.width=S.self*100+'%';
-  const v=S.vote,k=v?v.o.join()+v.win+v.used:'';if(k!==voteK){voteK=k;$('vote').hidden=!v;if(v){$('vote').innerHTML='<p id="vT"></p>'+v.o.map((o,i)=>`<button class="reg" id="v${i}" ${v.used||v.win>=0?'disabled':''}>${ROOM[o].name}<span id="vn${i}"></span><div class="bar"><i id="vb${i}"></i></div></button>`).join('');[0,1].forEach(i=>$('v'+i).onclick=()=>{if(sway(S,i)){beep(600);note(`여왕이 ${ROOM[v.o[i]].name}을 권하다.`)}ui()})}}
-  if(v){const q=quorum(S);$('vT').textContent=v.win>=0?`${ROOM[v.o[v.win]].name}으로 정했습니다. ${price(roomCost(S,v.o[v.win]),matCost(S,v.o[v.win]))}이 모이면 팝니다.`:`다음에 팔 방을 투표합니다. 한 마리가 한 표, ${q}마리가 먼저 모인 쪽을 팝니다. `+(v.used?'여왕의 권유는 이미 썼습니다.':'눌러서 한 번만 권할 수 있습니다. 자율이 5% 깎입니다.');[0,1].forEach(i=>{$('vn'+i).textContent=`${Math.floor(v.n[i])}/${q}마리`;$('vb'+i).style.width=Math.min(100,v.n[i]/q*100)+'%'})}
+  const v=S.vote,k=v?v.o.join()+v.win+v.used:'';if(k!==voteK){voteK=k;$('vote').hidden=!v;if(v){$('vote').innerHTML='<p id="vT"></p>'+v.o.map((o,i)=>`<button class="reg" id="v${i}" ${v.used||v.win>=0?'disabled':''}>${ROOM[o].name}<span id="vn${i}"></span><div class="bar"><i id="vb${i}"></i></div></button>`).join('');[0,1].forEach(i=>$('v'+i).onclick=()=>{if(sway(S,i)){beep(600);note(`나라의 마음이 ${jo(ROOM[v.o[i]].name,'을')} 권하다.`)}ui()})}}
+  if(v){const q=quorum(S);$('vT').textContent=v.win>=0?`${jo(ROOM[v.o[v.win]].name,'으로')} 정했습니다. ${jo(price(roomCost(S,v.o[v.win]),matCost(S,v.o[v.win])),'이')} 모이면 팝니다.`:`다음에 팔 방을 투표합니다. 한 마리가 한 표, ${q}마리가 먼저 모인 쪽을 팝니다. `+(v.used?'권유는 이미 썼습니다.':'눌러서 한 번만 권할 수 있습니다. 자율이 5% 깎입니다.');[0,1].forEach(i=>{$('vn'+i).textContent=`${Math.floor(v.n[i])}/${q}마리`;$('vb'+i).style.width=Math.min(100,v.n[i]/q*100)+'%'})}
   $('sound').textContent=sound?'소리 끄기':'소리 켜기';if(menuId)menu(menuId,true);
   $('one').hidden=p<3||!n;if(n){let a=S.ants.find(a=>a.id===who);if(!a){a=S.ants[Math.random()*n|0];who=a.id}$('who').textContent=nameOf(a.no);$('oN').textContent=`${nameOf(a.no)}, ${dayOf(a.age)}일째`;$('oT').textContent=`${old(a)?'나이 든 ':''}${a.k===0?'첫 세대':a.k===2?'병정':'일개미'}, ${JOBN[a.job]}. 먹이 ${a.n}번 나름`;const g=$('oc').getContext('2d'),im=A.unit(a.k,gear(a),0,false,old(a),helm());g.clearRect(0,0,26,20);g.drawImage(im,(26-im.width)/2|0,16-im.height)}}
 function graph(){const c=$('graph'),W=c.width=Math.max(1,Math.floor(c.clientWidth/3)),H=c.height=20,g=c.getContext('2d'),m=Math.max(10,...hist.map(p=>p[0]));for(let x=0;x<W;x++){const p=hist[Math.floor(x/W*hist.length)];if(!p)continue;const y=Math.max(1,Math.round(p[0]/m*(H-2)));g.fillStyle=['#c22f3d','#2f7ccb','#7d52ad','#56693c','#1f8f7e'][p[1]];g.fillRect(x,H-y,1,y);g.fillStyle=['#ff9a86','#8fd0ff','#c9a8ec','#b4c58c','#8fe0cc'][p[1]];g.fillRect(x,H-y,1,1)}}
 function title(){const t=$('title');t.innerHTML=`<b>${S.gen+1}세대</b>${PLACES[S.gen]}`;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+// ---- 공사 현황. 왼쪽 위 목록과 굴 위 막대로 어디가 얼마나 됐는지 보여 준다
+const left=D=>{const s=eta(D);return s?`${s}초`:'개미들이 가는 중'},pct=D=>Math.min(99,Math.floor(D.p/D.need*100));
+let siteK='';
+function sitesUi(){const box=$('sites'),l=S.phase===4&&!S.foes.length?[...S.digs.map(D=>({id:D.id,D,type:S.rooms[D.id].type})),...S.queue]:[],k=l.map(q=>q.id+q.type+!!q.D).join();if(k!==siteK){siteK=k;box.innerHTML='';for(const q of l){const b=document.createElement('button');b.className='site'+(q.D?'':' wait');b.innerHTML='<i></i><span></span>';b.onclick=()=>{const p=pt(q.id);menu(null);look(p[0],p[1]);setTimeout(()=>menu(q.id),450)};box.append(b)}}
+  l.forEach((q,i)=>{const b=box.children[i];b.firstChild.style.width=q.D?pct(q.D)+'%':'0';b.classList.toggle('hot',!!q.D?.hot);b.lastChild.textContent=q.D?`${ROOM[q.type].name} ${pct(q.D)}%, ${left(q.D)}`:`${ROOM[q.type].name} 예약`})}
+function sitesDraw(t){for(const D of S.digs){const p=pt(D.id),y=Math.round(p[1]-rad(D.id,Math.max(1,S.rooms[D.id].lv))[1]-8),x=Math.round(p[0]-15);A.dot(X,x-1,y-1,32,6,'#1d0f14');A.dot(X,x,y,30,4,'#5a3a2c');A.dot(X,x,y,Math.max(1,30*D.p/D.need),4,D.hot>0?'#ff8fb0':'#ffd34f');A.dot(X,x,y,Math.max(1,30*D.p/D.need),1,'#fff3a4');if(D.hot>0)for(let i=0;i<8;i++){const a=i/8*T-t*2;A.dot(X,p[0]+Math.cos(a)*20,p[1]+Math.sin(a)*12,1,1,i%2?'#ff8fb0':'#fff')}}
+  S.queue.forEach((q,i)=>{const p=pt(q.id);for(let k=0;k<20;k++){const a=k/20*T;A.dot(X,p[0]+Math.cos(a)*15,p[1]+Math.sin(a)*9,1,1,A.HUE[q.type][2])}for(let k=0;k<=i;k++)A.dot(X,p[0]-i*2+k*4-1,p[1]-1,3,3,'#ffe07a')})}
 let menuId=null;
+const canGo=o=>!busy(S)&&canPay(S,o);
 function menu(id,keep){const m=$('menu');if(!id||S.phase!==4){menuId=null;m.hidden=true;return}
-  const r=S.rooms[id],opts=r&&r.lv?[r.type]:Object.keys(ROOM).filter(o=>known(S,o)&&!(ROOM[o].max&&lvl(S,o))).sort((x,y)=>(ROOM[y].max?1:0)-(ROOM[x].max?1:0)),wait=r&&r.lv?null:SPECIAL.find(o=>!known(S,o)&&ROOM[o].at),key=id+opts.join()+(r?.lv||0)+opts.map(o=>canPay(S,o)?1:0).join('')+opts.map(o=>price(0,matCost(S,o))).join()+!!S.dig+!!S.study;if(keep&&m.dataset.k===key)return;m.dataset.k=key;menuId=id;m.hidden=false;
-  m.innerHTML=`<header><b class="big">${r&&r.lv?ROOM[r.type].name+' '+r.lv+'단계':'새 방 파기'}</b><button class="plain" id="mx" aria-label="닫기">닫기</button></header>`+(S.finds[id]?'<p>여기에 무언가 묻혀 있습니다. 파 보면 알 수 있습니다.</p>':'')+(r?.type==='lab'&&r.lv?`<button class="opt reg" id="mlab">${S.study?'연구 중: '+TECH[S.study.k].name:'기술 연구하기'}</button>`:'')+(r&&r.lv>=roomMax(r.type)?'<p>더 넓힐 수 없습니다.</p>':opts.map(o=>{const c=roomCost(S,o);return`<button class="opt" data-o="${o}" ${S.dig||!canPay(S,o)?'disabled':''}><i class="sw" style="background:${A.HUE[o][2]}"></i>${r&&r.lv?'넓히기':ROOM[o].name}, ${price(c,matCost(S,o))}<small>${ROOM[o].text}</small></button>`}).join(''))+(wait?`<p>식구가 ${ROOM[wait].at}마리가 되면 ${ROOM[wait].name}이 열립니다.</p>`:'')+(S.dig?'<p>지금 파는 방이 끝나야 합니다.</p>':'');
-  $('mx').onclick=()=>menu(null);if($('mlab'))$('mlab').onclick=()=>{menu(null);techs()};m.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{const ev=[];build(S,id,b.dataset.o,ev);menu(null);handle(ev);ui()});
-  const p=pt(id),W=$('world');m.style.left=Math.max(9,Math.min(W.clientWidth-m.offsetWidth-9,(p[0]-cam.x)*PX-m.offsetWidth/2))+'px';m.style.top=Math.max(9,Math.min(W.clientHeight-m.offsetHeight-9,(p[1]-cam.y)*PX-m.offsetHeight-30))+'px'}
+  // 파는 중인 새 방은 고를 것이 없다. 얼마나 팠는지만 보여 준다
+  const D=digging(S,id),Q=queued(S,id);if(D||Q){const k='d'+id+!!D;menuId=id;m.hidden=false;if(m.dataset.k!==k||!keep){m.dataset.k=k;const T=S.rooms[id]?.type||Q.type;m.innerHTML=`<header><b class="big">${ROOM[T].name}</b><button class="plain" id="mx">닫기</button></header><p id="mP"></p>`+(D?'<div class="bar"><i id="mB"></i></div><button class="opt" id="mH">냄새로 재촉하기<small>냄새샘 1을 써서 12초 동안 두 배로 빨리 팝니다</small></button>':'<button class="opt" id="mC">예약 취소</button>')+`<p>${ROOM[T].text}</p>`;$('mx').onclick=()=>menu(null);if(D)$('mH').onclick=()=>{const ev=[];hurry(S,id,ev);handle(ev);ui()};else $('mC').onclick=()=>{unreserve(S,id);menu(null);ui()};place(m,id)}
+    if(D){$('mP').textContent=`파는 중 ${pct(D)}%, ${eta(D)?'남은 시간 ':''}${left(D)}`;$('mB').style.width=pct(D)+'%';$('mH').disabled=D.hot>0||S.ink<1}else $('mP').textContent=busy(S)?'앞 공사가 끝나면 시작합니다.':'먹이와 재료가 모이면 시작합니다.';return}
+  const r=S.rooms[id],opts=r&&r.lv?[r.type]:Object.keys(ROOM).filter(o=>known(S,o)&&!(ROOM[o].max&&plan(S,o))).sort((x,y)=>(ROOM[y].max?1:0)-(ROOM[x].max?1:0)||(y===need(S))-(x===need(S))),wait=r&&r.lv?null:SPECIAL.find(o=>!known(S,o)&&ROOM[o].at),key=id+opts.join()+(r?.lv||0)+opts.map(o=>canPay(S,o)?1:0).join('')+opts.map(o=>price(0,matCost(S,o))).join()+S.digs.map(d=>d.id)+crews(S)+S.queue.length+!!S.study;if(keep&&m.dataset.k===key)return;m.dataset.k=key;menuId=id;m.hidden=false;
+  m.innerHTML=`<header><b class="big">${r&&r.lv?ROOM[r.type].name+' '+r.lv+'단계':'새 방 파기'}</b><button class="plain" id="mx" aria-label="닫기">닫기</button></header>`+(S.finds[id]?`<p class="gemHint">${RELIC[S.finds[id]]?'반짝이는 보물이 묻혀 있습니다. 여기에 방을 파면 캐냅니다.':'무언가 묻혀 있습니다. 여기에 방을 파면 얻습니다.'}</p>`:'')+(r?.type==='lab'&&r.lv?`<button class="opt reg" id="mlab">${S.study?'연구 중: '+TECH[S.study.k].name:'기술 연구하기'}</button>`:'')+(r&&r.lv>=roomMax(r.type)?'<p>더 넓힐 수 없습니다.</p>':opts.map(o=>{const c=roomCost(S,o);return`<button class="opt" data-o="${o}" ${canGo(o)?'':S.queue.length<QUEUE?'data-w="1"':'disabled'}><i class="sw" style="background:${A.HUE[o][2]}"></i>${r&&r.lv?'넓히기':ROOM[o].name}, ${price(c,matCost(S,o))}${!(r&&r.lv)&&o===need(S)?' <em>추천</em>':''}${!(r&&r.lv)&&Object.values(S.rooms).some(q=>q.type===o)?` (지금 ${Object.values(S.rooms).filter(q=>q.type===o).length}곳)`:''}<small>${canGo(o)?'':S.queue.length<QUEUE?(busy(S)?'예약하면 앞 공사 뒤에 이어 팝니다. ':'예약하면 값이 모일 때 팝니다. '):''}${ROOM[o].text}</small></button>`}).join(''))+(wait?`<p>식구가 ${ROOM[wait].at}마리가 되면 ${jo(ROOM[wait].name,'이')} 열립니다.</p>`:'')+(digging(S,id)?'<p>지금 넓히는 중입니다.</p>':busy(S)?`<p>${crews(S)>1?`공사 ${crews(S)}곳이 모두 바쁩니다.`:'지금 파는 방이 끝나야 합니다.'}${CREW[crews(S)]?` 식구가 ${CREW[crews(S)]}마리가 되면 ${crews(S)+1}곳을 함께 팝니다.`:''}</p>`:crews(S)>1?`<p>공사 자리 ${S.digs.length}/${crews(S)}</p>`:'');
+  $('mx').onclick=()=>menu(null);if($('mlab'))$('mlab').onclick=()=>{menu(null);techs()};m.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{const ev=[];if(!build(S,id,b.dataset.o,ev))reserve(S,id,b.dataset.o,ev);menu(null);handle(ev);ui()});
+  place(m,id)}
+function place(m,id){const p=pt(id),W=$('world');m.style.left=Math.max(9,Math.min(W.clientWidth-m.offsetWidth-9,(p[0]-cam.x)*PX-m.offsetWidth/2))+'px';m.style.top=Math.max(9,Math.min(W.clientHeight-m.offsetHeight-9,(p[1]-cam.y)*PX-m.offsetHeight-30))+'px'}
 
+// ---- 보물. 찾으면 카드가 뜨고 진열장에 남는다
+const cards=[]; // 보여 줄 보물 카드. 싸움이나 비가 없을 때 뜬다
+const findOf=k=>RELIC[k]||FIND[k];
+function big(c,k,dark){const im=RELIC[k]?relicIm(k):A.icons[k]||A.icons.q,g=c.getContext('2d'),z=Math.max(1,Math.floor(Math.min(c.width/im.width,c.height/im.height)));g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);const W=im.width*z,H=im.height*z;g.drawImage(im,(c.width-W)/2|0,(c.height-H)/2|0,W,H);if(dark){g.globalCompositeOperation='source-in';g.fillStyle='#8a6a4a';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over'}}
+function gem(q){const k=q.k,r=RELIC[k],g=r?.gen;$('gemH').textContent=r?`보물, ${r.name}`:FIND[k].name;big($('gemC'),k);$('gemP').textContent=r?r.text:FIND[k].log;$('gemE').textContent=r?fxText(k):FIND[k].text;
+  $('gemN').textContent=r?q.view?'':`${PLACES[g]}의 보물 ${relicsOf(g).filter(i=>S.relics.includes(i)).length}/3. 세대가 바뀌어도 사라지지 않습니다.`:'이 땅에서만 이어집니다.';$('gemS').hidden=!q.set;$('gemS').textContent=q.set?`칭호 "${RSET[g]}"를 얻었습니다. 쉴 곳이 ${SETHOME}마리 늘어납니다.`:'';$('gem').showModal()}
+$('gemO').onclick=()=>$('gem').close();
+let caseK='';
+function caseUi(){const seen=S.gen,k=S.relics.join()+seen+S.phase;$('case').hidden=S.phase<4;if(k===caseK)return;caseK=k;const n=S.relics.length;$('caseT').textContent=`보물 진열장 ${n}/${Object.keys(RELIC).length}`;const G=$('caseG');G.innerHTML='';
+  for(let g=0;g<RSET.length;g++){if(g>seen&&!relicsOf(g).some(i=>S.relics.includes(i)))continue;const row=document.createElement('div');row.className='shelf';const t=document.createElement('p');t.textContent=setDone(S,g)?RSET[g]:PLACES[g];if(setDone(S,g))t.className='done';row.append(t);
+    for(const i of relicsOf(g)){const got=S.relics.includes(i),b=document.createElement('button');b.className='plain gemB';b.innerHTML='<canvas width="33" height="33" aria-hidden="true"></canvas>';b.setAttribute('aria-label',got?RELIC[i].name:'아직 못 찾은 보물');big(b.firstChild,i,!got);b.disabled=!got;b.onclick=()=>gem({k:i,view:1});row.append(b)}G.append(row)}
+  $('caseP').textContent=n?'보물을 누르면 이야기를 다시 봅니다. 한 땅의 셋을 모으면 칭호를 얻습니다.':'굴속 물음표 자리에 방을 파면 보물이 나옵니다. 땅마다 셋씩 묻혀 있습니다.'}
+const findLog=k=>RELIC[k]?`보물 ${jo(RELIC[k].name,'을')} 파내다. ${fxText(k)}.`:FIND[k].log;
 const hit=()=>{const f=$('food');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')};
 let gain=0,gainN=0,gainM={resin:0,shell:0,crys:0};
 function gained(dt){gainT-=dt;if(gain>=1&&gainT<=0){const e=pt('e');gains.push({x:e[0]+(gainN%3-1)*9,y:gy-24,n:Math.round(gain),t:0});beep(660+gainN++%5*70,.05,'square',.012);gain=0;gainT=.35;hit()}else if(gainT<=0){const k=MATS.find(k=>gainM[k]>=1);if(k){const e=pt('e');gains.push({x:e[0]+(gainN++%3-1)*12+5,y:gy-32,n:Math.round(gainM[k]),t:0,m:k});gainM[k]=0;gainT=.3;beep({resin:520,shell:440,crys:990}[k],.07,'triangle',.03)}}}
 const ROOMLOG={lab:'연구실을 열다. 한 마리는 몰라도 나라는 기억한다.',armory:'무기고를 열다. 적의 껍질이 방패가 되다.',gym:'체력단련실을 열다. 해바라기씨 역기가 첫날부터 붐비다.',clinic:'치료실을 열다. 나뭇진 냄새가 복도에 번지다.',pad:'발사대가 서다. 도토리 로켓이 하늘을 보고 서다.',garden:'정원을 짓다. 씨앗을 한가운데 눕히다.'};
 function handle(ev){for(const e of ev){const E=pt('e');
   if(e.t==='gain'){if(e.m){gainM[e.m]+=e.v;once('m-'+e.m,{resin:'나뭇진을 모으기 시작하다. 끈적한 이것이 약이 되고 기계가 된다.',shell:'벌레의 껍질을 모으다. 단단한 것은 쓸모가 있다.',crys:'빛나는 돌을 들여오다. 먹지 못하는 것을 모으는 첫 나라다.'}[e.m])}else gain+=e.v}
-  if(e.t==='beat'){tune([392,494,587],170);note(STORY[S.gen].b[e.k])}
+  if(e.t==='beat'){tune([392,494,587],170);note(STORY[S.gen].b[e.k]);beats.push(STORY[S.gen].b[e.k])}
+  if(e.t==='crew'){tune([440,554,659],90);note(`일손이 넉넉해지다. 이제 방 ${e.n}곳을 함께 팔 수 있다.`)}
   if(e.t==='ore'){const p=pt(e.id);combo(`깊은 땅에서 수정 ${e.v}개를 캐다`,p[0],p[1]-30);tune([880,1175],90)}
-  if(e.t==='study'){tune([523,659],100);note(`${TECH[e.k].name}을 연구하기 시작하다.`)}
+  if(e.t==='study'){tune([523,659],100);note(`${jo(TECH[e.k].name,'을')} 연구하기 시작하다.`)}
   if(e.t==='tech'){tune([523,659,784,1047,1319],90);note(TECH[e.k].log);combo(`${TECH[e.k].name} 완성! ${TECH[e.k].text}`,cam.x+w/2,cam.y+h*.3);ui()}
   if(e.t==='heal')once('heal',`다친 ${nameOf(e.no)}, 치료실에서 살아나다. 상처를 핥아 약을 바르는 개미는 실제로 있다.`);
   if(e.t==='eaten'){beep(170,.12,'sawtooth');puffs.push({x:sx(e.x),y:gy-6,t:0});if(!facts['e-'+e.k]){facts['e-'+e.k]=1;note(`${nameOf(e.no)}, ${FOE[e.k].name}에게 잡히다.`)}}
-  if(e.t==='slain'){tune([392,523,659,784],80);combo(`${FOE[e.k].name}를 물리치다! 껍질 +${e.v}${FOE[e.k].crys?`, 수정 +${FOE[e.k].crys}`:''}`.replace(/([가-힣])를/,(m,c)=>c+((c.charCodeAt(0)-44032)%28?'을':'를')),sx(e.x));for(let i=0;i<16;i++)bits.push({x:sx(e.x),y:gy-8,vx:(Math.random()-.5)*130,vy:-60-Math.random()*70,t:0,c:['#b79cff','#5b3fae','#ffe07a'][i%3]})}
+  if(e.t==='reserve')beep(520,.07);
+  if(e.t==='hurry'){tune([523,659,784],70);const p=pt(e.id);rings.push({x:p[0],y:p[1],t:0,c:'#ff8fb0'});once('hurry','재촉하는 냄새에 굴 파는 발이 빨라지다.')}
+  if(e.t==='spotted'){rings.push({x:sx(e.x),y:gy-6,t:0,c:GLOW[e.m||'food']});once('spot','어둠 속에서 새 먹이터를 찾다. 다녀온 곳은 이제 지도에 남는다.')}
+  if(e.t==='scout'){beep(520,.08);rings.push({x:sx(e.x),y:gy-6,t:0,c:'#8fd0ff'});once('scout','어두운 땅으로 정찰개미를 보내다.')}
+  if(e.t==='slain'){note(`${jo(FOE[e.k].name,'을')} 물리치다. 껍질 ${jo(e.v,'을')} 얻다.`);tune([392,523,659,784],80);combo(`${jo(FOE[e.k].name,'을')} 물리치다! 껍질 +${e.v}${FOE[e.k].crys?`, 수정 +${FOE[e.k].crys}`:''}`,sx(e.x));for(let i=0;i<16;i++)bits.push({x:sx(e.x),y:gy-8,vx:(Math.random()-.5)*130,vy:-60-Math.random()*70,t:0,c:['#b79cff','#5b3fae','#ffe07a'][i%3]})}
   if(e.t==='big'){tune([784,587,392],70);shake=.25;once('big','하늘에서 큰 먹이가 떨어지다. 혼자서는 꿈쩍도 않는다. 여럿을 불러 모아야 한다.')}
   if(e.t==='rally'){beep(e.go?300+Math.random()*60:560,.07);rings.push({x:sx(e.x),y:gy-6,t:0,c:e.go?'#ffe07a':'#8fd05a'});if(e.go)puffs.push({x:sx(e.x)+12,y:gy-1,t:0})}
   if(e.t==='heave'){tune([392,523],80);puffs.push({x:S.big?sx(S.big.x):E[0],y:gy-2,t:0})}
-  if(e.t==='bigin'){tune([523,659,784,1047],70);gains.push({x:E[0],y:gy-26,n:e.v,t:0,big:1});for(let i=0;i<14;i++)bits.push({x:E[0],y:gy-6,vx:(Math.random()-.5)*110,vy:-60-Math.random()*60,t:0,c:['#8fd05a','#ffe07a','#4c9a44'][i%3]});hit();once('bigin',`큰 먹이를 함께 끌어들이다. 먹이 ${e.v}을 얻다.`)}
+  if(e.t==='bigin'){tune([523,659,784,1047],70);gains.push({x:E[0],y:gy-26,n:e.v,t:0,big:1});for(let i=0;i<14;i++)bits.push({x:E[0],y:gy-6,vx:(Math.random()-.5)*110,vy:-60-Math.random()*60,t:0,c:['#8fd05a','#ffe07a','#4c9a44'][i%3]});hit();once('bigin',`큰 먹이를 함께 끌어들이다. 먹이 ${jo(e.v,'을')} 얻다.`);if(e.full)combo('먹이방이 가득 차 다 담지 못했다',E[0],gy-40)}
   if(e.t==='biglost')once('biglost','큰 먹이를 다른 벌레에게 빼앗기다. 더 빨리 모여야 한다.');
   if(e.t==='wings'){fall=1.6;tune([660,440],110);note('여왕이 스스로 날개를 버리다. 남은 날개 근육은 첫 새끼들의 밥이 된다.')}
   if(e.t==='dig'){beep(140+S.dug*60,.09);shake=.06;for(let i=0;i<7;i++)bits.push({x:E[0],y:gy+S.dug*10,vx:(Math.random()-.5)*70,vy:-40-Math.random()*40,t:0,c:['#8a4d31','#c98a55','#5f5a63'][i%3]});puffs.push({x:E[0]+8,y:gy-2,t:0})}
@@ -1020,26 +1236,26 @@ function handle(ev){for(const e of ev){const E=pt('e');
   if(e.t==='larva')once('larva','첫 애벌레가 깨어나 밥을 청하다.');
   if(e.t==='born'){if(S.phase===3){tune([523,784],80);once('nan','첫 백성 보리가 태어나다. 못 먹고 자라 몸집이 작다.')}else if(e.n%25===0)note(`백성이 ${e.n}에 이르다.`)}
   if(e.t==='open'){tune([523,659,784,1047]);puffs.push({x:E[0],y:gy-4,t:0});note('굴을 열고 나라를 세우다. 땅속을 손가락으로 밀면 더 깊은 곳이 보인다.')}
-  if(e.t==='mark'){if(e.k>1){tune([523,587,659,784,880].slice(0,e.k),60);combo(`${e.k}곳을 한 번에! 나르는 양 +${Math.round((e.bonus-1)*100)}%`,sx(e.x))}else beep(620,.09);rings.push({x:sx(e.x),y:gy-6,t:0,c:'#ff8fb0'});once('mark','첫 냄새길을 내다. 한 번 낸 길은 먹이가 떨어질 때까지 개미들이 스스로 지킨다.');if(e.k>1)once('combo','한 획으로 여러 먹이를 잇다. 길이 이어질수록 헛걸음이 준다.')}
+  if(e.t==='mark'){if(e.k>1){tune([523,587,659,784,880].slice(0,e.k),60);combo(`${e.k}곳을 한 번에! 먹이 나르는 양 +${Math.round((e.bonus-1)*100)}%`,sx(e.x))}else beep(620,.09);rings.push({x:sx(e.x),y:gy-6,t:0,c:'#ff8fb0'});once('mark','첫 냄새길을 내다. 한 번 낸 길은 먹이가 떨어질 때까지 개미들이 스스로 지킨다.');if(e.k>1)once('combo','한 획으로 여러 먹이를 잇다. 길이 이어질수록 헛걸음이 준다.')}
   if(e.t==='mill'){beep(110,.5,'sawtooth');once('mill','먹이는 없고 냄새만 남아, 백성들이 서로의 뒤를 따라 맴돌다.')}
   if(e.t==='build'){beep(200,.2);note(`${ROOM[e.type].name} 공사를 시작하다.`)}
-  if(e.t==='find'){const p=pt(e.id);tune([659,784,988,1319],90);show1(p[0],p[1]);combo(`${FIND[e.k].name}! ${FIND[e.k].text}`,p[0],p[1]-34);note(FIND[e.k].log)}
+  if(e.t==='find'){const p=pt(e.id);tune([659,784,988,1319],90);show1(p[0],p[1]);note(findLog(e.k));cards.push(e);if(e.set){note(`이 땅의 보물 셋을 모두 모으다. 칭호 "${RSET[RELIC[e.k].gen]}".`)}}
   if(e.t==='rain'||e.t==='raid'||e.t==='flight')home();
-  if(e.t==='room'){tune([523,659,784],80);note(ROOMLOG[e.type]&&e.lv===1?ROOMLOG[e.type]:e.type==='farm'?'버섯방을 열다. 개미의 농사는 사람보다 수천만 년 앞선다.':e.type==='guard'?'병정방을 열다. 병정의 큰 머리는 대부분 턱 근육이다.':e.type==='store'&&e.lv===1?'먹이방을 열다. 꿀단지개미가 천장에 매달려 제 배에 먹이를 담다.':`${ROOM[e.type].name}이 완성되다.`)}
-  if(e.t==='aphid')note('진딧물과 동맹을 맺다. 지켜 주는 대가로 단물을 받는다.');
+  if(e.t==='room'){tune([523,659,784],80);note(ROOMLOG[e.type]&&e.lv===1?ROOMLOG[e.type]:e.type==='farm'&&e.lv===1?'버섯방을 열다. 개미의 농사는 사람보다 수천만 년 앞선다.':e.type==='guard'&&e.lv===1?'병정방을 열다. 병정의 큰 머리는 대부분 턱 근육이다.':e.type==='store'&&e.lv===1?'먹이방을 열다. 꿀단지개미가 천장에 매달려 제 배에 먹이를 담다.':e.lv>1?`${jo(ROOM[e.type].name,'을')} ${e.lv}단계로 넓히다.`:`${jo(ROOM[e.type].name,'이')} 완성되다.`)}
+  if(e.t==='aphid')note(S.gen>=5?'로켓에 태워 온 진딧물이 기운을 차리다. 여기서도 단물이 난다.':'진딧물과 동맹을 맺다. 지켜 주는 대가로 단물을 받는다.');
   if(e.t==='canrep'){tune([587,784,988]);note('여왕은 한 번도 명령한 적이 없음이 드러나다. 모두 스스로 움직였다. 공화정을 논하기 시작하다.')}
-  if(e.t==='cangov'){tune([587,784]);note(`${GOV[e.g].name}을 주장하는 이들이 나타나다.`)}
-  if(e.t==='reform'){tune([392,330,392,523],120);shake=.3;note(`${GOV[e.g].name}을 선포하다. 한동안 나라가 어수선하다.`);once('g-'+e.g,GOV[e.g].fact)}
+  if(e.t==='cangov'){tune([587,784]);note(`${jo(GOV[e.g].name,'을')} 주장하는 이들이 나타나다.`)}
+  if(e.t==='reform'){tune([392,330,392,523],120);shake=.3;note(`${jo(GOV[e.g].name,'을')} 선포하다. 한동안 나라가 어수선하다.`);once('g-'+e.g,GOV[e.g].fact)}
   if(e.t==='vote')once('vote','첫 투표가 열리다. 한곳에 충분히 모이면 그것이 뜻이 된다.');
-  if(e.t==='voted'){tune([660,880],80);note(`백성이 뜻을 모아 ${ROOM[e.type].name}을 고르다.`)}
+  if(e.t==='voted'){tune([660,880],80);note(`백성이 뜻을 모아 ${jo(ROOM[e.type].name,'을')} 고르다.`)}
   if(e.t==='rain'){tune([330,262],160);note(['공기가 무겁다. 큰비가 다가오다.','하늘에서 돌이 떨어지기 시작하다. 운석우다.','지평선이 붉게 일어서다. 모래폭풍이다.'][WORLD[S.gen].wx||0])}
-  if(e.t==='call'){tune([784,659,784],80);once('call','여왕이 돌아오라 이르다. 발 빠른 이부터 문으로 들어온다.')}
+  if(e.t==='call'){tune([784,659,784],80);once('call','돌아오라는 냄새가 번지다. 발 빠른 이부터 문으로 들어온다.')}
   if(e.t==='pour'){beep(90,.4,'sawtooth');once('pour'+(WORLD[S.gen].wx||0),['빗물에 냄새길이 모두 씻겨 나가다.','떨어진 돌에 냄새길이 모두 끊기다.','모래가 냄새길을 모두 덮다.'][WORLD[S.gen].wx||0])}
   if(e.t==='plug'){beep(180,.2);shake=.1;for(let i=0;i<8;i++)bits.push({x:E[0],y:gy-3,vx:(Math.random()-.5)*60,vy:-40-Math.random()*30,t:0,c:['#cf8d56','#a8623e'][i%2]});note(e.n?`흙으로 문을 막다. 밖에 ${e.n}마리가 남다.`:'모두 들이고 문을 막다.')}
   if(e.t==='unplug'){beep(260,.15);puffs.push({x:E[0],y:gy-3,t:0})}
   if(e.t==='swept'){beep(200,.12);const x=pt(e.at)[0];for(let i=0;i<5;i++)bits.push({x,y:gy,vx:30+Math.random()*50,vy:-30-Math.random()*30,t:0,c:'#8fd0ff'})}
   if(e.t==='soak')beep(140,.12);
-  if(e.t==='rainend')note(e.ok?['비가 그치다. 한 마리도 잃지 않다. 젖은 땅에서 지렁이가 올라오다.','운석우가 그치다. 한 마리도 잃지 않다. 큰 조각 하나가 남다.','폭풍이 지나가다. 한 마리도 잃지 않다. 모래 속에서 운석이 드러나다.'][WORLD[S.gen].wx||0]:`날이 개다. ${[e.swept&&`${e.swept}마리가 휩쓸려 가다`,e.lost&&`새끼 ${e.lost}을 잃다`].filter(Boolean).join('. ')}.`);
+  if(e.t==='rainend')note(e.ok?['비가 그치다. 한 마리도 잃지 않다. 젖은 땅에서 지렁이가 올라오다.','운석우가 그치다. 한 마리도 잃지 않다. 큰 조각 하나가 남다.','폭풍이 지나가다. 한 마리도 잃지 않다. 모래 속에서 운석이 드러나다.'][WORLD[S.gen].wx||0]:`날이 개다. ${[e.swept&&`${e.swept}마리가 휩쓸려 가다`,e.lost&&`새끼 ${e.lost}마리를 잃다`].filter(Boolean).join('. ')}.`);
   if(e.t==='worm'){tune([523,659,784,1047],90);combo(S.big.kind==='star'?'모두 무사! 수정이 가득한 운석이 남았다':'모두 무사! 지렁이가 나타났다',sx(S.big.x))}
   if(e.t==='raid'){tune([220,220,220],150);const F=FOE[e.k||'ant'];if(F.boss)shake=.5;note(F.log);facts['~'+(e.k||'ant')]=1;combo(F.cry+' '+F.tip,cam.x+w/2,gy-60);comboT=4;if(S.foes[0]?.kind==='lion')show1(sx(S.foes[0].x),gy)}
   if(e.t==='alarm'){beep(990,.15);rings.push({x:E[0],y:gy-8,t:0,c:'#ff5a3c'})}
@@ -1049,29 +1265,33 @@ function handle(ev){for(const e of ev){const E=pt('e');
   if(e.t==='grave')once('grave','첫 장례를 치르다. 개미는 죽은 동료를 집 밖 한곳에 모신다.');
   if(e.t==='sick'){beep(130,.3);note('시신을 미처 옮기지 못해 병이 돌다.')}
   if(e.t==='migrant')once('mig',`낯선 개미 ${nameOf(e.no)}, 문을 넘어 백성이 되다.`);
-  if(e.t==='bill'){tune([440,554],140);note(`${LAW[e.k].name}을 두고 의견이 갈리다.`)}
-  if(e.t==='law'){tune([392,523,659],110);note(`${LAW[e.k].name}을 정하다: ${LAW[e.k].o[e.i][0]}.${e.against?' 여론을 거슬러 자율이 꺾이다.':''}`);if($('law').open)$('law').close()}
+  if(e.t==='bill'){tune([440,554],140);note(`${jo(LAW[e.k].name,'을')} 두고 의견이 갈리다.`)}
+  if(e.t==='law'){tune([392,523,659],110);note(`${jo(LAW[e.k].name,'을')} 정하다: ${LAW[e.k].o[e.i][0]}.${e.against?' 여론을 거슬러 자율이 꺾이다.':''}`);if($('law').open)$('law').close()}
   if(e.t==='goal'){tune([523,659,784,1047,1319]);note(S.gen>=6?'모든 준비가 끝나다. 이제 심기만 하면 된다.':S.gen>=4?'새 여왕이 로켓에 오르다. 씨앗은 무릎에 안다.':'공주들이 날개를 펴다. 떠날 때가 되다.')}
   if(e.t==='flight'){flyT=0;tune([523,587,659,784,880,1047],130);note(S.gen>=6?'붉은 땅에 씨앗을 심다.':S.gen>=4?'도토리 로켓이 하늘을 가르다.':'공주들이 한꺼번에 날아오르다.')}
 }}
 function landing(){const last=S.gen>=PLACES.length-1;
   $('flyT').textContent=last?'화성에 꽃이 피었습니다':S.gen>=4?'발사 성공':'결혼비행';
-  $('flyS').textContent=STORY[S.gen].e;$('flyP').textContent=`이 나라는 ${dayOf(S.t)}일을 이어 왔다. 태어난 이 ${S.births}, 묻힌 이 ${S.graves}. `+(last?'지구의 개미를 모두 모으면 야생의 새와 짐승을 합친 것보다 무겁습니다. 작다는 것은 약하다는 뜻이 아닙니다.':`새 여왕 한 마리가 ${PLACES[S.gen+1]}에 닿습니다. 익힌 기술 ${S.tech.length}가지는 그대로 이어집니다. 무엇을 물려줄까요?`);
-  const o=$('flyO');if(last){o.innerHTML='<button class="opt"><b>기억을 안고 다시</b>화분에서 시작하되, 익힌 기술을 모두 기억합니다</button><button class="opt"><b>처음부터 다시</b>아무것도 모르는 여왕으로 시작합니다</button>';o.children[0].onclick=()=>start(0,[],S.tech);o.children[1].onclick=()=>start(0,[])}
+  $('flyS').textContent=STORY[S.gen].e;$('flyP').textContent=`이 나라는 ${dayOf(S.t)}일을 이어 왔다. 태어난 이 ${S.births}, 묻힌 이 ${S.graves}. `+(last?'지구의 개미를 모두 모으면 야생의 새와 짐승을 합친 것보다 무겁습니다. 작다는 것은 약하다는 뜻이 아닙니다.':`새 여왕 한 마리가 ${PLACES[S.gen+1]}에 닿습니다. ${S.tech.length?`익힌 기술 ${S.tech.length}가지는 그대로 이어집니다.`:'아직 익힌 기술은 없습니다. 수정을 모아 연구실을 지으면 배울 수 있고, 배운 것은 다음 땅에도 이어집니다.'} 무엇을 물려줄까요?`);
+  const o=$('flyO');if(last){o.innerHTML='<button class="opt"><b>기억을 안고 다시</b>화분에서 시작하되, 익힌 기술을 모두 기억합니다</button><button class="opt"><b>처음부터 다시</b>아무것도 모르는 여왕으로 시작합니다</button>';o.children[0].onclick=()=>start(0,[],S.tech);o.children[1].onclick=()=>start(0,[],[],[])}
   else if(S.traits.length>=Object.keys(TRAIT).length){o.innerHTML='<button class="opt"><b>계속 가기</b>물려줄 것은 이미 모두 물려주었습니다</button>';o.firstChild.onclick=()=>start(S.gen+1,S.traits,S.tech)}
-  else{const l=Object.keys(TRAIT).filter(k=>!S.traits.includes(k)).sort((x,y)=>A.hash(x.length+S.gen,x.charCodeAt(0))-A.hash(y.length+S.gen,y.charCodeAt(0))).slice(0,3);o.innerHTML=l.map(k=>`<button class="opt" data-k="${k}"><b>${TRAIT[k].name}</b>${TRAIT[k].text}</button>`).join('');o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,g=S.gen+1,t=[...S.traits,k];start(g,t,S.tech);note(TRAIT[k].fact)})}
+  else{const l=offer(S);o.innerHTML=l.map(k=>`<button class="opt" data-k="${k}"><b>${TRAIT[k].name}</b>${TRAIT[k].text}</button>`).join('');o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,g=S.gen+1,t=[...S.traits,k];start(g,t,S.tech);note(TRAIT[k].fact)})}
   $('fly').showModal()}
 $('fly').addEventListener('cancel',e=>e.preventDefault());
-function start(g,t,te=[]){S=fresh(g,t,te);land();pan=null;hist=[];flyT=0;drop=1;who=null;logs=[];if(!g)facts={};if($('fly').open)$('fly').close();if($('ask').open)$('ask').close();menu(null);note(g?`새 여왕이 ${PLACES[g]}에 내려앉다.`:'비 갠 오후, 여왕 하나가 화분에 내려앉다.');title();ui();save()}
+function start(g,t,te=[],re=S.relics){S=fresh(g,t,te,re);cards.length=0;land();pan=null;hist=[];flyT=0;drop=1;who=null;beats.length=0;logs=[];if(!g)facts={};if($('fly').open)$('fly').close();if($('ask').open)$('ask').close();menu(null);note(g?`새 여왕이 ${PLACES[g]}에 내려앉다.`:'비 갠 오후, 여왕 하나가 화분에 내려앉다.');title();ui();save()}
 
 // 이야기 카드. 땅에 처음 닿을 때 한 번 보여 준다
 function tale(){const s=STORY[S.gen],c=$('taleC'),g=c.getContext('2d'),W=c.width,H=c.height;facts['st'+S.gen]=1;g.imageSmoothingEnabled=false;const im=A.scene(S.gen,W,150,H-16);g.drawImage(im,0,0);const y=H-18,x=62;g.drawImage(A.queen,x,y-8);g.drawImage(A.seed,x+30,y-3);
   if(S.gen===0){A.dot(g,x+46,y-20,2,22,'#7e4c33');A.dot(g,x+36,y-26,23,12,'#2a1118');A.dot(g,x+37,y-25,21,10,'#fff6e0');for(const[a,b,q]of[[2,2,7],[11,2,6],[3,5,4],[9,5,8]])A.dot(g,x+37+a,y-25+b,q,1,'#b85a4a')}else if(S.gen>=4)g.drawImage(A.rocket,x-22,y-15);
   $('taleN').textContent=`${S.gen+1}장, ${PLACES[S.gen]}`;$('taleT').textContent=s.t;$('taleP').innerHTML='';for(const q of[...s.p,WORLD[S.gen].trait+'.']){const e=document.createElement('p');e.textContent=q;$('taleP').append(e)}$('taleO').textContent=S.phase===0?'시작하기':'계속하기';if(!$('tale').open)$('tale').showModal();$('tale').scrollTop=0;save()}
 $('taleO').onclick=()=>$('tale').close();$('landS').onclick=tale;
+$('mindO').onclick=()=>$('mind').close();
+// 이야기 한 줄 카드
+function beat(){$('beatP').textContent=beats.shift();const g=$('beatC').getContext('2d'),z=A.seed;g.imageSmoothingEnabled=false;g.clearRect(0,0,40,24);g.drawImage(z,20-z.width,12-z.height,z.width*2,z.height*2);$('beat').showModal()}
+$('beatO').onclick=()=>$('beat').close();
 // 연구 창
-function techs(){const s=S.study;$('techP').textContent=(s?`지금 ${TECH[s.k].name}을 연구하고 있습니다. `:!lvl(S,'lab')?'연구실이 있어야 연구할 수 있습니다. ':'')+`가진 재료: ${MATS.map(k=>MAT[k].name+' '+Math.floor(S.mat[k])).join(', ')}`;
-  $('techO').innerHTML=TECHS.map(k=>{const T=TECH[k],got=knows(S,k),o=S.gen>=T.at;return`<button class="opt${got?' got':''}" data-k="${k}" ${canStudy(S,k)?'':'disabled'}><b>${o||got?T.name:'아직 모르는 기술'}</b>${got?T.text+'. 익힘':!o?`${PLACES[T.at]}에 닿으면 떠오를 생각입니다`:T.text+'. '+price(0,T.mat)+(T.need&&S.tech.length<T.need?`. 다른 기술 ${T.need}가지가 먼저 필요합니다`:'')}</button>`}).join('');
+function techs(){const s=S.study;$('techP').textContent=(s?`지금 ${jo(TECH[s.k].name,'을')} 연구하고 있습니다. `:!lvl(S,'lab')?'연구실이 있어야 연구할 수 있습니다. ':'')+`가진 재료: ${MATS.map(k=>MAT[k].name+' '+Math.floor(S.mat[k])).join(', ')}`;
+  $('techO').innerHTML=[...TECHS].sort((a,b)=>knows(S,a)-knows(S,b)||canStudy(S,b)-canStudy(S,a)).map(k=>{const T=TECH[k],got=knows(S,k),o=S.gen>=T.at;return`<button class="opt${got?' got':''}" data-k="${k}" ${canStudy(S,k)?'':'disabled'}><b>${o||got?T.name:'아직 모르는 기술'}</b>${got?T.text+'. 익힘':!o?`${PLACES[T.at]}에 닿으면 떠오를 생각입니다`:T.text+'. '+price(0,T.mat)+(T.need&&S.tech.length<T.need?`. 다른 기술 ${T.need}가지가 먼저 필요합니다`:'')}</button>`}).join('');
   $('techO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ev=[];if(study(S,b.dataset.k,ev)){$('tech').close();handle(ev);ui();save()}});if(!$('tech').open)$('tech').showModal();$('tech').scrollTop=0}
 $('techX').onclick=()=>$('tech').close();$('labO').onclick=techs;
 function bill(){const b=S.bill;if(!b)return;const L=LAW[b.k],q=Math.round(b.poll*100);$('lawN').textContent=L.name;$('lawQ').textContent=L.q+(S.rep?' 여론을 거스르면 자율이 꺾입니다.':'');$('lawP').hidden=!S.rep;$('lp0').style.width=q+'%';$('lp0').textContent=q+'%';$('lp1').textContent=100-q+'%';
@@ -1079,6 +1299,11 @@ function bill(){const b=S.bill;if(!b)return;const L=LAW[b.k],q=Math.round(b.poll
 $('lawX').onclick=()=>$('law').close();
 $('oB').onclick=()=>{const l=S.ants;if(l.length)who=l[(l.findIndex(a=>a.id===who)+1+(Math.random()*l.length|0))%l.length].id;ui()};
 // ---- 입력
+// 폰 화면 가장자리에서 옆으로 밀면 브라우저가 이전 쪽으로 넘기려 들어 빈 화면이 보인다. 가장자리에서 시작한 터치를 막는다
+addEventListener('touchstart',e=>{const x=e.touches[0].clientX,W=innerWidth;if(e.cancelable&&!e.target.closest('button,dialog')&&(x<28||x>W-28))e.preventDefault()},{passive:false});
+// 그래도 넘어가 버리면 게임이 한 번은 남도록 제자리 기록을 하나 쌓아 둔다
+let guard=false;addEventListener('pointerup',()=>{if(!guard&&matchMedia('(pointer:coarse)').matches){guard=true;try{history.pushState({ant:1},'')}catch{}}});
+addEventListener('popstate',()=>{guard=false;save()});
 const meetAt=(x,y)=>{let b=null,d=9;for(const a of S.ants){const p=antAt(a),q=Math.hypot(p[0]-x,p[1]-3-y);if(q<d){d=q;b=a}}if(b){who=b.id;beep(760,.06)}};
 cv.addEventListener('pointerdown',e=>{if(e.button)return;const b=cv.getBoundingClientRect(),at=(e.clientX-b.left)/PX,x=at+cam.x,y=(e.clientY-b.top)/PX+cam.y,ev=[],lx=ux(x);if(pan||stroke)return;cam.to=null;cam.vx=cam.vy=0;if(menuId){menu(null);return}
   const drag=()=>{pan={x0:e.clientX,y0:e.clientY,cx:cam.x,cy:cam.y,x,y,moved:false,px:e.clientX,py:e.clientY,t:performance.now()};try{cv.setPointerCapture(e.pointerId)}catch{}};
@@ -1090,44 +1315,51 @@ cv.addEventListener('pointerdown',e=>{if(e.button)return;const b=cv.getBoundingC
       if(S.foes.length&&S.foes.some(f=>Math.abs(f.x-lx)<26)||S.foes.length&&Math.abs(x-pt('e')[0])<20)alarm(S,ev);
       else if(S.rain&&Math.abs(x-pt('e')[0])<30)S.rain.plug?unplug(S,ev):S.rain.called?plug(S,ev):call(S,ev);
       else if(S.big&&Math.abs(S.big.x-lx)<16)rally(S,ev);
-      else if(!canLink(S))return drag();else{stroke={at,x,y,from:x,ids:[],px:lx};try{cv.setPointerCapture(e.pointerId)}catch{}reach(lx);ui();return}}
+      else if(!canLink(S))return drag();else{stroke={at,x,y,from:x,ids:[],px:lx};try{cv.setPointerCapture(e.pointerId)}catch{}reach(lx);if(!stroke.ids.length&&S.ink<1){stroke=null;combo('냄새샘이 비었다. 조금 기다리면 다시 찬다',x,y-30);return}ui();return}}
     else return drag()}
   handle(ev);ui()});
 // 밀지 않고 톡 두드렸을 때
 const nearAt=(id,r,x,y)=>{const p=pt(id);return Math.abs(p[0]-x)<r[0]+3&&Math.abs(p[1]-y)<r[1]+3};
-function tap(x,y){const ev=[];if(y>gy+10&&nearAt('q',rad('q',1),x,y))queenTap(S,ev);else{const i=y>gy+10&&SLOTS.find(i=>(open(S,i)||S.rooms[i])&&nearAt(i,rad(i,Math.max(1,S.rooms[i]?.lv||1)),x,y)),f=!i&&Object.keys(S.finds).find(i=>nearAt(i,[12,9],x,y));if(i)menu(i);else if(f)combo('무언가 묻혀 있다. 여기까지 굴을 이어 보자',pt(f)[0],pt(f)[1]-26);else meetAt(x,y)}
+function tap(x,y){const ev=[];if(y>gy+10&&nearAt('q',rad('q',1),x,y)){if(ready(S))combo('떠날 준비가 끝났다. 아래 큰 버튼으로 떠난다',pt('q')[0],pt('q')[1]-26);else queenTap(S,ev)}else{const i=y>gy+10&&SLOTS.find(i=>(open(S,i)||S.rooms[i])&&nearAt(i,rad(i,Math.max(1,S.rooms[i]?.lv||1)),x,y)),f=!i&&Object.keys(S.finds).find(i=>nearAt(i,[12,9],x,y));if(i)menu(i);else if(f)combo('무언가 묻혀 있다. 여기까지 굴을 이어 보자',pt(f)[0],pt(f)[1]-26);else meetAt(x,y)}
   if(ev.some(e=>e.t==='egg')){beep(700);puffs.push({x,y,t:0})}handle(ev);ui()}
 // 손가락이 지나간 자리의 먹이를 차례로 잇는다. 이을 수 있는 수는 냄새샘에 남은 만큼
-const reach=lx=>{const k=stroke,a=Math.min(k.px,lx)-9,b=Math.max(k.px,lx)+9;k.px=lx;for(const f of S.foods.filter(f=>f.x>a&&f.x<b&&f.left>=1&&!k.ids.includes(f.id)).sort((p,q)=>(p.x-q.x)*(lx<ux(k.from)?-1:1))){if(k.ids.length>=Math.floor(S.ink))break;k.ids.push(f.id);beep(440+k.ids.length*110,.07)}};
+const reach=lx=>{const k=stroke,a=Math.min(k.px,lx)-9,b=Math.max(k.px,lx)+9;k.px=lx;for(const f of S.foods.filter(f=>f.seen&&f.x>a&&f.x<b&&f.left>=1&&!k.ids.includes(f.id)).sort((p,q)=>(p.x-q.x)*(lx<ux(k.from)?-1:1))){if(k.ids.length>=Math.floor(S.ink))break;k.ids.push(f.id);beep(440+k.ids.length*110,.07)}};
 cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();
   if(pan){const dx=e.clientX-pan.x0,dy=e.clientY-pan.y0,n=performance.now(),d=Math.max(8,n-pan.t)/1e3;if(!pan.moved&&Math.hypot(dx,dy)<7)return;pan.moved=true;cam.x=pan.cx-dx/PX;cam.y=pan.cy-dy/PX;hold();cam.vx=(pan.px-e.clientX)/PX/d;cam.vy=(pan.py-e.clientY)/PX/d;pan.px=e.clientX;pan.py=e.clientY;pan.t=n;return}
   if(!stroke)return;stroke.at=(e.clientX-b.left)/PX;stroke.x=Math.max(0,Math.min(WW,stroke.at+cam.x));reach(ux(stroke.x));ui()});
 const lift=()=>{if(pan){const p=pan;pan=null;if(!p.moved){cam.vx=cam.vy=0;tap(p.x,p.y)}else if(performance.now()-p.t>90)cam.vx=cam.vy=0;return}
-  if(!stroke)return;const k=stroke,ev=[];stroke=null;if(k.ids.length)link(S,k.ids,ev);else if(Math.abs(k.x-k.from)<4)meetAt(k.x,k.y);handle(ev);ui()};
+  if(!stroke)return;const k=stroke,ev=[];stroke=null;if(k.ids.length)link(S,k.ids,ev);else if(Math.abs(k.x-k.from)<4){if(inSight(S,ux(k.x)))meetAt(k.x,k.y);else if(!scoutTo(S,ux(k.x),ev))combo('지금은 정찰 보낼 개미가 없다',k.x,gy-40)}handle(ev);ui()};
 cv.addEventListener('wheel',e=>{e.preventDefault();cam.to=null;cam.x+=(e.shiftKey?e.deltaY:e.deltaX)/PX;cam.y+=(e.shiftKey?0:e.deltaY)/PX;hold()},{passive:false});
 // 작은 지도. 누르거나 끌면 그곳을 본다
 const MS=8.5,mc=$('mini'),jump=e=>{const b=mc.getBoundingClientRect();look(sx((e.clientX-b.left)/b.width*mc.width*MS+LEFT),gy+((e.clientY-b.top)/b.height*mc.height-8)*MS*U/100,true)};
 mc.addEventListener('pointerdown',e=>{try{mc.setPointerCapture(e.pointerId)}catch{}menu(null);jump(e)});mc.addEventListener('pointermove',e=>{if(e.buttons)jump(e)});
 const RC={lab:'#7fe0ff',armory:'#c0bccb',gym:'#f0872a',clinic:'#a8f0c8',pad:'#8fa0ff',garden:'#5fe05a',home:'#8fd05a',nursery:'#ff9ab0',store:'#ffc23a',farm:'#fff6e0',guard:'#ff5a4a',q:'#ffe07a'};
-function mini(t){mc.hidden=S.phase<4;if(mc.hidden)return;const W=Math.ceil((right(S)-LEFT)/MS),H=8+Math.ceil(DEPTH/MS)+1;if(mc.width!==W||mc.height!==H){mc.width=W;mc.height=H;mc.style.width=W*2+'px';mc.style.height=H*2+'px'}
+let miniT=0;$('fold').onclick=()=>{facts.fold=facts.fold?0:1;miniT=-9;save()};
+function mini(t){const no=S.phase<4||Object.keys(S.rooms).length<2;mc.hidden=no||!!facts.fold;$('fold').hidden=no;$('fold').textContent=facts.fold?'지도':'접기';$('fold').style.bottom=$('say').offsetHeight+20+(facts.fold?0:mc.offsetHeight+4)+'px';if(mc.hidden||t-miniT<.1&&t>miniT)return;miniT=t;const W=Math.ceil((right(S)-LEFT)/MS),H=8+Math.ceil(DEPTH/MS)+1;if(mc.width!==W||mc.height!==H){mc.width=W;mc.height=H;mc.style.width=W*2+'px';mc.style.height=H*2+'px'}
   const g=mc.getContext('2d'),mx=u=>Math.round((u-LEFT)/MS),my=d=>8+Math.round(d/MS),D=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x,y,a,b)},at=n=>[mx(NODE[n][0]),my(NODE[n][1])];
   const Z=S.gen===5?['#12122a','#3a3848','#2a2a48','#1a1a2e','#a5a2b4']:S.gen===6?['#a04a34','#5c2219','#481a20','#2a2a3c','#f09a60']:['#7a5a6a','#45221f','#5a2620','#2a2a3c','#d9a56c'];D(0,0,W,8,Z[0]);D(0,8,W,H,Z[1]);D(0,8+Math.round(DEPTH*.36/MS),W,H,Z[2]);D(0,8+Math.round(DEPTH*.72/MS),W,H,Z[3]);D(0,8,W,1,Z[4]);
   for(const i of['q',...Object.keys(S.rooms)]){const a=at(PAR[i]),b=at(i),n=Math.max(1,Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]));for(let k=0;k<=n;k++)D(Math.round(a[0]+(b[0]-a[0])*k/n),Math.round(a[1]+(b[1]-a[1])*k/n),1,1,'#b98a60')}
   for(const i of['q',...Object.keys(S.rooms)]){const b=at(i);D(b[0]-1,b[1]-1,3,2,RC[i==='q'?'q':S.rooms[i].type])}
-  if(Math.floor(t*2)%2)for(const i in S.finds){const b=at(i);D(b[0],b[1],1,1,'#fff')}
-  for(const f of S.foods)D(mx(f.x),6,1,2,GLOW[KIND[f.kind].mat||'food']);if(S.big)D(mx(S.big.x)-1,5,3,2,'#8fd05a');for(const f of S.foes)D(mx(f.x)-(f.kind?1:0),f.kind?4:6,f.kind?3:1,f.kind?3:2,'#ff3b2f');
+  if(Math.floor(t*2)%2)for(const i in S.finds){const b=at(i);if(explored(S,...NODE[i]))D(b[0],b[1],1,1,'#fff')}
+  // 모르는 곳은 검게, 다녀온 곳은 어둡게
+  for(let y=0;y<=FOGH;y++)for(let x=0;x<W;x++){const c=Math.min(fogW(S)-1,Math.floor((x+.5)*MS/CELL)),r=Math.min(FOGH-1,y&&1+Math.floor((y-.5)*MS/CELL)),q=fogNow(c+r*fogW(S));if(q){if(y)D(x,7+y,1,1,q>1?'#0f0810':'rgba(15,8,16,.4)');else D(x,0,1,8,q>1?'#0f0810':'rgba(15,8,16,.4)')}}
+  for(const f of S.foods)if(f.seen)D(mx(f.x),6,1,2,GLOW[KIND[f.kind].mat||'food']);if(S.big)D(mx(S.big.x)-1,5,3,2,'#8fd05a');for(const f of S.foes)if(inSight(S,f.x))D(mx(f.x)-(f.kind?1:0),f.kind?4:6,f.kind?3:1,f.kind?3:2,'#ff3b2f');
   const x0=Math.max(0,mx(ux(cam.x))),x1=Math.min(W-1,mx(ux(cam.x+w))),yy=v=>8+(v-gy)/U*100/MS,y0=Math.max(0,Math.round(yy(cam.y))),y1=Math.min(H-1,Math.round(yy(cam.y+h)));D(x0,y0,x1-x0+1,1,'#fff');D(x0,y1,x1-x0+1,1,'#fff');D(x0,y0,1,y1-y0+1,'#fff');D(x1,y0,1,y1-y0+1,'#fff')}
-cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+cv.addEventListener('pointerup',lift);
+// 전화나 시스템 손짓으로 끊긴 터치는 누른 것으로 치지 않는다
+cv.addEventListener('pointercancel',()=>{pan=stroke=null;ui()});
 const combo=(s,x,y=gy-44)=>{const c=$('combo');c.textContent=s;c.hidden=false;comboT=2.2;c.style.transform=`translate(${Math.round(Math.max(4,Math.min(w*PX-c.offsetWidth-4,(x-cam.x)*PX-c.offsetWidth/2)))}px,${Math.round(Math.max(110,Math.min(h*PX-130,(y-cam.y)*PX)))}px)`};
-const doit=()=>{const ev=[],a=advice(S);if(a.k==='bill')return bill();if(a.k==='study')return techs();const spot=a.k==='build'?pt(site(S,a.type)):a.k==='mark'?[sx(S.foods.find(f=>f.id===a.id).x),gy]:a.k==='big'?[sx(S.big.x),gy]:['alarm','call','plug','unplug'].includes(a.k)?pt('e'):0;if(spot)show1(spot[0],spot[1]);act(S,ev);handle(ev);ui()};
+
+const doit=()=>{const ev=[],a=advice(S);if(a.k==='bill')return bill();
+  if(performance.now()-turnedAt<700)return;if(a.k==='study')return techs();const spot=a.k==='build'?pt(site(S,a.type)):a.k==='mark'?[sx(S.foods.find(f=>f.id===a.id).x),gy]:a.k==='big'?[sx(S.big.x),gy]:['alarm','call','plug','unplug'].includes(a.k)?pt('e'):0;if(spot&&!seenAt(spot[0],spot[1])){if(a.k==='mark')backTo={x:cam.x,y:cam.y,t:1.5};show1(spot[0],spot[1])}act(S,ev);handle(ev);ui()};
 $('do').onclick=doit;
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(null);const ar={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(ar&&!document.querySelector('dialog[open]')&&S.phase===4){e.preventDefault();cam.to=null;cam.x+=ar[0]*24;cam.y+=ar[1]*24;hold();return}if(e.code!=='Space'||e.repeat||e.target.closest?.('button,dialog'))return;e.preventDefault();doit()});
-function govs(){const c=reformCost(S);$('govC').textContent=`바꾸려면 먹이 ${c}이 들고, ${turmoil(S)}초 동안 혼란이 옵니다. 자율은 반으로 줄고, 바꿀 때마다 혼란이 길어집니다.`+(S.food<c?` 지금 먹이는 ${num(S.food)}입니다.`:'');
+function govs(){const c=reformCost(S);$('govC').textContent=`바꾸려면 먹이 ${jo(c,'이')} 들고, ${turmoil(S)}초 동안 혼란이 옵니다. 자율은 반으로 줄고, 바꿀 때마다 혼란이 길어집니다.`+(S.food<c?` 지금 먹이는 ${num(S.food)}입니다.`:'');
   $('govO').innerHTML=['mon','eld','mil','rep','fed'].map(g=>{const G=GOV[g],o=govOpen(S,g);return`<button class="opt g-${g}" data-g="${g}" ${canReform(S,g)?'':'disabled'}><b>${G.name}${g===S.gov?', 지금':''}</b>${o?`<span>${G.good}.</span><span>대신 ${G.bad}.</span>`:`<span>식구가 ${G.at}마리가 되면 열립니다.</span>`}</button>`}).join('');
   $('govO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ev=[];if(reform(S,b.dataset.g,ev)){$('gov2').close();handle(ev);ui();save()}});if(!$('gov2').open)$('gov2').showModal();$('gov2').scrollTop=0}
 $('switch').onclick=govs;$('govX').onclick=()=>$('gov2').close();
 $('sound').onclick=()=>{sound=!sound;ui();save()};
-$('reset').onclick=()=>$('ask').showModal();$('yes').onclick=()=>start(0,[]);$('no').onclick=()=>$('ask').close();
+$('reset').onclick=()=>$('ask').showModal();$('yes').onclick=()=>start(0,[],[],[]);$('no').onclick=()=>$('ask').close();
 
 // ---- 자리를 비웠다 돌아왔을 때. 폰이 잠들면 performance 시계도 멈출 수 있어 실제 시각으로 잰다
 const span=s=>{const m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);return d?`${d}일${h%24?` ${h%24}시간`:''}`:h?`${h}시간${m%60?` ${m%60}분`:''}`:`${m}분`};
@@ -1136,23 +1368,24 @@ function comeback(sec){if(!(sec>0)||S.phase<3||S.phase>4)return;
   if($('law').open)$('law').close();if($('gov2').open)$('gov2').close();if($('tech').open)$('tech').close();menu(null);
   const r=away(S,sec,s=>{if(s.phase===4)hist.push([pop(s),GOVS.indexOf(s.gov)])});while(hist.length>400)hist=hist.filter((_,i)=>i%2);
   stroke=null;puffs=[];gains=[];bits=[];rings=[];gain=0;
-  if($('back').open&&rec){for(const k of['sec','days','born','died','food','mats'])r[k]+=rec[k];r.techs=[...rec.techs,...r.techs];r.pop=rec.pop;r.rooms=[...rec.rooms,...r.rooms];r.rep||=rec.rep;r.open||=rec.open}
-  if(r.sec>=60){rec=r;note(`여왕이 잠든 ${num(r.days)}일 동안에도 백성은 나라를 꾸리다.`);report(r)}
+  if($('back').open&&rec){for(const k of['sec','days','born','died','food','mats'])r[k]+=rec[k];r.hurt||=rec.hurt;r.lost=(r.lost||0)+(rec.lost||0);r.techs=[...rec.techs,...r.techs];r.pop=rec.pop;r.rooms=[...rec.rooms,...r.rooms];r.rep||=rec.rep;r.open||=rec.open}
+  if(r.sec>=60){rec=r;note(`나라의 마음이 잠든 ${num(r.days)}일 동안에도 백성은 나라를 꾸리다.`);report(r)}
+  if(r.news.length){const q=sound;sound=false;handle(r.news.filter(e=>e.t!=='find'));for(const e of r.news)if(e.t==='find'){note(findLog(e.k));cards.push(e)};sound=q;$('combo').hidden=true}
   graph();ui();save()}
-function report(r){$('bkP').textContent=`${span(r.sec)} 자리를 비운 사이, 개미 나라에는 ${num(r.days)}일이 흘렀습니다. 여왕이 없으면 나라는 더디게 자랍니다.`;
+function report(r){$('bkP').textContent=`${span(r.sec)} 자리를 비운 사이, 개미 나라에는 ${num(r.days)}일이 흘렀습니다. 마음이 잠들면 나라는 더디게 자랍니다.`;
   const c={};for(const k of r.rooms)c[k]=(c[k]||0)+1;
-  const l=[['식구',`${r.pop} → ${r.popTo}`],['나른 먹이',num(r.food)],['태어난 이',num(r.born)],['묻힌 이',num(r.died)]];if(r.mats>=1)l.push(['모은 재료',num(r.mats)]);if(r.techs.length)l.push(['익힌 기술',r.techs.map(k=>TECH[k].name).join(', ')]);if(r.rooms.length)l.push(['새로 파거나 넓힌 방',`${r.rooms.length}번`]);
+  const l=[['식구',`${r.pop} → ${r.popTo}`],['나른 먹이',num(r.food)],['태어난 이',num(r.born)],['묻힌 이',num(r.died)]];if(r.hurt)l.push([r.hurt==='rain'?WX[WORLD[S.gen].wx||0].name+'에 잃은 먹이':FOE[r.hurt].name+'에게 빼앗긴 먹이',num(r.lost||0)]);if(r.mats>=1)l.push(['모은 재료',num(r.mats)]);if(r.techs.length)l.push(['익힌 기술',r.techs.map(k=>TECH[k].name).join(', ')]);if(r.rooms.length)l.push(['새로 파거나 넓힌 방',`${r.rooms.length}번`]);
   $('bkL').innerHTML='';for(const[a,b]of l){const e=document.createElement('li'),s=document.createElement('span'),v=document.createElement('b');s.textContent=a;v.textContent=b;e.append(s,v);$('bkL').append(e)}
-  $('bkE').textContent=r.goal?'떠날 준비가 끝났습니다. 모두 여왕님의 신호를 기다립니다.':r.rep?'아무도 명령하지 않았는데 나라가 굴러갔습니다. 이제 공화정을 논할 수 있습니다.':r.popTo>=S.goal*AWAY.part*.9&&r.popTo<S.goal?`떠나기까지 ${S.goal-r.popTo}마리 남았습니다. 마지막은 여왕님의 손길이 필요합니다.`:r.open?'첫 일개미들이 문을 열고 나라를 세웠습니다.':r.best?.n?`가장 부지런한 개미는 ${nameOf(r.best.no)}입니다. 먹이를 ${r.best.n}번 날랐습니다.`:'모두 무사히 여왕님을 기다렸습니다.';
+  $('bkE').textContent=r.goal?'떠날 준비가 끝났습니다. 모두 당신의 신호를 기다립니다.':r.rep?'아무도 명령하지 않았는데 나라가 굴러갔습니다. 이제 공화정을 논할 수 있습니다.':r.popTo>=S.goal*AWAY.part*.9&&r.popTo<S.goal?`떠나기까지 ${S.goal-r.popTo}마리 남았습니다. 마지막은 당신의 뜻이 필요합니다.`:r.open?'첫 일개미들이 문을 열고 나라를 세웠습니다.':r.best?.n?`가장 부지런한 개미는 ${nameOf(r.best.no)}입니다. 먹이를 ${r.best.n}번 날랐습니다.`:'모두 무사히 당신을 기다렸습니다.';
   if(!$('back').open)$('back').showModal()}
 $('bkO').onclick=()=>$('back').close();
 const wake=()=>{const n=Date.now(),g=(n-wall)/1e3;wall=n;if(g>5){last=performance.now();comeback(g)}};
 let last=performance.now(),uiT=0,secT=0;
 function frame(now){requestAnimationFrame(frame);wake();now=Math.max(now,last);const dt=Math.min(1,(now-last)/1e3);last=now;const ev=[];let r=document.querySelector('dialog[open]')?0:dt;while(r>0){const q=Math.min(.05,r);step(S,q,ev);r-=q}
   drop=Math.max(0,drop-dt/1.3);if(S.phase===5)flyT+=dt;handle(ev);gained(dt);if(comboT>0&&(comboT-=dt)<=0)$('combo').hidden=true;glide(Math.min(dt,.05));draw(now/1e3,Math.min(dt,.05));mini(now/1e3);uiT+=dt;secT+=dt;
-  if(uiT>.2){uiT=0;ui();if(!facts['st'+S.gen]&&S.phase<5&&drop<=0&&!document.querySelector('dialog[open]'))tale()}if(secT>=2){secT=0;if(wiped())repaint();if(S.phase===4){hist.push([pop(S),GOVS.indexOf(S.gov)]);if(hist.length>400)hist=hist.filter((_,i)=>i%2)}graph();save()}}
+  if(uiT>.2){uiT=0;ui();if(!facts['st'+S.gen]&&S.phase<5&&drop<=0&&!document.querySelector('dialog[open]'))tale();else if(S.phase===4&&!S.foes.length&&!S.rain&&!stroke&&!pan&&!document.querySelector('dialog[open]')){if(!facts.mind){facts.mind=1;$('mind').showModal()}else if(cards.length)gem(cards.shift());else if(beats.length)beat()}}if(secT>=2){secT=0;if(wiped())repaint();if(S.phase===4){hist.push([pop(S),GOVS.indexOf(S.gov)]);if(hist.length>400)hist=hist.filter((_,i)=>i%2)}graph();save()}}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{repaint();wake()}});addEventListener('pageshow',e=>{if(e.persisted)repaint();wake()});
-if(!logs.length)start(0,[]);else{show();title();ui();graph();const g=(Date.now()-lastAt)/1e3;if(lastAt&&g>5)comeback(g)}
+if(!logs.length)start(0,[],[],[]);else{show();title();ui();graph();const g=(Date.now()-lastAt)/1e3;if(lastAt&&g>5)comeback(g)}
 requestAnimationFrame(frame);
 }
 </script>
