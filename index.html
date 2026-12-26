@@ -74,6 +74,7 @@ button:disabled{cursor:default;background:#c9ab7d;color:#6a463c;box-shadow:none}
 dialog{border:2px solid var(--dark);box-shadow:inset 0 0 0 2px var(--line);padding:24px;background:var(--paper);color:var(--ink);width:min(94vw,480px)}
 dialog::backdrop{background:rgba(29,15,20,.75)}
 dialog h2{font:30px/1.25 Galmuri14,monospace;margin-bottom:9px}
+#bkL{list-style:none;margin:12px 0;padding:0;background:var(--page);border:2px solid var(--ink)}#bkL li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 12px}#bkL li+li{border-top:2px solid var(--line)}#bkL b{font:24px/1.3 Galmuri11,monospace;text-align:right}
 dialog .opt{display:block;width:100%;text-align:left;margin-top:9px;padding:9px 12px 12px}
 dialog .opt b{display:block;font:24px/1.3 Galmuri11,monospace}
 .btns{display:flex;gap:9px;margin-top:18px}.btns button{flex:1}
@@ -104,6 +105,7 @@ dialog .opt b{display:block;font:24px/1.3 Galmuri11,monospace}
 </aside>
 <dialog id="fly"><h2 id="flyT"></h2><p id="flyP"></p><div id="flyO"></div></dialog>
 <dialog id="law"><h2 id="lawN"></h2><p id="lawQ"></p><div id="lawP"><div class="poll"><span id="lp0"></span><span id="lp1"></span></div></div><div id="lawO"></div><div class="btns"><button class="plain" id="lawX">나중에 정하기</button></div></dialog>
+<dialog id="back"><h2>그동안의 실록</h2><p id="bkP"></p><ul id="bkL"></ul><p id="bkE"></p><div class="btns"><button id="bkO">나라로 돌아가기</button></div></dialog>
 <dialog id="ask"><h2>처음부터 할까요?</h2><p>모든 세대의 기록이 사라집니다.</p><div class="btns"><button id="yes">처음부터</button><button class="plain" id="no">계속하기</button></div></dialog>
 
 <script id="core">
@@ -283,7 +285,7 @@ function step(s,dt,ev){
   if(!s.seen.rep&&n>=CFG.unlockRep){s.seen.rep=1;ev.push({t:'canrep'})}
   if(!s.seen.goal&&n>=CFG.goal){s.seen.goal=1;ev.push({t:'goal'})}
   if(s.rep)s.self=Math.min(1,s.self+CFG.auto.grow*dt);
-  s.food=Math.min(foodCap(s),s.food+lvl(s,'farm')*.28*dt);
+  s.food=Math.min(foodCap(s),s.food+lvl(s,'farm')*.28*dt);if(n<4&&s.food<5)s.food+=.3*dt; // 식구가 끊길 듯하면 여왕이 제 몸을 녹여 새끼를 먹인다
   s.lay+=dt*(has(s,'fertile')?1.4:1)*(s.rep?.75+1.5*s.self:1);if(s.lay>=Math.max(1,3.6/(1+n/40))){if(layEgg(s))s.lay=0;else s.lay=1}
   // 수명과 병, 법안, 이주
   if(sick<1&&!s.seen.sick){s.seen.sick=1;ev.push({t:'sick'})}
@@ -341,6 +343,25 @@ function advice(s){
   return{k:'',text:'일개미들이 냄새길을 따라 바쁘게 오갑니다',btn:''};
 }
 function act(s,ev){const a=advice(s);if(a.k==='queen')queenTap(s,ev);if(a.k==='feed')feed(s,ev);if(a.k==='alarm')alarm(s,ev);if(a.k==='plug')plug(s,ev);if(a.k==='build')build(s,site(s,a.type),a.type,ev);if(a.k==='mark')mark(s,a.id,ev);if(a.k==='big')rally(s,ev);return a}
+
+// ---- 자리를 비운 동안. 앞부분은 실제 규칙대로 돌리고, 나라가 안정된 뒤의 긴 시간은 최근 추세로 이어 붙인다
+const AWAY={exact:1500,dt:.1,steward:20};
+function away(s,sec,sample){
+  const r={sec,day:dayOf(s.t),pop:pop(s),births:s.births,graves:s.graves,built:built(s),food:0,rooms:[],rep:!!s.seen.rep,goal:!!s.seen.goal,open:s.phase===3};
+  if(s.phase<3||s.phase>4||sec<=0)return r;
+  s.calm=1;s.foes=[];s.rain=null;s.alarm=0;
+  if(s.big){s.big=null;for(const a of s.ants)if(a.job==='haul')send(a,'q','go','rest')}
+  const run=Math.min(sec,AWAY.exact),half=run/2;let t=0,w=0,q=0,m=null;
+  while(t<run){const dt=Math.min(AWAY.dt,run-t)||run,ev=[];step(s,dt,ev);t+=dt;w+=dt;q+=dt;
+    if(s.phase===3){if(w>1.5){w=0;act(s,ev)}}
+    else if(!s.rep&&w>AWAY.steward){w=0;if(pop(s)<20){const f=s.foods.filter(f=>f.left>=3).sort((a,b)=>a.x-b.x)[0];if(f)mark(s,f.id,[])}const k=need(s);if(!s.dig&&site(s,k)&&s.food>=roomCost(s,k))build(s,site(s,k),k,ev)} // 왕이 없으면 일개미들이 천천히 알아서 판다
+    for(const e of ev){if(e.t==='gain')r.food+=e.v;if(e.t==='room')r.rooms.push(e.type)}
+    if(q>=run/40){q=0;sample?.(s)}
+    if(!m&&t>=half)m={t,b:s.births,g:s.graves,f:r.food}}
+  const rest=sec-run;if(rest>0&&s.phase===4){const k=rest/(run-m.t);s.t+=rest;s.births+=Math.round((s.births-m.b)*k);s.graves+=Math.round((s.graves-m.g)*k);r.food+=(r.food-m.f)*k}
+  delete s.calm;s.next=Math.max(s.next,40);
+  r.days=dayOf(s.t)-r.day;r.popTo=pop(s);r.born=s.births-r.births;r.died=s.graves-r.graves;r.rep=!r.rep&&!!s.seen.rep;r.goal=pop(s)>=CFG.goal;r.open=r.open&&s.phase===4;
+  r.best=s.ants.reduce((a,b)=>b.n>(a?.n||0)?b:a,null);return r}
 </script>
 <script id="art">
 
@@ -519,9 +540,9 @@ return{big,plus,scene,nest,unit,foe,brood,wing,fallen,food,crumb,queen,pots,puff
 <script>
 {
 const $=i=>document.getElementById(i),KEY='ant-republic-v4',still=matchMedia('(prefers-reduced-motion:reduce)'),A=ART,T=Math.PI*2;
-let S=fresh(),sound=true,logs=[],hist=[],facts={};
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.v===4){S=d.S;sound=d.sound;logs=d.logs;hist=d.hist;facts=d.facts;const gone=Math.min(240,(Date.now()-d.at)/1e3);if(gone>45&&S.phase===4){const n=pop(S);S.calm=1;S.foes=[];S.rain=null;for(let i=0;i<gone*10;i++)step(S,.1,[]);delete S.calm;logs.unshift(`자리를 비운 사이에도 나라는 굴러가다.`)}}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,sound,logs,hist,facts,at:Date.now()}))}catch{}};
+let S=fresh(),sound=true,logs=[],hist=[],facts={},lastAt=0;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.v===4){S=d.S;sound=d.sound;logs=d.logs;hist=d.hist;facts=d.facts;lastAt=d.at||0}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,sound,logs,hist,facts,at:wall}))}catch{}};
 let ac;const beep=(f,d=.08,type='square',v=.03)=>{if(!sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
 const tune=(l,g=90,d=.14)=>l.forEach((f,i)=>setTimeout(()=>beep(f,d),i*g));
 const note=t=>{t=`${dayOf(S.t)}일. ${t}`;if(logs[0]!==t){logs.unshift(t);logs.length=Math.min(logs.length,5)}show()};
@@ -703,12 +724,30 @@ $('switch').onclick=()=>{if(!flip(S))return;tune(S.rep?[392,523,659]:[523,392],1
 $('sound').onclick=()=>{sound=!sound;ui();save()};
 $('reset').onclick=()=>$('ask').showModal();$('yes').onclick=()=>start(0,[]);$('no').onclick=()=>$('ask').close();
 
+// ---- 자리를 비웠다 돌아왔을 때. 폰이 잠들면 performance 시계도 멈출 수 있어 실제 시각으로 잰다
+const span=s=>{const m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);return d?`${d}일${h%24?` ${h%24}시간`:''}`:h?`${h}시간${m%60?` ${m%60}분`:''}`:`${m}분`};
+let wall=Date.now(),rec=null;
+function comeback(sec){if(!(sec>0)||S.phase<3||S.phase>4)return;
+  if($('law').open)$('law').close();menu(null);
+  const r=away(S,sec,s=>{if(s.phase===4)hist.push([pop(s),s.rep?1:0])});while(hist.length>400)hist=hist.filter((_,i)=>i%2);
+  puffs=[];gains=[];bits=[];rings=[];gain=0;
+  if($('back').open&&rec){for(const k of['sec','days','born','died','food'])r[k]+=rec[k];r.pop=rec.pop;r.rooms=[...rec.rooms,...r.rooms];r.rep||=rec.rep;r.open||=rec.open}
+  if(r.sec>=60){rec=r;note(`여왕이 잠든 ${num(r.days)}일 동안에도 백성은 나라를 꾸리다.`);report(r)}
+  graph();ui();save()}
+function report(r){$('bkP').textContent=`${span(r.sec)} 자리를 비운 사이, 개미 나라에는 ${num(r.days)}일이 흘렀습니다.`;
+  const c={};for(const k of r.rooms)c[k]=(c[k]||0)+1;
+  const l=[['식구',`${r.pop} → ${r.popTo}`],['나른 먹이',num(r.food)],['태어난 이',num(r.born)],['묻힌 이',num(r.died)]];if(r.rooms.length)l.push(['새로 파거나 넓힌 방',`${r.rooms.length}번`]);
+  $('bkL').innerHTML='';for(const[a,b]of l){const e=document.createElement('li'),s=document.createElement('span'),v=document.createElement('b');s.textContent=a;v.textContent=b;e.append(s,v);$('bkL').append(e)}
+  $('bkE').textContent=r.goal?'새 여왕들이 날개를 폈습니다. 결혼비행이 여왕님의 신호를 기다립니다.':r.rep?'아무도 명령하지 않았는데 나라가 굴러갔습니다. 이제 공화정을 논할 수 있습니다.':r.open?'첫 일개미들이 문을 열고 나라를 세웠습니다.':r.best?.n?`가장 부지런한 개미는 ${nameOf(r.best.no)}입니다. 먹이를 ${r.best.n}번 날랐습니다.`:'모두 무사히 여왕님을 기다렸습니다.';
+  if(!$('back').open)$('back').showModal()}
+$('bkO').onclick=()=>$('back').close();
+const wake=()=>{const n=Date.now(),g=(n-wall)/1e3;wall=n;if(g>5){last=performance.now();comeback(g)}};
 let last=performance.now(),uiT=0,secT=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(1,(now-last)/1e3);last=now;const ev=[];let r=document.querySelector('dialog[open]')?0:dt;while(r>0){const q=Math.min(.05,r);step(S,q,ev);r-=q}
+function frame(now){requestAnimationFrame(frame);wake();now=Math.max(now,last);const dt=Math.min(1,(now-last)/1e3);last=now;const ev=[];let r=document.querySelector('dialog[open]')?0:dt;while(r>0){const q=Math.min(.05,r);step(S,q,ev);r-=q}
   drop=Math.max(0,drop-dt/1.3);if(S.phase===5)flyT+=dt;handle(ev);gained(dt);draw(now/1e3,Math.min(dt,.05));uiT+=dt;secT+=dt;
   if(uiT>.2){uiT=0;ui()}if(secT>=2){secT=0;if(S.phase===4){hist.push([pop(S),S.rep?1:0]);if(hist.length>400)hist=hist.filter((_,i)=>i%2)}graph();save()}}
-addEventListener('pagehide',save);
-if(!logs.length)start(0,[]);else{show();title();ui();graph()}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else wake()});addEventListener('pageshow',wake);
+if(!logs.length)start(0,[]);else{show();title();ui();graph();const g=(Date.now()-lastAt)/1e3;if(lastAt&&g>5)comeback(g)}
 requestAnimationFrame(frame);
 }
 </script>
