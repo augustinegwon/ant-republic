@@ -197,7 +197,7 @@ function queenTap(s,ev){const F=CFG.found;
   else if(s.phase===4){if(pop(s)>=CFG.goal){s.phase=5;ev.push({t:'flight'})}else if(layEgg(s))ev.push({t:'egg'});else ev.push({t:'noegg'})}
 }
 function feed(s,ev){const b=s.brood.find(b=>b.s===1&&!b.h);if(s.phase!==3||!b)return false;s.reserve=Math.max(0,s.reserve-CFG.found.feed);b.h=1;ev.push({t:'feed'});return true}
-function layEgg(s){if(s.food<CFG.eat[0]||s.brood.length>=broodCap(s)||pop(s)+s.brood.length>=popCap(s))return false;s.food-=CFG.eat[0];s.brood.push({s:0,p:0,h:0});return true}
+function layEgg(s){if(s.hold&&pop(s)+s.brood.length>=s.hold||s.food<CFG.eat[0]||s.brood.length>=broodCap(s)||pop(s)+s.brood.length>=popCap(s))return false;s.food-=CFG.eat[0];s.brood.push({s:0,p:0,h:0});return true}
 
 // ---- 플레이어 행동
 function mark(s,id,ev){const f=s.foods.find(f=>f.id===id);if(!f||s.phase!==4)return false;
@@ -275,7 +275,7 @@ function step(s,dt,ev){
   // 알 → 애벌레 → 번데기 → 개미
   for(const b of s.brood){
     if(b.s===1&&!b.h){const e=CFG.eat[1]*(s.law.food===0?.75:s.law.food===1?1.15:1);if(s.phase===4&&s.food>=e){s.food-=e;b.h=1}else continue}
-    b.p+=dt/CFG.grow[b.s]*nurse;if(b.p>=1){b.p=0;b.s++;if(b.s===1&&s.phase===3)ev.push({t:'larva'});if(b.s===3){b.x=1;hatch(s,b,ev)}}}
+    if(s.hold&&b.s===2&&pop(s)>=Math.max(s.floor,CFG.goal-1))continue;b.p+=dt/CFG.grow[b.s]*nurse;if(b.p>=1){b.p=0;b.s++;if(b.s===1&&s.phase===3)ev.push({t:'larva'});if(b.s===3){b.x=1;hatch(s,b,ev)}}}
   s.brood=s.brood.filter(b=>!b.x);
   if(s.phase===3){
     if(s.reserve>CFG.found.egg+CFG.found.feed||s.eggs>=3)s.reserve=Math.max(0,s.reserve-CFG.found.drain*dt);
@@ -291,7 +291,7 @@ function step(s,dt,ev){
   if(sick<1&&!s.seen.sick){s.seen.sick=1;ev.push({t:'sick'})}
   for(const k in LAW)if(!s.bill&&s.law[k]===undefined&&n>=LAW[k].at){s.bill={k,poll:.25+rnd()*.5,t:0};ev.push({t:'bill',k})}
   if(s.bill&&s.rep){s.bill.t+=dt;if(s.bill.t>25)enact(s,s.bill.poll>=.5?0:1,ev)}
-  if(s.law.border===0&&!s.rain&&!s.foes.length&&n<popCap(s)){s.mig+=dt;if(s.mig>14){s.mig=0;born(s,1,245);ev.push({t:'migrant',no:s.births-1})}}
+  if(s.law.border===0&&!s.rain&&!s.foes.length&&n<Math.min(popCap(s),s.hold||1e9)){s.mig+=dt;if(s.mig>14){s.mig=0;born(s,1,245);ev.push({t:'migrant',no:s.births-1})}}
   // 먹이
   s.spawn-=dt;const wild=s.foods.filter(f=>f.kind!=='aphid').length;
   if(s.spawn<=0&&wild<Math.min(6,2+n/25)){s.spawn=3+rnd()*4;const k=['seed','crumb','seed','honey','bug','crumb','leaf','leaf'][Math.floor(rnd()*(n<10?3:lvl(s,'farm')?8:6))],m=Math.round(KIND[k].n*(1+n/45));let x=0;for(let i=0;i<12;i++){x=88+rnd()*142;if(s.foods.every(f=>Math.abs(f.x-x)>21))break}s.foods.push({id:s.id++,x,kind:k,left:m,max:m,scent:0});ev.push({t:'food',k})}
@@ -318,7 +318,7 @@ function step(s,dt,ev){
 }
 function walk(s,dt,J,ev){const v=CFG.speed*(has(s,'legs')?1.25:1)*(s.rep?.85+.5*s.self:1);
   for(const a of s.ants){
-    a.age+=dt;if(a.st==='hold')continue;if(a.age>a.life&&s.phase===4&&!a.path.length&&!a.c&&!a.b&&a.st!=='bite'){die(s,a,'age',ev);continue}
+    a.age+=dt;if(a.st==='hold')continue;if(a.age>a.life&&s.phase===4&&!a.path.length&&!a.c&&!a.b&&a.st!=='bite'){if(s.floor&&s.ants.reduce((k,b)=>k+!b.dead,0)<=s.floor){const L=CFG.life[1];s.graves++;a.no=s.births++;a.age=0;a.n=0;if(!a.k)a.k=1;a.life=L[0]+rnd()*L[1]}else{die(s,a,'age',ev);continue}}
     if(a.path.length){a.t+=v*(a.job==='haul'?1.6+.6*(s.big?.push||0):a.job==='forage'?1+.6*Math.min(1,s.foods.find(f=>f.id===a.f)?.scent||0):1)*(a.k===2?.85:a.k===0?.9:1)*dt/len(a.at,a.path[0]);if(a.t>=1){a.t=0;a.at=a.path.shift();if(!a.path.length)arrive(s,a,ev)}}
     else if(a.st==='go')arrive(s,a,ev);
     else{a.w-=dt;if(a.w<=0){if(a.st==='bite'){arrive(s,a,ev);continue}if(a.st==='mill'){send(a,'q','go','rest');continue}a.st='idle';if(s.phase===4)decide(s,a,J,ev);else a.w=1}}}
@@ -344,22 +344,21 @@ function advice(s){
 }
 function act(s,ev){const a=advice(s);if(a.k==='queen')queenTap(s,ev);if(a.k==='feed')feed(s,ev);if(a.k==='alarm')alarm(s,ev);if(a.k==='plug')plug(s,ev);if(a.k==='build')build(s,site(s,a.type),a.type,ev);if(a.k==='mark')mark(s,a.id,ev);if(a.k==='big')rally(s,ev);return a}
 
-// ---- 자리를 비운 동안. 앞부분은 실제 규칙대로 돌리고, 나라가 안정된 뒤의 긴 시간은 최근 추세로 이어 붙인다
-const AWAY={exact:1500,dt:.1,steward:20};
+// ---- 자리를 비운 동안. 직접 할 때보다 늘 적게 자란다: 시간은 30%로 흐르다 점점 더뎌지고(최대 10분어치), 식구는 목표의 80%까지만 는다
+const AWAY={rate:.3,max:600,part:.8,dt:.1,steward:20};
+const awayTime=sec=>AWAY.max*(1-Math.exp(-sec*AWAY.rate/AWAY.max));
 function away(s,sec,sample){
   const r={sec,day:dayOf(s.t),pop:pop(s),births:s.births,graves:s.graves,built:built(s),food:0,rooms:[],rep:!!s.seen.rep,goal:!!s.seen.goal,open:s.phase===3};
   if(s.phase<3||s.phase>4||sec<=0)return r;
-  s.calm=1;s.foes=[];s.rain=null;s.alarm=0;
+  s.calm=1;s.floor=pop(s);s.hold=Math.max(pop(s),CFG.goal*AWAY.part);s.foes=[];s.rain=null;s.alarm=0;
   if(s.big){s.big=null;for(const a of s.ants)if(a.job==='haul')send(a,'q','go','rest')}
-  const run=Math.min(sec,AWAY.exact),half=run/2;let t=0,w=0,q=0,m=null;
+  const run=awayTime(sec);let t=0,w=0,q=0;
   while(t<run){const dt=Math.min(AWAY.dt,run-t)||run,ev=[];step(s,dt,ev);t+=dt;w+=dt;q+=dt;
     if(s.phase===3){if(w>1.5){w=0;act(s,ev)}}
     else if(!s.rep&&w>AWAY.steward){w=0;if(pop(s)<20){const f=s.foods.filter(f=>f.left>=3).sort((a,b)=>a.x-b.x)[0];if(f)mark(s,f.id,[])}const k=need(s);if(!s.dig&&site(s,k)&&s.food>=roomCost(s,k))build(s,site(s,k),k,ev)} // 왕이 없으면 일개미들이 천천히 알아서 판다
     for(const e of ev){if(e.t==='gain')r.food+=e.v;if(e.t==='room')r.rooms.push(e.type)}
-    if(q>=run/40){q=0;sample?.(s)}
-    if(!m&&t>=half)m={t,b:s.births,g:s.graves,f:r.food}}
-  const rest=sec-run;if(rest>0&&s.phase===4){const k=rest/(run-m.t);s.t+=rest;s.births+=Math.round((s.births-m.b)*k);s.graves+=Math.round((s.graves-m.g)*k);r.food+=(r.food-m.f)*k}
-  delete s.calm;s.next=Math.max(s.next,40);
+    if(q>=run/40){q=0;sample?.(s)}}
+  delete s.calm;delete s.hold;delete s.floor;s.next=Math.max(s.next,40);
   r.days=dayOf(s.t)-r.day;r.popTo=pop(s);r.born=s.births-r.births;r.died=s.graves-r.graves;r.rep=!r.rep&&!!s.seen.rep;r.goal=pop(s)>=CFG.goal;r.open=r.open&&s.phase===4;
   r.best=s.ants.reduce((a,b)=>b.n>(a?.n||0)?b:a,null);return r}
 </script>
@@ -734,11 +733,11 @@ function comeback(sec){if(!(sec>0)||S.phase<3||S.phase>4)return;
   if($('back').open&&rec){for(const k of['sec','days','born','died','food'])r[k]+=rec[k];r.pop=rec.pop;r.rooms=[...rec.rooms,...r.rooms];r.rep||=rec.rep;r.open||=rec.open}
   if(r.sec>=60){rec=r;note(`여왕이 잠든 ${num(r.days)}일 동안에도 백성은 나라를 꾸리다.`);report(r)}
   graph();ui();save()}
-function report(r){$('bkP').textContent=`${span(r.sec)} 자리를 비운 사이, 개미 나라에는 ${num(r.days)}일이 흘렀습니다.`;
+function report(r){$('bkP').textContent=`${span(r.sec)} 자리를 비운 사이, 개미 나라에는 ${num(r.days)}일이 흘렀습니다. 여왕이 없으면 나라는 더디게 자랍니다.`;
   const c={};for(const k of r.rooms)c[k]=(c[k]||0)+1;
   const l=[['식구',`${r.pop} → ${r.popTo}`],['나른 먹이',num(r.food)],['태어난 이',num(r.born)],['묻힌 이',num(r.died)]];if(r.rooms.length)l.push(['새로 파거나 넓힌 방',`${r.rooms.length}번`]);
   $('bkL').innerHTML='';for(const[a,b]of l){const e=document.createElement('li'),s=document.createElement('span'),v=document.createElement('b');s.textContent=a;v.textContent=b;e.append(s,v);$('bkL').append(e)}
-  $('bkE').textContent=r.goal?'새 여왕들이 날개를 폈습니다. 결혼비행이 여왕님의 신호를 기다립니다.':r.rep?'아무도 명령하지 않았는데 나라가 굴러갔습니다. 이제 공화정을 논할 수 있습니다.':r.open?'첫 일개미들이 문을 열고 나라를 세웠습니다.':r.best?.n?`가장 부지런한 개미는 ${nameOf(r.best.no)}입니다. 먹이를 ${r.best.n}번 날랐습니다.`:'모두 무사히 여왕님을 기다렸습니다.';
+  $('bkE').textContent=r.goal?'새 여왕들이 날개를 폈습니다. 결혼비행이 여왕님의 신호를 기다립니다.':r.rep?'아무도 명령하지 않았는데 나라가 굴러갔습니다. 이제 공화정을 논할 수 있습니다.':r.popTo>=CFG.goal*AWAY.part*.9?`결혼비행까지 ${CFG.goal-r.popTo}마리 남았습니다. 마지막은 여왕님의 손길이 필요합니다.`:r.open?'첫 일개미들이 문을 열고 나라를 세웠습니다.':r.best?.n?`가장 부지런한 개미는 ${nameOf(r.best.no)}입니다. 먹이를 ${r.best.n}번 날랐습니다.`:'모두 무사히 여왕님을 기다렸습니다.';
   if(!$('back').open)$('back').showModal()}
 $('bkO').onclick=()=>$('back').close();
 const wake=()=>{const n=Date.now(),g=(n-wall)/1e3;wall=n;if(g>5){last=performance.now();comeback(g)}};
