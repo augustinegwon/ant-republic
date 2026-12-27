@@ -109,6 +109,26 @@ body.wide{grid-template-rows:minmax(0,1fr) 0!important;grid-template-columns:min
 #gemE,#gemS{background:#ffd866;padding:5px 9px;margin:8px 0}#mind p{margin-top:9px}
 .shelf{display:flex;align-items:center;gap:6px;margin-top:7px}.shelf p{flex:1}.shelf .done{color:#a81f34}.gemB{padding:4px;min-height:44px;min-width:44px}.gemB canvas{display:block;image-rendering:pixelated}.gemB:disabled{opacity:.6}#caseP{margin-top:8px}
 @media (prefers-reduced-motion:reduce){#gemC{animation:none}}
+
+/* 폰: Galmuri11 은 12px 의 배수에서만 또렷하다. 안내 글씨는 모두 12px */
+@media(max-width:899px){
+body,dialog h2,.big,#title b,#cens b,#bkL b,dialog .opt b,#menu small,#view button,#sites .site{font-family:Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",monospace;font-size:12px}
+body{line-height:1.5}
+.big,#cens b,#bkL b,dialog .opt b{line-height:1.4}
+#book h1,dialog h2,#title{font-size:24px}#title{top:9%}
+.tag{text-shadow:none}#where,#bank{top:6px}#where{left:6px}#bank{right:6px}
+#where .big,#bank .big{background:var(--dark);padding:1px 6px;width:max-content}#bank .big{margin-left:auto}
+#sites{margin-top:4px}#sites .site{min-height:26px;padding:2px 7px}
+#mats canvas{width:11px;height:11px}#mats{gap:6px}
+#say,#say.slim{left:auto;right:6px;bottom:6px;max-width:calc(100% - 12px);min-height:0;padding:4px 5px 4px 9px;gap:8px}
+#say #do{min-width:0;min-height:36px;padding:1px 10px 4px;position:relative}#say #do::after{content:"";position:absolute;inset:-6px}
+#view{right:6px;bottom:58px}#view button{min-height:30px;padding:2px 8px;position:relative}#view button::after{content:"";position:absolute;inset:-6px -3px}
+#mini{right:6px;bottom:58px}
+#book{padding:10px 12px;background:repeating-linear-gradient(var(--paper) 0 22px,#ead29f 22px 24px);background-attachment:local}
+#book h1{line-height:24px;margin-bottom:0}#log{min-height:96px;margin-bottom:12px}#log li{line-height:24px}
+#menu{padding:9px;width:min(236px,calc(100% - 12px))}#menu header button,#gov header button{min-height:34px;padding:1px 9px 4px}
+.box{padding:9px;margin-bottom:10px}dialog{padding:16px}dialog .opt{padding:7px 10px 10px}
+}
 </style>
 </head>
 <body>
@@ -1083,8 +1103,8 @@ function fogDraw(CX,CY,dt){const W=fogW(S),n=S.fog.length,see=sight(S);if(!fogL|
 // ---- 화면 좌표. 세계(WW x WH)는 화면(w x h)보다 크고 cam 이 보는 곳이다
 const cv=$('cv'),X=cv.getContext('2d');X.imageSmoothingEnabled=false;
 let PX=2,w=1,h=1,gy=1,U=1,scene=null,nestC=null,nestG=null,nestM=new Map(),SC=1,WW=1,WH=1,cam={x:0,y:0,to:null,vx:0,vy:0},pan=null,puffs=[],gains=[],gainT=0,bits=[],rings=[],fall=0,flyT=0,shake=0,drop=0,who=null,stroke=null,comboT=0;
-// 여왕 혼자일 때는 가까이 당겨 보고, 나라가 열리면 넓게 본다
-const zoom=W=>S.phase<4?(W<520?2.5:3.5):W<520?1.5:2;
+// 배율은 처음부터 끝까지 같다. 여왕 혼자일 때 당겨 보던 것은 사용자가 싫어해서 없앴다
+const zoom=W=>W<520?1.5:2;
 function size(){const W=$('world').clientWidth,H=$('world').clientHeight;if(!W||!H||W===size.w&&H===size.h&&PX===zoom(W))return;const at=scene&&[ux(cam.x+w/2),cam.y/U];size.w=W;size.h=H;PX=zoom(W);w=Math.ceil(W/PX);h=Math.ceil(H/PX);cv.width=w;cv.height=h;cv.style.width=w*PX+'px';cv.style.height=h*PX+'px';gy=Math.round(h*.36);land();if(at&&S.phase===4){cam.x=sx(at[0])-w/2;cam.y=at[1]*U;cam.to=null;hold()}}
 // 세대마다 땅의 넓이가 다르다
 function land(){const u=right(S)-LEFT;SC=Math.max(w<300?1.12:1.4,w/u);U=w<300?130:150;WW=Math.ceil(u*SC);WH=Math.max(h,Math.ceil(gy+DEPTH*U/100+56));scene=A.scene(S.gen,WW,WH,gy);nestC=document.createElement('canvas');nestC.width=WW;nestC.height=WH;nestG=nestC.getContext('2d',{willReadFrequently:true});nestM.clear();fogL=null;home(true)}
