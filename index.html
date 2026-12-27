@@ -156,7 +156,7 @@ body{line-height:1.5}
   <div class="box" id="one" hidden><canvas id="oc" width="26" height="20" aria-hidden="true"></canvas><div><p id="oN"></p><p id="oT"></p></div><button class="plain" id="oB">다른 개미 만나기</button></div>
   <div class="box"><div id="cens"></div><div id="work"><div id="jobs"></div><div id="key"></div></div></div>
   <div class="box" id="gBox"><p>식구 변화</p><canvas id="graph" role="img" aria-label="식구 수 변화. 색은 그때의 체제입니다."></canvas></div>
-  <div id="foot"><button class="plain" id="sound"></button><button class="plain" id="reset">처음부터</button></div>
+  <div id="foot"><button class="plain" id="sound"></button><button class="plain" id="out">기록 내보내기</button><button class="plain" id="in">기록 불러오기</button><button class="plain" id="reset">처음부터</button></div>
 </aside>
 <dialog id="fly" aria-labelledby="flyT"><h2 id="flyT"></h2><p id="flyS" style="margin-bottom:9px"></p><p id="flyP"></p><div id="flyO"></div></dialog>
 <dialog id="law" aria-labelledby="lawN"><h2 id="lawN"></h2><p id="lawQ"></p><div id="lawP"><div class="poll"><span id="lp0"></span><span id="lp1"></span></div></div><div id="lawO"></div><div class="btns"><button class="plain" id="lawX">나중에 정하기</button></div></dialog>
@@ -167,6 +167,7 @@ body{line-height:1.5}
 <dialog id="mind" aria-labelledby="mindH"><h2 id="mindH">마음이 깨어나다</h2><p>첫 일개미들이 문을 열자, 흩어져 있던 냄새가 하나로 모입니다. 그것이 당신입니다. 여왕도 개미도 아닌, 이 나라의 마음입니다.</p><p>개미들은 스스로 움직입니다. 당신은 한 마리도 직접 부리지 못합니다. 대신 냄새로 말합니다. 길을 내고, 정찰과 발굴대를 보내고, 굴 팔 곳을 정합니다.</p><p>여왕은 언젠가 바뀌지만 당신은 다음 땅에서도 이어집니다.</p><div class="btns"><button id="mindO">냄새로 말하기</button></div></dialog>
 <dialog id="beat" aria-labelledby="beatH"><h2 id="beatH">씨앗 이야기</h2><canvas id="beatC" width="40" height="24" aria-hidden="true"></canvas><p id="beatP"></p><div class="btns"><button id="beatO">계속하기</button></div></dialog>
 <dialog id="tech" aria-labelledby="techH"><h2 id="techH">연구</h2><p id="techP"></p><div id="techO"></div><div class="btns"><button class="plain" id="techX">닫기</button></div></dialog>
+<dialog id="file" aria-labelledby="fileH"><h2 id="fileH">기록 불러오기</h2><p id="fileP"></p><input type="file" id="fileI" accept=".json,application/json" hidden><div class="btns"><button id="fileY">바꾸기</button><button id="fileG" class="plain">파일 고르기</button><button id="fileB" class="plain">되돌리기</button><button id="fileX" class="plain">닫기</button></div></dialog>
 <dialog id="ask" aria-labelledby="askH"><h2 id="askH">처음부터 할까요?</h2><p>모든 세대의 기록이 사라집니다.</p><div class="btns"><button id="yes" class="plain">처음부터</button><button id="no" autofocus>계속하기</button></div></dialog>
 
 <script id="core">
@@ -331,15 +332,15 @@ const GOV={
 const GOVS=Object.keys(GOV);
 const REFORM={food:.4,turm:15,more:8,max:45,lock:60}; // 체제를 바꾸는 대가. 자주 바꿀수록 혼란이 길어진다
 const ROOM={
-  home:{name:'쉼방',text:'식구가 32마리 더 살 수 있습니다'},
-  nursery:{name:'육아방',text:'알을 9개 더 돌봅니다'},
-  store:{name:'먹이방',text:'먹이를 60 더 쌓습니다'},
-  farm:{name:'버섯방',text:'버섯을 길러 먹이가 저절로 생깁니다'},
-  guard:{name:'병정방',text:'머리 큰 병정개미가 태어납니다'},
+  home:{name:'쉼방',text:'개미가 쉬는 곳입니다. 32마리 더 살 수 있습니다'},
+  nursery:{name:'육아방',text:'알을 개미로 키우는 곳입니다. 한 번에 9마리 더 키워 식구가 빨리 늡니다'},
+  store:{name:'먹이방',text:'먹이를 쌓는 곳입니다. 60 더 쌓아 값비싼 공사도 할 수 있습니다'},
+  farm:{name:'버섯방',text:'버섯을 기르는 곳입니다. 나가지 않아도 먹이가 조금씩 생깁니다'},
+  guard:{name:'병정방',text:'병정개미를 기르는 곳입니다. 머리가 크고 힘이 세 천적을 막습니다'},
   lab:{name:'연구실',text:'기술을 연구합니다. 배운 것은 다음 세대에도 남습니다',at:22,mat:{crys:4}},
-  armory:{name:'무기고',text:'모든 개미가 30% 세게 싸웁니다',at:28,mat:{shell:5}},
-  gym:{name:'체력단련실',text:'모든 개미가 8% 빨리 걷습니다',at:36,mat:{resin:6}},
-  clinic:{name:'치료실',text:'싸우다 다친 개미를 살립니다. 한 단계마다 25%씩 오릅니다',at:44,mat:{resin:4,shell:3}},
+  armory:{name:'무기고',text:'무기를 만드는 곳입니다. 모든 개미가 30% 세게 싸웁니다',at:28,mat:{shell:5}},
+  gym:{name:'체력단련실',text:'몸을 단련하는 곳입니다. 모두 8% 빨리 걸어 일이 빨라집니다',at:36,mat:{resin:6}},
+  clinic:{name:'치료실',text:'다친 개미를 돌보는 곳입니다. 싸우다 쓰러져도 25% 더 살아납니다',at:44,mat:{resin:4,shell:3}},
   // 대역사. max 가 있으면 그 땅을 떠나는 데 꼭 필요한 공사다. log: 단계마다 실록에 남는 줄
   cradle:{name:'씨앗 요람',text:'여왕의 등에 씨앗을 태울 요람을 엮습니다',max:3,mat:{resin:5,shell:3},log:['씨앗 요람의 바닥을 엮다. 온 나라가 구경하다.','요람에 솜털을 깔다. 씨앗이 한결 편히 눕다.','요람이 다 되다. 이제 씨앗은 어디든 갈 수 있다.']},
   cart:{name:'도토리 수레',text:'씨앗을 돌바닥 너머로 옮길 수레를 짓습니다',max:3,mat:{shell:6,crys:6},log:['도토리 깍지를 뒤집어 수레의 몸을 삼다.','수정 바퀴를 달다. 처음으로 무언가가 구르다.','수레가 다 되다. 스물이 끌던 것을 둘이 끈다.']},
@@ -428,7 +429,7 @@ const KEYS=[
   {name:'얼음 조각',log:'붉은 흙 밑에서 얼음을 파내다. 녹으면 물이 된다. 이 별의 물이다.'}
 ];
 function fresh(gen=0,traits=[],tech=[],relics=[],meta={}){const s={v:4,rule:2,journey:meta.journey||1,bless:[...meta.bless||[]],mat:{resin:0,shell:0,crys:0},tech:[...tech],study:null,goal:Math.round(GOAL[gen]*(1+.1*Math.min(4,(meta.journey||1)-1))/10)*10,bodies:[],graves:0,births:0,law:{},finds:bury({},gen,relics),relics:[...relics],queue:[],got:{},bill:null,mig:0,gen,traits,phase:0,t:0,reserve:traits.includes('wings')?140:100,dug:0,food:0,brood:[],ants:[],id:1,rooms:{},digs:[],foods:[],spawn:30,lay:0,foes:[],alarm:0,rain:null,next:gen?100:CFG.event.first,evn:gen?1:0,rep:false,gov:'mon',turm:0,reforms:0,self:0,lock:0,ink:CFG.ink.max,vote:null,voteT:0,eggs:0,seen:{},
-  stat:{mon:{t:0,born:0,taps:0},rep:{t:0,born:0,taps:0}}};for(const k in s.mat)s.mat[k]+=blessed(s,'trove')?15:0;s.wide=1;s.keys=0;s.foods=[];buryLand(s);newFog(s);if(blessed(s,'swarm'))settle(s);return s}
+  stat:{mon:{t:0,born:0,taps:0},rep:{t:0,born:0,taps:0}}};for(const k in s.mat)s.mat[k]+=blessed(s,'trove')?15:0;s.wide=1;s.keys=0;s.heir=GOV[meta.gov]&&meta.gov!=='mon'?meta.gov:null;s.foods=[];buryLand(s);newFog(s);if(blessed(s,'swarm'))settle(s);return s}
 // 나라가 자라는 빠르기. 처음 식구가 적을 때는 덜 늦춘다
 const pace=s=>PACE[s.gen]*(1+.15*Math.min(4,(s.journey||1)-1)); // 새 여정은 가진 것이 많아 빠르다. 그만큼 늦춘다
 const slow=s=>pace(s)*(.35+.65*Math.min(1,s.ants.length/60));
@@ -436,7 +437,7 @@ const blessed=(s,k)=>!!s.bless?.includes(k);
 // 축복 '개척대': 홀로서기를 건너뛰고 일개미들과 함께 시작한다
 function settle(s){s.phase=4;s.dug=1;s.food=20;for(let i=0;i<10;i++)born(s,1,'q');s.foods.push({id:s.id++,x:84,kind:WORLD[s.gen].food[0],seen:1,left:15,max:15,scent:0});newFog(s)}
 // 예전 저장을 새 규칙에 맞춘다
-function mend(s){s.bless??=[];if(!s.journey){s.journey=1;if(s.gen<6&&s.tech?.includes('terra')){s.journey=2;s.owed=1}}s.gov??=s.rep?'rep':'mon';s.turm??=0;s.reforms??=0;s.ink??=CFG.ink.max;s.got??={};if(!s.relics){s.relics=[];s.finds=bury(s.rooms,s.gen)}s.finds??={};s.queue??=[];s.mat??={resin:0,shell:0,crys:0};s.tech??=[];s.study??=null;if(!s.rule)s.goal=Math.min(s.goal??CFG.goal,GOAL[s.gen]??CFG.goal);s.digs??=s.dig?[s.dig]:[];delete s.dig;if(s.rain&&s.rain.swept===undefined)s.rain=null;if(s.vote&&(s.vote.win===undefined||s.vote.n[0]+s.vote.n[1]>s.ants.length))s.vote=null;s.gen=Math.max(0,Math.min(WORLD.length-1,s.gen|0));
+function mend(s){s.bless??=[];if(!s.journey){s.journey=1;if(s.gen<6&&s.tech?.includes('terra')){s.journey=2;s.owed=1}}s.gov??=s.rep?'rep':'mon';s.turm??=0;s.heir??=null;s.reforms??=0;s.ink??=CFG.ink.max;s.got??={};if(!s.relics){s.relics=[];s.finds=bury(s.rooms,s.gen)}s.finds??={};s.queue??=[];s.mat??={resin:0,shell:0,crys:0};s.tech??=[];s.study??=null;if(!s.rule)s.goal=Math.min(s.goal??CFG.goal,GOAL[s.gen]??CFG.goal);s.digs??=s.dig?[s.dig]:[];delete s.dig;if(s.rain&&s.rain.swept===undefined)s.rain=null;if(s.vote&&(s.vote.win===undefined||s.vote.n[0]+s.vote.n[1]>s.ants.length))s.vote=null;s.gen=Math.max(0,Math.min(WORLD.length-1,s.gen|0));
   if(!s.wide)widen(s);
   // 안개가 없던 때의 저장: 입구 둘레와 이미 알던 먹이는 아는 곳으로 친다
   if(s.fog?.length!==fogW(s)*FOGH){newFog(s);for(let x=NODE.e[0]-60;x<NODE.e[0]+110;x+=CELL)s.fog[cell(s,x,0)]=1;for(const f of s.foods){f.seen=1;s.fog[cell(s,f.x,0)]=1}}
@@ -605,12 +606,18 @@ function site(s,type){const old=Object.keys(s.rooms).find(i=>s.rooms[i].type===t
 function open(s,i){return!s.rooms[i]&&(PAR[i]==='q'||(s.rooms[PAR[i]]?.lv>0))}
 function build(s,id,type,ev){if(s.phase!==4||busy(s)||!id||digging(s,id)||over(s,id,type))return false;const r=s.rooms[id],c=roomCost(s,type);if(!canPay(s,type)||(r?r.lv>=roomMax(s,type)||r.type!==type:!open(s,id)))return false;
   const need=ROOM[type].max?CFG.room.work*pace(s)*(3+3*plan(s,type)):CFG.room.work*(1+basic(s)*.35)*(ROOM[type].mat?.7:1);s.food-=c;spend(s,matCost(s,type));if(!r)s.rooms[id]={type,lv:0};s.digs.push({id,p:0,need});ev.push({t:'build',type});return true}
+// 방 설명. 물려받은 것에 따라 달라지는 수는 여기서 맞춘다
+const roomText=(s,k)=>k==='home'&&has(s,'weave')?ROOM[k].text.replace('32','40'):k==='store'&&has(s,'cellar')?ROOM[k].text.replace('60','80'):ROOM[k].text;
+// 목표 식구를 채웠고 대역사가 남았다. 이제 식구보다 대역사에 먹이를 쓸 때다
+const grown=s=>!!goalRoom(s)&&workLeft(s)>0&&pop(s)>=s.goal;
+// 공사를 바로 못 하는 까닭. 바로 할 수 있으면 빈 글
+function lackText(s,k){const c=roomCost(s,k),m=matCost(s,k)||{};if(s.food<c&&c>foodCap(s))return`값이 창고보다 큽니다. 먹이방부터 넓혀야 합니다`;const l=[s.food<c?`먹이 ${Math.ceil(c-s.food)}`:'',...MATS.filter(j=>s.mat[j]<(m[j]||0)).map(j=>`${MAT[j].name} ${Math.ceil(m[j]-s.mat[j])}`)].filter(Boolean).join(', ');return l&&jo(l,'이')+' 모자랍니다'}
 // 지금 꼭 있어야 하는 방. 없으면 null
 const capSoon=s=>popCap(s)+(has(s,'weave')?40:32)*pend(s,'home');
 // 새끼도 자리를 차지하므로 목표보다 넉넉히 짓는다
 const roomy=s=>s.goal*1.2+8;
 function must(s){if(pop(s)+s.brood.length>=capSoon(s)*.8&&capSoon(s)<roomy(s))return'home';
-  if(s.brood.length>=(broodCap(s)+9*pend(s,'nursery'))*.8&&s.food>roomCost(s)*.6)return'nursery';if(!plan(s,'farm')&&pop(s)>22)return'farm';if(!plan(s,'guard')&&pop(s)>18)return'guard';return null}
+  if(!grown(s)&&s.brood.length>=(broodCap(s)+9*pend(s,'nursery'))*.8&&s.food>roomCost(s)*.6)return'nursery';if(!plan(s,'farm')&&pop(s)>22)return'farm';if(!plan(s,'guard')&&pop(s)>18)return'guard';return null}
 // 아직 배울 것이 남았는가. 다 익힌 나라에는 연구실을 권하지 않는다
 const learnable=s=>s.tech.length<TECHS.length;
 // 재료가 모이면 지을 만한 특별한 방
@@ -618,7 +625,7 @@ function want(s){const g=goalRoom(s);const more=g&&plan(s,g)<roomMax(s,g);if(mor
   if(more&&known(s,g)&&pop(s)>=s.goal*.6)return null; // 떠날 채비를 할 때는 재료를 아낀다
   const n=pop(s);return['lab','armory','clinic','gym'].find(k=>known(s,k)&&(k!=='lab'||learnable(s))&&plan(s,k)<(n>=100&&k!=='lab'?2:1)&&afford(s,matCost(s,k))&&site(s,k))||null}
 function need(s){if(roomCost(s)>foodCap(s)*.85&&!pend(s,'store'))return'store';if(pop(s)>30&&learnable(s)&&!plan(s,'lab')&&canPay(s,'lab')&&site(s,'lab'))return'lab';const m=must(s),k=m&&site(s,m)?m:want(s);if(k)return k; // 놓을 자리가 없는 방은 권하지 않는다
-  if(capSoon(s)<roomy(s)&&site(s,'home'))return'home';return['nursery','store','farm'].reduce((a,b)=>plan(s,b)<plan(s,a)?b:a)}
+  if(capSoon(s)<roomy(s)&&site(s,'home'))return'home';return(grown(s)?['store','farm']:['nursery','store','farm']).reduce((a,b)=>plan(s,b)<plan(s,a)?b:a)}
 // 여왕이 없는 동안에는 꼭 필요한 방만 짓는다
 const content=s=>!!s.calm&&!(pop(s)<s.hold&&must(s));
 // 공사 예약. 자리가 나고 값이 모이면 차례로 시작한다. 값은 시작할 때 낸다
@@ -641,7 +648,7 @@ const reformCost=s=>Math.ceil(foodCap(s)*REFORM.food);
 const turmoil=s=>Math.min(REFORM.max,REFORM.turm+REFORM.more*s.reforms);
 const govOpen=(s,g)=>g==='mon'||!!s.seen[g];
 const canReform=(s,g)=>s.phase===4&&s.lock<=0&&s.turm<=0&&g!==s.gov&&govOpen(s,g)&&s.food>=reformCost(s);
-function reform(s,g,ev){if(!canReform(s,g))return false;s.food-=reformCost(s);s.turm=turmoil(s);s.lock=s.turm+REFORM.lock;s.reforms++;s.gov=g;s.rep=!!GOV[g].self;s.self*=.5;s.vote=null;s.voteT=0;ev.push({t:'reform',g});return true}
+function reform(s,g,ev){if(!canReform(s,g))return false;s.food-=reformCost(s);s.heir=null;s.turm=turmoil(s);s.lock=s.turm+REFORM.lock;s.reforms++;s.gov=g;s.rep=!!GOV[g].self;s.self*=.5;s.vote=null;s.voteT=0;ev.push({t:'reform',g});return true}
 // 법안. 공화정에서는 여론을 거스르면 자율이 깎이고, 내버려 두면 개미들이 정한다
 function enact(s,i,ev){const b=s.bill;if(!b)return false;const agree=i===0?b.poll:1-b.poll,against=s.rep&&agree<.5;if(against)s.self=Math.max(0,s.self-.25);s.law[b.k]=i;s.bill=null;ev.push({t:'law',k:b.k,i,against,rep:s.rep});return true}
 function die(s,a,why,ev){a.dead=1;s.bodies.push({id:a.id,n:isS(a.at)?SX(a.at):a.at,k:a.k});ev.push({t:'dead',no:a.no,k:a.k,day:dayOf(a.age),n:a.n,why})}
@@ -756,6 +763,8 @@ function step(s,dt,ev){
     walk(s,dt,J,ev);return}
   const st=s.stat[s.rep?'rep':'mon'];st.t+=dt;s.lock=Math.max(0,s.lock-dt);s.alarm=Math.max(0,s.alarm-dt);
   s.turm=Math.max(0,s.turm-dt);
+  // 지난 땅의 체제를 값없이 잇는다. 새 여정에서는 왕정부터 다시 시작한다
+  if(s.heir&&n>=GOV[s.heir].at){const g=s.heir;s.heir=null;s.seen[g]=1;s.gov=g;s.rep=!!GOV[g].self;ev.push({t:'inherit',g})}
   for(const g of GOVS)if(!s.seen[g]&&GOV[g].at&&n>=GOV[g].at){s.seen[g]=1;ev.push(g==='rep'?{t:'canrep'}:{t:'cangov',g})}
   if(!s.seen.goal&&ready(s)){s.seen.goal=1;ev.push({t:'goal'})}
   for(const k in STORY[s.gen].b)if(n>=+k&&!s.seen['b'+k]){s.seen['b'+k]=1;ev.push({t:'beat',k})}
@@ -848,7 +857,7 @@ function act(s,ev){const a=advice(s);if(a.k==='queen')queenTap(s,ev);if(a.k==='f
 
 // ---- 자리를 비운 동안. 직접 할 때보다 늘 적게 자란다: 시간은 30%로 흐르다 점점 더뎌지고(최대 10분어치), 식구는 한 번에 목표의 25%만큼, 많아야 목표의 70%까지만 는다. 대역사는 스스로 짓지 않는다
 const AWAY={rate:.3,max:600,part:.7,most:.25,dt:.5,steward:30,toll:.3};
-const AWAYLOG=['beat','canrep','cangov','sick','find','aphid','crew','goal','bill','opened']; // 비운 사이 일어나도 실록에 남길 일
+const AWAYLOG=['beat','canrep','cangov','inherit','sick','find','aphid','crew','goal','bill','opened']; // 비운 사이 일어나도 실록에 남길 일
 const awayTime=sec=>AWAY.max*(1-Math.exp(-sec*AWAY.rate/AWAY.max));
 function away(s,sec,sample){
   const r={sec,day:dayOf(s.t),pop:pop(s),births:s.births,graves:s.graves,built:built(s),food:0,mats:0,techs:[],rooms:[],news:[],hurt:'',rep:!!s.seen.rep,goal:!!s.seen.goal,open:s.phase===3};
@@ -869,6 +878,12 @@ function away(s,sec,sample){
   delete s.calm;delete s.hold;delete s.floor;s.next=Math.max(s.next,40);
   r.days=dayOf(s.t)-r.day;r.popTo=pop(s);r.born=s.births-r.births;r.died=s.graves-r.graves;r.rep=!r.rep&&!!s.seen.rep;r.goal=ready(s);r.open=r.open&&s.phase===4;
   r.best=s.ants.reduce((a,b)=>b.n>(a?.n||0)?b:a,null);return r}
+// ---- 기록 파일. 읽은 글이 이어서 할 수 있는 저장이면 정리해 돌려주고, 아니면 null
+// 실제로 옛 저장을 고치고 몇 걸음 돌려 본다. 여기서 멈추지 않으면 화면에서도 이어진다
+function readSave(text){try{const d=JSON.parse(text);if(d?.S?.v!==4||!Array.isArray(d.S.ants)||!d.S.rooms||!Number.isInteger(d.S.gen)||!WORLD[d.S.gen]||![d.S.food,d.S.t,d.S.phase].every(Number.isFinite))return null;
+  const s=mend(JSON.parse(JSON.stringify(d.S)));for(let i=0;i<20;i++){step(s,.1,[]);advice(s)}if(![s.food,s.t,s.ink,s.goal].every(Number.isFinite))return null;
+  const plain=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},list=(l,t)=>Array.isArray(l)?l.filter(t):[];
+  return{S:d.S,sound:d.sound!==false,logs:list(d.logs,l=>typeof l==='string').slice(0,5),hist:list(d.hist,h=>Array.isArray(h)&&h.every(Number.isFinite)).slice(-400),facts:plain(d.facts)}}catch{return null}}
 </script>
 <script id="art">
 
@@ -1187,7 +1202,8 @@ part6:'...ccc...|.ccwwcb..|.cwwccbb.|ccwcccbbb|cwccccbbb|ccccbbbB.|.cbbbbBB.|..b
 const $=i=>document.getElementById(i),KEY='ant-republic-v4',still=matchMedia('(prefers-reduced-motion:reduce)'),T=Math.PI*2;let A=ART;
 let S=fresh(),sound=true,logs=[],hist=[],facts={},lastAt=0;
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.v===4){S=mend(d.S);sound=d.sound!==false;logs=d.logs?.length?d.logs:[`${dayOf(S.t)}일. 실록을 다시 펴다.`];hist=d.hist||[];facts=d.facts||{};lastAt=d.at||0}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,sound,logs,hist,facts,at:wall}))}catch{}};
+let frozen=false; // 다른 기록으로 바꾸고 새로 여는 동안에는 저장하지 않는다
+const save=()=>{if(frozen)return;try{localStorage.setItem(KEY,JSON.stringify({S,sound,logs,hist,facts,at:wall}))}catch{}};
 let ac;const beep=(f,d=.08,type='square',v=.03)=>{if(!sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
 const tune=(l,g=90,d=.14)=>l.forEach((f,i)=>setTimeout(()=>beep(f,d),i*g));
 const note=t=>{t=`${dayOf(S.t)}일. ${t}`;if(logs[0]!==t){logs.unshift(t);logs.length=Math.min(logs.length,5)}show()};
@@ -1405,13 +1421,15 @@ function digEvents(e){const x=e.x===undefined?0:sx(e.x);
   if(e.t==='opened'){tune(e.k==='den'?[220,196]:[523,659,784,1047],80);for(let i=0;i<16;i++)bits.push({x,y:gy-3,vx:(Math.random()-.5)*110,vy:-50-Math.random()*70,t:0,c:['#d9a56c','#8a5236','#ffe07a'][i%3]});
     if(e.k==='key'){note(foundLog(e));combo(`${KEYS[S.gen].name} ${e.n}/3`,cam.x+w/2,cam.y+h*.3);comboT=4}else{once('op-'+e.k,foundLog(e));if(e.left&&seenAt(x,gy))combo(`${KIND[e.kind].name} ${e.left}번 나를 만큼`,x)}}}
 let menuId=null;
+// 누르면 어떻게 되는지. 바로 팔 수 있으면 비운다
+const waitText=o=>{const l=lackText(S,o);return canGo(o)?'':S.queue.length>=QUEUE?`${l?l+'. ':''}예약 ${QUEUE}곳이 찼습니다. `:busy(S)?'눌러 두면 앞 공사가 끝난 뒤 이어서 팝니다. ':l.startsWith('값이')?l+'. ':l+'. 눌러 두면 모이는 대로 저절로 팝니다. '};
 const canGo=o=>!busy(S)&&canPay(S,o);
 function menu(id,keep){if(id&&id[0]==='x')return digMenu(id,keep);const m=$('menu');if(!id||S.phase!==4){menuId=null;m.hidden=true;return}
   // 파는 중인 새 방은 고를 것이 없다. 얼마나 팠는지만 보여 준다
-  const D=digging(S,id),Q=queued(S,id);if(D||Q){const k='d'+id+!!D;menuId=id;m.hidden=false;if(m.dataset.k!==k||!keep){m.dataset.k=k;const T=S.rooms[id]?.type||Q.type;m.innerHTML=`<header><b class="big">${ROOM[T].name}</b><button class="plain" id="mx">닫기</button></header><p id="mP"></p>`+(D?'<div class="bar"><i id="mB"></i></div><button class="opt" id="mH">냄새로 재촉하기<small>냄새샘 1을 써서 12초 동안 두 배로 빨리 팝니다</small></button>':'<button class="opt" id="mC">예약 취소</button>')+`<p>${ROOM[T].text}</p>`;$('mx').onclick=()=>menu(null);if(D)$('mH').onclick=()=>{const ev=[];hurry(S,id,ev);handle(ev);ui()};else $('mC').onclick=()=>{unreserve(S,id);menu(null);ui()};place(m,id)}
-    if(D){$('mP').textContent=`파는 중 ${pct(D)}%, ${eta(D)?'남은 시간 ':''}${left(D)}`;$('mB').style.width=pct(D)+'%';$('mH').disabled=D.hot>0||S.ink<1}else $('mP').textContent=busy(S)?'앞 공사가 끝나면 시작합니다.':'먹이와 재료가 모이면 시작합니다.';return}
-  const r=S.rooms[id],opts=r&&r.lv?[r.type]:Object.keys(ROOM).filter(o=>known(S,o)&&!over(S,id,o)).sort((x,y)=>(ROOM[y].max?1:0)-(ROOM[x].max?1:0)||(y===need(S))-(x===need(S))),wait=r&&r.lv?null:SPECIAL.find(o=>!known(S,o)&&ROOM[o].at),key=id+opts.join()+(r?.lv||0)+opts.map(o=>canPay(S,o)?1:0).join('')+opts.map(o=>price(0,matCost(S,o))).join()+S.digs.map(d=>d.id)+crews(S)+opts.map(o=>known(S,o)?1:0).join('')+S.queue.length+!!S.study;if(keep&&m.dataset.k===key)return;m.dataset.k=key;menuId=id;m.hidden=false;
-  m.innerHTML=`<header><b class="big">${r&&r.lv?ROOM[r.type].name+' '+r.lv+'단계':'새 방 파기'}</b><button class="plain" id="mx" aria-label="닫기">닫기</button></header>`+(S.finds[id]?`<p class="gemHint">${RELIC[S.finds[id]]?'반짝이는 보물이 묻혀 있습니다. 여기에 방을 파면 캐냅니다.':'무언가 묻혀 있습니다. 여기에 방을 파면 얻습니다.'}</p>`:'')+(r?.type==='lab'&&r.lv?`<button class="opt reg" id="mlab">${S.study?'연구 중: '+TECH[S.study.k].name:'기술 연구하기'}</button>`:'')+(r&&r.lv>=roomMax(S,r.type)?'<p>더 넓힐 수 없습니다.</p>':!opts.length?`<p>${lvl(S,'lab')?'대역사가':'대역사와 연구실이'} 들어설 자리라 비워 둡니다.</p>`:opts.map(o=>{const c=roomCost(S,o);return`<button class="opt" data-o="${o}" ${canGo(o)?'':S.queue.length<QUEUE&&known(S,o)?'data-w="1"':'disabled'}><i class="sw" style="background:${A.HUE[o][2]}"></i>${r&&r.lv?'넓히기':ROOM[o].name}, ${price(c,matCost(S,o))}${!(r&&r.lv)&&o===need(S)?' <em>추천</em>':''}${!(r&&r.lv)&&Object.values(S.rooms).some(q=>q.type===o)?` (지금 ${Object.values(S.rooms).filter(q=>q.type===o).length}곳)`:''}<small>${ROOM[o].max&&!known(S,o)?pop(S)<workAt(S)?`식구가 ${workAt(S)}마리가 되면 다음 단계를 지을 수 있습니다. `:`먼저 땅에 묻힌 ${jo(KEYS[S.gen].name,'을')} 파내야 합니다. `:canGo(o)?'':S.queue.length<QUEUE?(busy(S)?'예약하면 앞 공사 뒤에 이어 팝니다. ':'예약하면 알을 아껴 값을 모읍니다. '):''}${ROOM[o].text}</small></button>`}).join(''))+(wait?`<p>식구가 ${ROOM[wait].at}마리가 되면 ${jo(ROOM[wait].name,'이')} 열립니다.</p>`:'')+(!r&&goalRoom(S)&&workLeft(S)&&pop(S)>=workAt(S)&&!keyOk(S,goalRoom(S))?`<p>${ROOM[goalRoom(S)].name}에는 ${jo(KEYS[S.gen].name,'이')} 필요합니다. 먼 땅에 묻혀 있습니다.</p>`:'')+(digging(S,id)?'<p>지금 넓히는 중입니다.</p>':busy(S)?`<p>${crews(S)>1?`공사 ${crews(S)}곳이 모두 바쁩니다.`:'지금 파는 방이 끝나야 합니다.'}${CREW[crews(S)-blessed(S,'hands')]?` 식구가 ${CREW[crews(S)-blessed(S,'hands')]}마리가 되면 ${crews(S)+1}곳을 함께 팝니다.`:''}</p>`:crews(S)>1?`<p>공사 자리 ${S.digs.length}/${crews(S)}</p>`:'');
+  const D=digging(S,id),Q=queued(S,id);if(D||Q){const k='d'+id+!!D;menuId=id;m.hidden=false;if(m.dataset.k!==k||!keep){m.dataset.k=k;const T=S.rooms[id]?.type||Q.type;m.innerHTML=`<header><b class="big">${ROOM[T].name}</b><button class="plain" id="mx">닫기</button></header><p id="mP"></p>`+(D?'<div class="bar"><i id="mB"></i></div><button class="opt" id="mH">냄새로 재촉하기<small>냄새샘 1을 써서 12초 동안 두 배로 빨리 팝니다</small></button>':'<button class="opt" id="mC">예약 취소</button>')+`<p>${roomText(S,T)}</p>`;$('mx').onclick=()=>menu(null);if(D)$('mH').onclick=()=>{const ev=[];hurry(S,id,ev);handle(ev);ui()};else $('mC').onclick=()=>{unreserve(S,id);menu(null);ui()};place(m,id)}
+    if(D){$('mP').textContent=`파는 중 ${pct(D)}%, ${eta(D)?'남은 시간 ':''}${left(D)}`;$('mB').style.width=pct(D)+'%';$('mH').disabled=D.hot>0||S.ink<1}else $('mP').textContent=busy(S)?'앞 공사가 끝나면 시작합니다.':(l=>l?l+'. 모이면 저절로 시작합니다.':'곧 시작합니다.')(lackText(S,Q.type));return}
+  const r=S.rooms[id],opts=r&&r.lv?[r.type]:Object.keys(ROOM).filter(o=>known(S,o)&&!over(S,id,o)).sort((x,y)=>(ROOM[y].max?1:0)-(ROOM[x].max?1:0)||(y===need(S))-(x===need(S))),wait=r&&r.lv?null:SPECIAL.find(o=>!known(S,o)&&ROOM[o].at),key=id+opts.join()+(r?.lv||0)+opts.map(o=>canPay(S,o)?1:0).join('')+opts.map(o=>price(0,matCost(S,o))).join()+S.digs.map(d=>d.id)+crews(S)+opts.map(o=>known(S,o)?1:0).join('')+S.queue.length+!!S.study+grown(S);if(keep&&m.dataset.k===key){m.querySelectorAll('[data-y]').forEach(e=>{const y=waitText(e.dataset.y);if(e.textContent!==y)e.textContent=y});m.querySelectorAll('[data-c]').forEach(e=>{const y=price(roomCost(S,e.dataset.c),matCost(S,e.dataset.c));if(e.textContent!==y)e.textContent=y});return}m.dataset.k=key;menuId=id;m.hidden=false;
+  m.innerHTML=`<header><b class="big">${r&&r.lv?ROOM[r.type].name+' '+r.lv+'단계':'새 방 파기'}</b><button class="plain" id="mx" aria-label="닫기">닫기</button></header>`+(S.finds[id]?`<p class="gemHint">${RELIC[S.finds[id]]?'반짝이는 보물이 묻혀 있습니다. 여기에 방을 파면 캐냅니다.':'무언가 묻혀 있습니다. 여기에 방을 파면 얻습니다.'}</p>`:'')+(r?.type==='lab'&&r.lv?`<button class="opt reg" id="mlab">${S.study?'연구 중: '+TECH[S.study.k].name:'기술 연구하기'}</button>`:'')+(r&&r.lv>=roomMax(S,r.type)?'<p>더 넓힐 수 없습니다.</p>':!opts.length?`<p>${lvl(S,'lab')?'대역사가':'대역사와 연구실이'} 들어설 자리라 비워 둡니다.</p>`:(r&&r.lv||opts.every(canGo)?'':`<p>${S.queue.length>=QUEUE?`예약 ${QUEUE}곳이 찼습니다.`:busy(S)?'눌러 두면 앞 공사가 끝난 뒤 이어서 팝니다.':'값이 모자라도 눌러 두면 모이는 대로 저절로 팝니다.'}</p>`)+opts.map(o=>{const c=roomCost(S,o);return`<button class="opt" data-o="${o}" ${canGo(o)?'':S.queue.length<QUEUE&&known(S,o)?'data-w="1"':'disabled'}><i class="sw" style="background:${A.HUE[o][2]}"></i>${r&&r.lv?'넓히기':ROOM[o].name}, <span data-c="${o}">${price(c,matCost(S,o))}</span>${!(r&&r.lv)&&o===need(S)?' <em>추천</em>':''}${!(r&&r.lv)&&Object.values(S.rooms).some(q=>q.type===o)?` (지금 ${Object.values(S.rooms).filter(q=>q.type===o).length}곳)`:''}<small>${ROOM[o].max&&!known(S,o)?pop(S)<workAt(S)?`식구가 ${workAt(S)}마리가 되면 다음 단계를 지을 수 있습니다. `:`먼저 땅에 묻힌 ${jo(KEYS[S.gen].name,'을')} 파내야 합니다. `:r&&r.lv?`<span data-y="${o}">${waitText(o)}</span>`:''}${roomText(S,o)}${grown(S)&&(o==='nursery'||o==='home')?`. 식구는 이미 충분하니 ${jo(ROOM[goalRoom(S)].name,'이')} 먼저입니다`:''}</small></button>`}).join(''))+(wait?`<p>식구가 ${ROOM[wait].at}마리가 되면 ${jo(ROOM[wait].name,'이')} 열립니다.</p>`:'')+(!r&&goalRoom(S)&&workLeft(S)&&pop(S)>=workAt(S)&&!keyOk(S,goalRoom(S))?`<p>${ROOM[goalRoom(S)].name}에는 ${jo(KEYS[S.gen].name,'이')} 필요합니다. 먼 땅에 묻혀 있습니다.</p>`:'')+(digging(S,id)?'<p>지금 넓히는 중입니다.</p>':busy(S)?`<p>${crews(S)>1?`공사 ${crews(S)}곳이 모두 바쁩니다.`:'지금 파는 방이 끝나야 합니다.'}${CREW[crews(S)-blessed(S,'hands')]?` 식구가 ${CREW[crews(S)-blessed(S,'hands')]}마리가 되면 ${crews(S)+1}곳을 함께 팝니다.`:''}</p>`:crews(S)>1?`<p>공사 자리 ${S.digs.length}/${crews(S)}</p>`:'');
   $('mx').onclick=()=>menu(null);if($('mlab'))$('mlab').onclick=()=>{menu(null);techs()};m.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{const ev=[];if(!build(S,id,b.dataset.o,ev))reserve(S,id,b.dataset.o,ev);menu(null);handle(ev);ui()});
   place(m,id)}
 function place(m,id){const p=pt(id),W=$('world');m.style.left=Math.max(9,Math.min(W.clientWidth-m.offsetWidth-9,(p[0]-cam.x)*PX-m.offsetWidth/2))+'px';m.style.top=Math.max(9,Math.min(W.clientHeight-m.offsetHeight-9,(p[1]-cam.y)*PX-m.offsetHeight-30))+'px'}
@@ -1470,6 +1488,7 @@ function handle(ev){for(const e of ev){const E=pt('e');digEvents(e);
   if(e.t==='room'){tune([523,659,784],80);if(ROOM[e.type].max)combo(`${ROOM[e.type].name} ${e.lv}/${roomMax(S,e.type)}단계 완성`,cam.x+w/2,cam.y+h*.35);note(workLog(e)?workLog(e):ROOMLOG[e.type]&&e.lv===1?ROOMLOG[e.type]:e.type==='farm'&&e.lv===1?'버섯방을 열다. 개미의 농사는 사람보다 수천만 년 앞선다.':e.type==='guard'&&e.lv===1?'병정방을 열다. 병정의 큰 머리는 대부분 턱 근육이다.':e.type==='store'&&e.lv===1?'먹이방을 열다. 꿀단지개미가 천장에 매달려 제 배에 먹이를 담다.':e.lv>1?`${jo(ROOM[e.type].name,'을')} ${e.lv}단계로 넓히다.`:`${jo(ROOM[e.type].name,'이')} 완성되다.`)}
   if(e.t==='aphid')note(S.gen>=5?'로켓에 태워 온 진딧물이 기운을 차리다. 여기서도 단물이 난다.':'진딧물과 동맹을 맺다. 지켜 주는 대가로 단물을 받는다.');
   if(e.t==='canrep'){tune([587,784,988]);note('여왕은 한 번도 명령한 적이 없음이 드러나다. 모두 스스로 움직였다. 공화정을 논하기 시작하다.')}
+  if(e.t==='inherit'){tune([523,659,784]);note(`${GOV[e.g].name}의 기억이 새 땅에서 되살아나다. 혼란은 없었다.`)}
   if(e.t==='cangov'){tune([587,784]);note(`${jo(GOV[e.g].name,'을')} 주장하는 이들이 나타나다.`)}
   if(e.t==='reform'){tune([392,330,392,523],120);shake=.3;note(`${jo(GOV[e.g].name,'을')} 선포하다. 한동안 나라가 어수선하다.`);once('g-'+e.g,GOV[e.g].fact)}
   if(e.t==='vote')once('vote','첫 투표가 열리다. 한곳에 충분히 모이면 그것이 뜻이 된다.');
@@ -1513,10 +1532,16 @@ function landing(){const last=S.gen>=PLACES.length-1;if(last)return finale();
   else{const l=offer(S);o.innerHTML=l.map(k=>`<button class="opt" data-k="${k}"><b>${TRAIT[k].name}</b>${TRAIT[k].text}</button>`).join('');o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,g=S.gen+1,t=[...S.traits,k];start(g,t,S.tech);note(TRAIT[k].fact)})}
   $('fly').showModal()}
 $('fly').addEventListener('cancel',e=>e.preventDefault());
-function start(g,t,te=[],re=S.relics,meta={journey:S.journey,bless:S.bless}){S=fresh(g,t,te,re,meta);cards.length=0;land();pan=null;hist=[];flyT=0;drop=1;who=null;beats.length=0;logs=[];if(!g&&S.journey<2)facts={};backTo=null;if($('fly').open)$('fly').close();if($('ask').open)$('ask').close();menu(null);note(g?`새 여왕이 ${PLACES[g]}에 내려앉다.`:'비 갠 오후, 여왕 하나가 화분에 내려앉다.');title();ui();save()}
+function start(g,t,te=[],re=S.relics,meta={journey:S.journey,bless:S.bless,gov:S.gov}){S=fresh(g,t,te,re,meta);cards.length=0;land();pan=null;hist=[];flyT=0;drop=1;who=null;beats.length=0;logs=[];if(!g&&S.journey<2)facts={};backTo=null;if($('fly').open)$('fly').close();if($('ask').open)$('ask').close();menu(null);if(S.heir)note(`지난 나라의 ${jo(GOV[S.heir].name,'이')} 기억 속에 잠들다. 식구가 ${GOV[S.heir].at}마리가 되면 깨어난다.`);note(g?`새 여왕이 ${PLACES[g]}에 내려앉다.`:'비 갠 오후, 여왕 하나가 화분에 내려앉다.');title();ui();save()}
 
 // 이야기 카드. 땅에 처음 닿을 때 한 번 보여 준다
-function tale(){const s=STORY[S.gen],c=$('taleC'),g=c.getContext('2d'),W=c.width,H=c.height;facts['st'+S.gen]=1;g.imageSmoothingEnabled=false;const im=A.scene(S.gen,W,150,H-16);g.drawImage(im,0,0);const y=H-18,x=62;g.drawImage(A.queen,x,y-8);g.drawImage(A.seed,x+30,y-3);
+// 첫 장의 하늘에는 붉은 별이 하나 떠 있다. 무엇인지는 말하지 않는다
+let starT=0;
+function redStar(g,W){clearInterval(starT);const D=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let y=0;y<34;y++)for(let x=0;x<W;x++)if((34-y)/34*19>D[x%4+y%4*4])A.dot(g,x,y,1,1,y<12?'#241433':'#3a1d3c');
+  for(const[x,y]of[[18,6],[40,14],[88,5],[121,11],[184,20]])A.dot(g,x,y,1,1,'#c9a7a0');const X=72,Y=10,base=g.getImageData(X-6,Y-6,13,13);
+  const put=k=>{g.putImageData(base,X-6,Y-6);if(k)for(const[a,b]of[[-3,0],[3,0],[0,-3],[0,3]])A.dot(g,X+a,Y+b,1,1,'#8e2f35');A.dot(g,X-2,Y,5,1,k?'#ff5a3c':'#b8392f');A.dot(g,X,Y-2,1,5,k?'#ff5a3c':'#b8392f');A.dot(g,X-1,Y-1,3,3,'#ff5a3c');A.dot(g,X,Y,1,1,'#ffd9a8')};
+  let n=0;put(1);if(!still.matches)starT=setInterval(()=>{if(!$('tale').open)return clearInterval(starT);put(++n%4<2)},450)}
+function tale(){clearInterval(starT);const s=STORY[S.gen],c=$('taleC'),g=c.getContext('2d'),W=c.width,H=c.height;facts['st'+S.gen]=1;g.imageSmoothingEnabled=false;const im=A.scene(S.gen,W,150,H-16);g.drawImage(im,0,0);if(S.gen===0)redStar(g,W);const y=H-18,x=62;g.drawImage(A.queen,x,y-8);g.drawImage(A.seed,x+30,y-3);
   if(S.gen===0){A.dot(g,x+46,y-20,2,22,'#7e4c33');A.dot(g,x+36,y-26,23,12,'#2a1118');A.dot(g,x+37,y-25,21,10,'#fff6e0');for(const[a,b,q]of[[2,2,7],[11,2,6],[3,5,4],[9,5,8]])A.dot(g,x+37+a,y-25+b,q,1,'#b85a4a')}else if(S.gen>=4)g.drawImage(A.rocket,x-22,y-15);
   $('taleN').textContent=`${S.gen+1}장, ${PLACES[S.gen]}`;$('taleT').textContent=s.t;$('taleP').innerHTML='';for(const q of[...s.p,WORLD[S.gen].trait+'.']){const e=document.createElement('p');e.textContent=q;$('taleP').append(e)}$('taleO').textContent=S.phase===0?'시작하기':'계속하기';if(!$('tale').open)$('tale').showModal();$('tale').scrollTop=0;save()}
 $('taleO').onclick=()=>$('tale').close();$('landS').onclick=tale;
@@ -1544,7 +1569,7 @@ cv.addEventListener('pointerdown',e=>{if(e.button)return;const b=cv.getBoundingC
   const drag=()=>{pan={x0:e.clientX,y0:e.clientY,cx:cam.x,cy:cam.y,x,y,moved:false,px:e.clientX,py:e.clientY,t:performance.now()};try{cv.setPointerCapture(e.pointerId)}catch{}};
   const near=(id,r)=>nearAt(id,r,x,y);
   if(S.phase<3)queenTap(S,ev);
-  else if(S.phase===3){if(near('q',rad('q',1)))x>pt('q')[0]+4&&feed(S,ev)||queenTap(S,ev)}
+  else if(S.phase===3){const q=pt('q'),say=t=>combo(t,q[0],q[1]-26);if(!near('q',rad('q',1)))say(S.brood.length?'여왕의 방을 누르면 새끼를 돌본다':'여왕의 방을 누르면 알을 낳는다');else{x>q[0]+4&&feed(S,ev)||queenTap(S,ev);if(!ev.length)say('새끼가 자라는 중이다. 조금만 기다리자')}}
   else if(S.phase===4){
     if(y>gy-44&&y<gy+10){
       if(S.foes.length&&S.foes.some(f=>Math.abs(f.x-lx)<26)||S.foes.length&&Math.abs(x-pt('e')[0])<20)alarm(S,ev);
@@ -1597,6 +1622,22 @@ $('go').onclick=()=>landing();$('switch').onclick=govs;$('govX').onclick=()=>$('
 $('sound').onclick=()=>{sound=!sound;ui();save()};
 $('reset').onclick=()=>$('ask').showModal();$('yes').onclick=()=>start(0,[],[],[],{});$('no').onclick=()=>$('ask').close();
 
+// ---- 기록 내보내기와 불러오기. 브라우저 자료를 지우거나 기기를 바꿔도 이어 할 수 있게
+const BACK=KEY+'-backup';let picked=null;
+const saveText=()=>JSON.stringify({S,sound,logs,hist,facts,at:Date.now()});
+async function exportSave(){const name=`ant-republic-${S.gen+1}-${dayOf(S.t)}.json`,f=new File([saveText()],name,{type:'application/json'});
+  // 폰에서는 공유 창으로 파일 앱이나 메신저에 보낸다. 안 되면 내려받는다
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+const saveName=d=>`${d.S.journey>1?nth(d.S.journey)+' 여정, ':''}${d.S.gen+1}세대 ${PLACES[d.S.gen]}, 식구 ${d.S.ants.length}마리`;
+const backup=()=>{try{return readSave(localStorage.getItem(BACK)||'')}catch{return null}};
+function fileUi(text){$('fileP').textContent=text;$('fileY').hidden=!picked;$('fileB').hidden=!!picked||!backup();$('fileG').textContent=picked?'다른 파일':'파일 고르기'}
+function fileOpen(){picked=null;const b=backup();fileUi('내보낸 기록 파일을 고르세요.'+(b?` 바꾸기 전 기록도 남아 있습니다: ${saveName(b)}.`:''));$('file').showModal()}
+// 지금 기록을 따로 남기고, 고른 기록으로 새로 연다. 비운 시간은 치지 않는다
+function useSave(d){const now=saveText();try{localStorage.setItem(BACK,now);localStorage.setItem(KEY,JSON.stringify({...d,at:Date.now()}))}catch{try{localStorage.setItem(KEY,now)}catch{}picked=null;fileUi('저장할 자리가 모자라 바꾸지 못했습니다. 지금 기록은 그대로입니다.');return}frozen=true;location.reload()}
+$('out').onclick=exportSave;$('in').onclick=fileOpen;$('fileX').onclick=()=>$('file').close();$('fileG').onclick=()=>$('fileI').click();
+$('fileI').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;picked=f.size<5e6?readSave(await f.text()):null;fileUi(picked?`${saveName(picked)}. 이 기록으로 바꿀까요? 지금 기록은 따로 남겨 둡니다.`:'개미 공화국의 기록 파일이 아니거나 깨졌습니다. 지금 기록은 그대로입니다.')};
+$('fileY').onclick=()=>picked&&useSave(picked);$('fileB').onclick=()=>{const b=backup();b&&useSave(b)};
 // ---- 자리를 비웠다 돌아왔을 때. 폰이 잠들면 performance 시계도 멈출 수 있어 실제 시각으로 잰다
 const span=s=>{const m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);return d?`${d}일${h%24?` ${h%24}시간`:''}`:h?`${h}시간${m%60?` ${m%60}분`:''}`:`${m}분`};
 let wall=Date.now(),rec=null;
